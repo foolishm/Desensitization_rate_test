@@ -1,0 +1,8 @@
+datasets/
+**/venv/
+**/.venv/
+**/__pycache__/
+plate_score_net/训练数据/
+plate_score_net/train_data/
+Desensitization_rate/build/
+Desensitization_rate/dist/

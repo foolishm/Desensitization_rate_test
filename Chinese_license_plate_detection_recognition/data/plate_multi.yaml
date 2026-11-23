@@ -1,0 +1,4 @@
+train: E:/Users/Administrator/Desktop/Desensitization_rate_test/plate_score_net/train_data/images/train
+val: E:/Users/Administrator/Desktop/Desensitization_rate_test/plate_score_net/train_data/images/val
+nc: 2
+names: ['single', 'double']

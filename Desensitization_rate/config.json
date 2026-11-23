@@ -1,0 +1,27 @@
+{
+  "YUNET_SCORE_THRESHOLD": 0.6,
+  "MIN_FACE_SIZE": 20,
+  "SKIN_FILTER_ENABLED": true,
+  "SKIN_MIN_SIZE": 60,
+  "SKIN_RATIO_THRESHOLD": 0.1,
+  "CONFIRM_FRAMES": 3,
+  "LOST_FRAMES": 5,
+  "FACIAL_LANDMARK_CHECK": false,
+  "LANDMARK_MIN_POINTS": 1,
+  "SCRFD_THRESHOLD": 0.3,
+  "PREPROCESS_RESIZE_ENABLED": true,
+  "PREPROCESS_RESIZE_WIDTH": 640,
+  "MOSAIC_MASK_ENABLED": false,
+  "MOSAIC_MASK_COLOR": 255,
+  "MOSAIC_MASK_THRESHOLD": 40,
+  "show_boxes_dst_mosaic": true,
+  "MOSAIC_MASK_MIN_SIDE": 6,
+  "FACE_DETECT_ENABLED": false,
+  "PLATE_DETECT_ENABLED": true,
+  "PLATE_SCORE_THRESHOLD": 0.8,
+  "MOSAIC_KINDS": [
+    "fine"
+  ],
+  "last_video_dir": "E:\\Users\\Administrator\\Desktop\\project\\algo\\cat",
+  "PLATE_BACKEND": 1
+}
