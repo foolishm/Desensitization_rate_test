@@ -120,19 +120,28 @@ def next_pending_index(items, current):
     return nxt
 
 
-def neighbor_frame(indices, current, forward):
-    """有序帧号里，当前帧的后一条或前一条。到头时返回 None。"""
+def neighbor_frame(indices, current, forward, step=1):
+    """按列表条数前进或后退。步长 1 是相邻一条。条数不够时返回 None。"""
     found = None
-    if forward:
-        for index in indices:
-            if int(index) > current:
-                found = int(index)
-                break
-    else:
-        for index in indices:
-            number = int(index)
-            if number < current:
-                found = number
+    ordered = []
+    seen = set()
+    for index in sorted(int(item) for item in indices):
+        # 同一帧只算一条
+        if index not in seen:
+            seen.add(index)
+            ordered.append(index)
+    # 步长不合法时不跳
+    if step >= 1:
+        if forward:
+            ahead = [index for index in ordered if index > current]
+            # 当前帧不在列表里时，从紧邻的下一条开始数
+            if step <= len(ahead):
+                found = ahead[step - 1]
+        else:
+            behind = [index for index in ordered if index < current]
+            # 从紧邻的上一条往回数第 step 条
+            if step <= len(behind):
+                found = behind[-step]
     return found
 
 
@@ -435,6 +444,9 @@ class CollectMixin(object):
         self.btn_pending_delete = tk.Button(
             actions, text="删除", command=self._delete_pending, font=ui_font)
         self.btn_pending_delete.pack(side=tk.LEFT)
+        self.btn_pending_clear = tk.Button(
+            actions, text="全部删除", command=self._clear_pending, font=ui_font)
+        self.btn_pending_clear.pack(side=tk.LEFT, padx=(8, 0))
         self.btn_pending_save = tk.Button(
             actions, text="确认采集", command=self._commit_pending, font=ui_font)
         self.btn_pending_save.pack(side=tk.LEFT, padx=(8, 0))
@@ -831,18 +843,19 @@ class CollectMixin(object):
             moved = current + step if forward else current - step
             if 0 <= moved < ann.total:
                 target = moved
-        elif mode == "miss":
-            indices = []
-            seen = set()
-            for row in self._collect_rows:
-                index = int(row.get("src_frame") or 0)
-                if index not in seen:
-                    seen.add(index)
-                    indices.append(index)
-            target = neighbor_frame(indices, current, forward)
         else:
-            target = neighbor_frame(
-                [item["index"] for item in self._pending], current, forward)
+            step = ann._skip_count()
+            indices = [item["index"] for item in self._pending]
+            # 漏检和待保存按列表条数跳，用的是右侧跳过帧数
+            if mode == "miss":
+                indices = []
+                seen = set()
+                for row in self._collect_rows:
+                    index = int(row.get("src_frame") or 0)
+                    if index not in seen:
+                        seen.add(index)
+                        indices.append(index)
+            target = neighbor_frame(indices, current, forward, step)
         return target
 
     def _nav_blocked_text(self, forward):
@@ -987,6 +1000,21 @@ class CollectMixin(object):
                 ann.dirty = False
             self._refresh_pending_list()
             self._auto_status("已从待保存去掉第 %d 帧" % item["index"])
+        return
+
+    def _clear_pending(self):
+        """清空待保存列表。已经写入训练集的文件先不动。"""
+        count = len(self._pending)
+        self._pending = []
+        ann = self._collect_ann
+        # 画面上还没记下去的改动不再写回已清空的列表
+        if ann is not None:
+            ann.dirty = False
+        self._refresh_pending_list()
+        text = "待保存列表是空的"
+        if count:
+            text = "已清空待保存 %d 帧" % count
+        self._auto_status(text)
         return
 
     def _commit_pending(self):

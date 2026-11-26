@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""车牌定位。可选现有检测网络或自建分数图，再用文字识别丢掉误检。"""
+"""车牌定位。可选现有检测网络或自建分数图。"""
 
 import os
 
@@ -7,7 +7,7 @@ import cv2
 import numpy as np
 
 from app import settings as cfg
-from app.detect.score_plate import boxes_from_logits, prepare_score
+from app.detect.score_plate import SCORE_INPUT_WIDTH, boxes_from_logits, prepare_score
 
 
 def _letterbox(image, size):
@@ -60,69 +60,19 @@ def _nms(boxes, iou_thresh):
     return keep
 
 
-def _has_ascii_alnum(text):
-    """是否含英文字母或数字。车牌号一定有；标牌中文通常没有。"""
-    result = any(ch.isascii() and ch.isalnum() for ch in text)
-    return result
-
-
-def _is_false_plate_text(text):
-    """读出内容明显不是车牌时丢掉该框。读不出字时不判。"""
-    folded = text.lower().replace(" ", "")
-    result = False
-    # 速度水印
-    if "km/h" in folded or "kmh" in folded:
-        result = True
-    # 有字但没有字母数字：消防控制室等标牌
-    elif text and not _has_ascii_alnum(text):
-        result = True
-    return result
-
-
-def _read_crop(reader, crop):
-    """只跑文字识别，返回读出的字符串。框太小或没读出来时是空串。"""
-    text = ""
-    # 高度或宽度不足时识别网络没有有效输入
-    if crop is not None and crop.size and min(crop.shape[:2]) >= 2:
-        pairs, _elapse = reader([crop])
-        if pairs and pairs[0][0]:
-            text = pairs[0][0]
-    return text
-
-
-def _open_text_reader():
-    """只加载识别模型，检测和方向分类不加载。每个调用线程各一个，线程数固定为 1。"""
-    reader = None
-    try:
-        import rapidocr_onnxruntime
-        from rapidocr_onnxruntime.ch_ppocr_rec import TextRecognizer
-        from rapidocr_onnxruntime.utils import read_yaml, update_model_path
-    except ImportError:
-        # 没装文字模型时仍出车牌框
-        reader = None
-    else:
-        root = os.path.dirname(rapidocr_onnxruntime.__file__)
-        config = update_model_path(read_yaml(os.path.join(root, "config.yaml")))
-        rec = config["Rec"]
-        rec["intra_op_num_threads"] = 1
-        rec["inter_op_num_threads"] = 1
-        reader = TextRecognizer(rec)
-    return reader
-
-
-def _filter_plate_boxes(frame, boxes, reader):
-    """丢掉读出内容不是车牌的框。没有文字模型时原样返回。"""
-    kept = []
-    # 识别模型没装上，车牌框全部保留
-    if reader is None:
-        kept = list(boxes)
-    else:
-        for x, y, width, height in boxes:
-            text = _read_crop(reader, frame[y:y + height, x:x + width])
-            # 速度水印、消防标牌等读得出来又不是牌号
-            if not _is_false_plate_text(text):
-                kept.append((x, y, width, height))
-    return kept
+def _score_view(frame_bgr):
+    """分数图权重按宽 640 训练。比 640 宽的缩小，不放大。返回画面和相对原图的宽、高比例。"""
+    height, width = frame_bgr.shape[:2]
+    view = frame_bgr
+    sx = 1.0
+    sy = 1.0
+    target_w = int(SCORE_INPUT_WIDTH)
+    if width > target_w and target_w > 0:
+        target_h = max(1, int(height * target_w / width))
+        view = cv2.resize(frame_bgr, (target_w, target_h), interpolation=cv2.INTER_AREA)
+        sx = target_w / float(width)
+        sy = target_h / float(height)
+    return view, sx, sy
 
 
 def _resized_view(frame_bgr):
@@ -193,7 +143,6 @@ class PlateDetector(object):
 
     def __init__(self):
         self._session = None
-        self._reader = None
         self._input_name = ""
         self._input_size = 640
         self.backend = int(cfg.PLATE_BACKEND)
@@ -207,7 +156,6 @@ class PlateDetector(object):
             # 现有网络的输入边长以模型为准
             if self.backend != 1 and len(shape) >= 3 and isinstance(shape[2], int):
                 self._input_size = int(shape[2])
-            self._reader = _open_text_reader()
 
     def _boxes_on_view(self, view):
         """在已经缩放过的画面上出框。坐标属于这张画面。"""
@@ -217,7 +165,8 @@ class PlateDetector(object):
             blob, scale, content_w, content_h = prepare_score(view)
             logits = session.run(None, {self._input_name: blob})[0]
             boxes = boxes_from_logits(
-                logits, float(cfg.PLATE_SCORE_THRESHOLD), scale, content_w, content_h)
+                logits, float(cfg.PLATE_SCORE_THRESHOLD), scale, content_w, content_h,
+                int(cfg.PLATE_MIN_SHORT_SIDE))
         else:
             height, width = view.shape[:2]
             size = self._input_size
@@ -236,26 +185,24 @@ class PlateDetector(object):
         return boxes
 
     def detect(self, frame_bgr):
-        """返回原图上的车牌框 [(x, y, w, h), ...]。速度水印和标牌误检不返回。"""
+        """返回原图上的车牌框 [(x, y, w, h), ...]。"""
         boxes = []
         session = self._session
         if session is not None and frame_bgr is not None and frame_bgr.size:
             height, width = frame_bgr.shape[:2]
-            view, sx, sy = _resized_view(frame_bgr)
-            found = []
+            # 分数图固定看 640 宽。检测网络仍跟随参数页的缩放宽度
+            if self.backend == 1:
+                view, sx, sy = _score_view(frame_bgr)
+            else:
+                view, sx, sy = _resized_view(frame_bgr)
             for box in self._boxes_on_view(view):
                 mapped = _map_box(box, sx, sy, width, height)
-                # 自建分数图在原图上丢掉短边不足 12 像素的碎点
-                if mapped is None:
-                    continue
-                if self.backend == 1 and min(mapped[2], mapped[3]) < 12:
-                    continue
-                found.append(mapped)
-            boxes = _filter_plate_boxes(frame_bgr, found, self._reader)
+                # 缩回原图后完全落在画面外
+                if mapped is not None:
+                    boxes.append(mapped)
         return boxes
 
     def close(self):
         """丢掉会话。重复调用无副作用。"""
         self._session = None
-        self._reader = None
         return

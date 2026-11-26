@@ -23,6 +23,22 @@ def _iou(a, b):
     return inter / union
 
 
+def _overlap_ratio(a, b):
+    """交集占较小框的比例。一框套在另一框里时接近 1。"""
+    ax, ay, aw, ah = a
+    bx, by, bw, bh = b
+    left = max(ax, bx)
+    top = max(ay, by)
+    right = min(ax + aw, bx + bw)
+    bottom = min(ay + ah, by + bh)
+    inter = max(0, right - left) * max(0, bottom - top)
+    small = min(aw * ah, bw * bh)
+    ratio = 0.0
+    if small > 0:
+        ratio = inter / float(small)
+    return ratio
+
+
 class FaceTracker:
     """跨帧聚类：把逐帧检测到的人脸矩形，按空间相似度归并成"同一个人脸"的轨迹。
 
@@ -144,3 +160,50 @@ class TrackGate:
 
     def reset(self):
         self.tracks = []
+
+
+class LostFrameHold(object):
+    """已检出的框连续漏检时继续保留，直到达到参数页的轨迹丢失容忍帧数。"""
+
+    def __init__(self):
+        self._tracks = []
+
+    def step(self, boxes):
+        """输入本帧检出的框，返回仍应保留的框。新检出的框本帧就留下。"""
+        lost = int(cfg.LOST_FRAMES)
+        limit = float(cfg.TRACK_IOU_THRESHOLD)
+        matched = [False] * len(self._tracks)
+        fresh = []
+        for box in boxes or ():
+            best_i = -1
+            best_iou = 0.0
+            for index, track in enumerate(self._tracks):
+                # 这一帧已经对上的轨迹不再重复配对
+                if matched[index]:
+                    continue
+                score = _iou(box, track["box"])
+                cover = _overlap_ratio(box, track["box"])
+                # 新框套在旧框里时交并比偏低，用较小框被盖住的比例才不会留成两框
+                if cover > score:
+                    score = cover
+                if score > best_iou:
+                    best_iou = score
+                    best_i = index
+            # 和已有框重叠够多，视为同一目标，漏检计数清零
+            if best_i >= 0 and best_iou >= limit:
+                matched[best_i] = True
+                self._tracks[best_i]["box"] = box
+                self._tracks[best_i]["misses"] = 0
+            else:
+                fresh.append({"box": box, "misses": 0})
+        kept = []
+        for index, track in enumerate(self._tracks):
+            if matched[index]:
+                kept.append(track)
+            else:
+                track["misses"] += 1
+                # 连续丢失还没到容忍帧数，继续用上一帧的框
+                if track["misses"] < lost:
+                    kept.append(track)
+        self._tracks = kept + fresh
+        return [track["box"] for track in self._tracks]

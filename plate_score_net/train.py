@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""只用宽 640 的图训练一套分数图权重。
+"""只用 640×360 的图训练一套分数图权重。
 
-训练集和验证集只留文件名以 _w640 结尾的图，以及宽不超过 640 的原图。
-更宽的原图、_w854、_w1280、_w1920 不读。空标签的负样本保留。
+训练集和验证集只留宽 640、高 360 的图。文件名带 _w640 但高度不是 360 的不读。
+空标签的负样本保留。
 权重只在 runs/score_640 里接着训。目录里还没有权重时随机初始化。
 不读 runs/score_multi 的 best.pt 或 last.pt。
 验证解码的最短边是 4 像素，阈值和这个下限一起写进权重。
@@ -30,47 +30,36 @@ from plate_score_net import (
 
 
 _ROOT = os.path.dirname(os.path.abspath(__file__))
-_DATASET = os.path.join(_ROOT, "训练数据")
+_DATASET = os.path.join(_ROOT, "train_data")
 _OUT_DIR = os.path.join(_ROOT, "runs", "score_640")
-_EPOCHS = 20
+_EPOCHS = 5
 _BATCH = 4
 _LR = 1e-3
 _SEED = 0
 _IOU = 0.3
 _WIDTH = 640
+_HEIGHT = 360
 _MIN_SHORT_SIDE = 4
 _THRESHOLDS = (0.2, 0.35, 0.5, 0.65, 0.8)
 
 
-def _width_mark(stem):
-    """文件名末尾的 _w宽度。没有档位标记时返回 None。"""
-    mark = None
-    index = stem.rfind("_w")
-    if index >= 0 and stem[index + 2:].isdigit():
-        mark = int(stem[index + 2:])
-    return mark
-
-
-def _image_width(path):
-    """图片宽。读失败时返回 0，调用方会丢掉这张。"""
+def _image_size(path):
+    """图片宽和高。读失败时返回 (0, 0)，调用方会丢掉这张。"""
     width = 0
+    height = 0
     data = np.fromfile(path, dtype=np.uint8)
     image = cv2.imdecode(data, cv2.IMREAD_COLOR)
+    # 读不出来就当 0，后面和 640×360 对不上
     if image is not None:
+        height = int(image.shape[0])
         width = int(image.shape[1])
-    return width
+    return width, height
 
 
-def _keep_640(name, path):
-    """_w640 留下。没有档位标记、宽不超过 640 的原图留下。其余丢掉。"""
-    stem, _ext = os.path.splitext(name)
-    mark = _width_mark(stem)
-    keep = False
-    if mark == _WIDTH:
-        keep = True
-    elif mark is None:
-        width = _image_width(path)
-        keep = 0 < width <= _WIDTH
+def _keep_640(path):
+    """只留正好 640×360 的图。文件名带 _w640 但高度不是 360 的也丢掉。"""
+    width, height = _image_size(path)
+    keep = width == _WIDTH and height == _HEIGHT
     return keep
 
 
@@ -84,7 +73,7 @@ def _samples(split):
         if ext.lower() not in (".jpg", ".jpeg", ".png"):
             continue
         image_path = os.path.join(image_dir, name)
-        if not _keep_640(name, image_path):
+        if not _keep_640(image_path):
             continue
         pairs.append((image_path, os.path.join(label_dir, stem + ".txt")))
     return pairs
@@ -190,8 +179,8 @@ def _load_one(image_path, label_path):
     return sample
 
 
-def _run_epoch(net, pairs, optimizer):
-    """一个 epoch。optimizer 为空时只做验证，不算梯度。"""
+def _run_epoch(net, pairs, optimizer, epoch=0):
+    """一个 epoch。optimizer 为空时只做验证，不算梯度。训练时刷新已训练帧数。"""
     training = optimizer is not None
     if training:
         net.train()
@@ -203,7 +192,7 @@ def _run_epoch(net, pairs, optimizer):
     counts = {}
     for threshold in _THRESHOLDS:
         counts[threshold] = [0, 0, 0]
-    # 640 和更窄的原图高度不同，按网络输入尺寸分开组批，避免小图被丢掉
+    # 只读 640×360。仍按网络输入尺寸组批，补边后的形状不一致时不会被拼进同一批
     groups = {}
     pending = list(pairs)
     pending.append(None)
@@ -240,6 +229,10 @@ def _run_epoch(net, pairs, optimizer):
                     loss = plate_loss(logits, targets)
             total += float(loss.detach()) * images.shape[0]
             seen += images.shape[0]
+            # 这一批已经反传，回到本行覆盖已经训练的帧数
+            if training:
+                text = "epoch %d  trained %d/%d" % (epoch, seen, len(pairs))
+                print("\r" + text, end="", flush=True)
             # 训练时不解码。验证时用同一张分数图试几个阈值
             if not training:
                 item = 0
@@ -256,6 +249,9 @@ def _run_epoch(net, pairs, optimizer):
                         bucket[2] += gt_n
                     item += 1
     mean = total / float(seen) if seen else 0.0
+    # 进度一直占着同一行，这一轮结束再换行，汇总才不会贴在进度后面
+    if training:
+        print("", flush=True)
     return mean, counts, seen
 
 
@@ -333,7 +329,7 @@ def main():
             handle.write("resume %s\n" % previous.get("path"))
     end_epoch = epoch + _EPOCHS - 1
     while epoch <= end_epoch:
-        train_loss, _, train_seen = _run_epoch(net, train_pairs, optimizer)
+        train_loss, _, train_seen = _run_epoch(net, train_pairs, optimizer, epoch)
         val_loss, counts, val_seen = _run_epoch(net, val_pairs, None)
         threshold, f1 = _best_threshold(counts)
         line = "epoch %d  train %.4f (%d)  val %.4f (%d)  %s  f1 %.3f" % (

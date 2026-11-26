@@ -5,7 +5,7 @@
 只缩小、不放大。原图不比目标宽时不另存。已经带 _w宽度 的文件不再缩小。
 
 归一化标签按宽、高各自的比例缩放后数值不变，缩小图沿用同一份 txt。
-输出在 plate_score_net/训练数据，划分与原来的 train / val 相同。
+输出在 plate_score_net/train_data，划分与原来的 train / val 相同。
 """
 
 import os
@@ -21,7 +21,7 @@ import annotate  # noqa: E402
 
 _ROOT = os.path.dirname(os.path.abspath(__file__))
 _SRC = os.path.join(os.path.dirname(_ROOT), "plate_data_tool", "dataset")
-_DST = os.path.join(_ROOT, "训练数据")
+_DST = os.path.join(_ROOT, "train_data")
 _SPLITS = ("train", "val")
 
 

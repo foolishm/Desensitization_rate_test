@@ -25,6 +25,7 @@ def capture_param_snapshot():
         "PLATE_DETECT_ENABLED": cfg.PLATE_DETECT_ENABLED,
         "PLATE_BACKEND": cfg.PLATE_BACKEND,
         "PLATE_SCORE_THRESHOLD": cfg.PLATE_SCORE_THRESHOLD,
+        "PLATE_MIN_SHORT_SIDE": cfg.PLATE_MIN_SHORT_SIDE,
     }
     return snapshot
 
@@ -232,6 +233,7 @@ def _add_method(doc, report):
         ("车牌定位", _on_off(params.get("PLATE_DETECT_ENABLED", False))),
         ("车牌检测网络", _plate_backend_name(params.get("PLATE_BACKEND", 0))),
         ("车牌置信度阈值", params.get("PLATE_SCORE_THRESHOLD", "")),
+        ("最小车牌短边(px)", params.get("PLATE_MIN_SHORT_SIDE", "")),
     ])
     return
 

@@ -3,3 +3,59 @@ epoch 2  train 0.0252 (25000)  val 0.0164 (6250)  thr 0.80  P 0.431  R 0.985  hi
 epoch 3  train 0.0190 (25000)  val 0.0124 (6250)  thr 0.80  P 0.492  R 0.990  hit 7726/7806  pred 15694  f1 0.658
 epoch 4  train 0.0168 (25000)  val 0.0187 (6250)  thr 0.80  P 0.293  R 0.987  hit 7705/7806  pred 26305  f1 0.452
 epoch 5  train 0.0158 (25000)  val 0.0122 (6250)  thr 0.80  P 0.499  R 0.992  hit 7742/7806  pred 15530  f1 0.664
+epoch 6  train 0.0148 (25000)  val 0.0127 (6250)  thr 0.80  P 0.470  R 0.990  hit 7726/7806  pred 16448  f1 0.637
+epoch 7  train 0.0140 (25000)  val 0.0105 (6250)  thr 0.80  P 0.581  R 0.994  hit 7756/7806  pred 13346  f1 0.733
+epoch 8  train 0.0132 (25000)  val 0.0115 (6250)  thr 0.80  P 0.522  R 0.994  hit 7761/7806  pred 14875  f1 0.684
+epoch 9  train 0.0134 (25000)  val 0.0111 (6250)  thr 0.80  P 0.655  R 0.990  hit 7731/7806  pred 11812  f1 0.788
+epoch 10  train 0.0122 (25000)  val 0.0112 (6250)  thr 0.80  P 0.558  R 0.993  hit 7755/7806  pred 13903  f1 0.714
+epoch 11  train 0.0123 (25000)  val 0.0102 (6250)  thr 0.80  P 0.590  R 0.994  hit 7760/7806  pred 13158  f1 0.740
+epoch 12  train 0.0118 (25000)  val 0.0108 (6250)  thr 0.80  P 0.588  R 0.993  hit 7753/7806  pred 13175  f1 0.739
+epoch 13  train 0.0115 (25000)  val 0.0098 (6250)  thr 0.80  P 0.605  R 0.994  hit 7756/7806  pred 12818  f1 0.752
+epoch 14  train 0.0117 (25000)  val 0.0136 (6250)  thr 0.80  P 0.375  R 0.994  hit 7756/7806  pred 20683  f1 0.544
+epoch 15  train 0.0115 (25000)  val 0.0096 (6250)  thr 0.80  P 0.611  R 0.995  hit 7770/7806  pred 12719  f1 0.757
+epoch 16  train 0.0112 (25000)  val 0.0100 (6250)  thr 0.80  P 0.580  R 0.994  hit 7762/7806  pred 13382  f1 0.733
+epoch 17  train 0.0111 (25000)  val 0.0097 (6250)  thr 0.80  P 0.561  R 0.995  hit 7770/7806  pred 13849  f1 0.718
+epoch 18  train 0.0108 (25000)  val 0.0107 (6250)  thr 0.80  P 0.628  R 0.994  hit 7756/7806  pred 12347  f1 0.770
+epoch 19  train 0.0107 (25000)  val 0.0103 (6250)  thr 0.80  P 0.652  R 0.993  hit 7755/7806  pred 11890  f1 0.787
+epoch 20  train 0.0108 (25000)  val 0.0119 (6250)  thr 0.80  P 0.451  R 0.993  hit 7754/7806  pred 17183  f1 0.621
+resume E:\Users\Administrator\Desktop\Desensitization_rate_test\plate_score_net\runs\score_640\best.pt
+epoch 16  train 0.0122 (25855)  val 0.0101 (6344)  thr 0.80  P 0.610  R 0.995  hit 7772/7814  pred 12739  f1 0.756
+epoch 17  train 0.0117 (25855)  val 0.0106 (6344)  thr 0.80  P 0.571  R 0.994  hit 7766/7814  pred 13609  f1 0.725
+epoch 18  train 0.0112 (25855)  val 0.0098 (6344)  thr 0.80  P 0.589  R 0.995  hit 7773/7814  pred 13201  f1 0.740
+epoch 19  train 0.0111 (25855)  val 0.0104 (6344)  thr 0.80  P 0.624  R 0.995  hit 7776/7814  pred 12469  f1 0.767
+epoch 20  train 0.0109 (25855)  val 0.0100 (6344)  thr 0.80  P 0.578  R 0.993  hit 7758/7814  pred 13430  f1 0.730
+epoch 21  train 0.0109 (25855)  val 0.0108 (6344)  thr 0.80  P 0.657  R 0.993  hit 7758/7814  pred 11808  f1 0.791
+epoch 22  train 0.0105 (25855)  val 0.0103 (6344)  thr 0.80  P 0.683  R 0.993  hit 7757/7814  pred 11349  f1 0.810
+epoch 23  train 0.0103 (25855)  val 0.0089 (6344)  thr 0.80  P 0.597  R 0.995  hit 7777/7814  pred 13021  f1 0.747
+epoch 24  train 0.0107 (25855)  val 0.0107 (6344)  thr 0.80  P 0.656  R 0.993  hit 7762/7814  pred 11837  f1 0.790
+epoch 25  train 0.0101 (25855)  val 0.0093 (6344)  thr 0.80  P 0.632  R 0.994  hit 7771/7814  pred 12305  f1 0.773
+epoch 26  train 0.0102 (25855)  val 0.0094 (6344)  thr 0.80  P 0.633  R 0.994  hit 7769/7814  pred 12280  f1 0.773
+epoch 27  train 0.0100 (25855)  val 0.0105 (6344)  thr 0.80  P 0.510  R 0.995  hit 7778/7814  pred 15250  f1 0.674
+epoch 28  train 0.0101 (25855)  val 0.0111 (6344)  thr 0.80  P 0.518  R 0.995  hit 7772/7814  pred 15005  f1 0.681
+epoch 29  train 0.0099 (25855)  val 0.0102 (6344)  thr 0.80  P 0.597  R 0.994  hit 7764/7814  pred 13002  f1 0.746
+epoch 30  train 0.0106 (25855)  val 0.0125 (6344)  thr 0.80  P 0.654  R 0.993  hit 7756/7814  pred 11867  f1 0.788
+resume E:\Users\Administrator\Desktop\Desensitization_rate_test\plate_score_net\runs\score_640\best.pt
+epoch 24  train 0.0099 (18594)  val 0.0097 (4965)  thr 0.80  P 0.607  R 0.995  hit 5961/5992  pred 9813  f1 0.754
+epoch 25  train 0.0096 (18594)  val 0.0117 (4965)  thr 0.80  P 0.658  R 0.993  hit 5952/5992  pred 9050  f1 0.791
+epoch 26  train 0.0094 (18594)  val 0.0102 (4965)  thr 0.80  P 0.629  R 0.994  hit 5958/5992  pred 9477  f1 0.770
+epoch 27  train 0.0098 (18594)  val 0.0105 (4965)  thr 0.80  P 0.714  R 0.991  hit 5941/5992  pred 8317  f1 0.830
+epoch 28  train 0.0093 (18594)  val 0.0120 (4965)  thr 0.80  P 0.725  R 0.991  hit 5937/5992  pred 8191  f1 0.837
+epoch 29  train 0.0092 (18594)  val 0.0149 (4965)  thr 0.80  P 0.423  R 0.992  hit 5942/5992  pred 14045  f1 0.593
+epoch 30  train 0.0096 (18594)  val 0.0100 (4965)  thr 0.80  P 0.657  R 0.994  hit 5954/5992  pred 9069  f1 0.791
+epoch 31  train 0.0088 (18594)  val 0.0113 (4965)  thr 0.80  P 0.702  R 0.992  hit 5946/5992  pred 8474  f1 0.822
+epoch 32  train 0.0093 (18594)  val 0.0107 (4965)  thr 0.80  P 0.628  R 0.994  hit 5956/5992  pred 9477  f1 0.770
+epoch 33  train 0.0092 (18594)  val 0.0097 (4965)  thr 0.80  P 0.669  R 0.994  hit 5958/5992  pred 8906  f1 0.800
+epoch 34  train 0.0092 (18594)  val 0.0099 (4965)  thr 0.80  P 0.677  R 0.993  hit 5951/5992  pred 8792  f1 0.805
+epoch 35  train 0.0092 (18594)  val 0.0099 (4965)  thr 0.80  P 0.590  R 0.995  hit 5962/5992  pred 10099  f1 0.741
+epoch 36  train 0.0090 (18594)  val 0.0105 (4965)  thr 0.80  P 0.640  R 0.995  hit 5962/5992  pred 9315  f1 0.779
+epoch 37  train 0.0090 (18594)  val 0.0119 (4965)  thr 0.80  P 0.716  R 0.992  hit 5946/5992  pred 8303  f1 0.832
+epoch 38  train 0.0085 (18594)  val 0.0108 (4965)  thr 0.80  P 0.580  R 0.993  hit 5953/5992  pred 10256  f1 0.733
+resume E:\Users\Administrator\Desktop\Desensitization_rate_test\plate_score_net\runs\score_640\best.pt
+resume E:\Users\Administrator\Desktop\Desensitization_rate_test\plate_score_net\runs\score_640\best.pt
+resume E:\Users\Administrator\Desktop\Desensitization_rate_test\plate_score_net\runs\score_640\best.pt
+resume E:\Users\Administrator\Desktop\Desensitization_rate_test\plate_score_net\runs\score_640\best.pt
+epoch 25  train 0.0107 (18922)  val 0.0100 (5000)  thr 0.80  P 0.606  R 0.995  hit 5968/6000  pred 9856  f1 0.753
+epoch 26  train 0.0098 (18922)  val 0.0096 (5000)  thr 0.80  P 0.637  R 0.995  hit 5970/6000  pred 9372  f1 0.777
+epoch 27  train 0.0099 (18922)  val 0.0136 (5000)  thr 0.80  P 0.700  R 0.989  hit 5935/6000  pred 8484  f1 0.820
+epoch 28  train 0.0101 (18922)  val 0.0119 (5000)  thr 0.80  P 0.482  R 0.993  hit 5959/6000  pred 12363  f1 0.649
+epoch 29  train 0.0095 (18922)  val 0.0095 (5000)  thr 0.80  P 0.632  R 0.994  hit 5966/6000  pred 9445  f1 0.773

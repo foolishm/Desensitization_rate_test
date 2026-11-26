@@ -22,6 +22,7 @@
   "MOSAIC_KINDS": [
     "fine"
   ],
-  "last_video_dir": "E:\\Users\\Administrator\\Desktop\\project\\algo\\cat",
-  "PLATE_BACKEND": 1
+  "last_video_dir": "E:\\Users\\Administrator\\Desktop\\project\\algo\\脱敏视频",
+  "PLATE_BACKEND": 1,
+  "PLATE_MIN_SHORT_SIDE": 6
 }

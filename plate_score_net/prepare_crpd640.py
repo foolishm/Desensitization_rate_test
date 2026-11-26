@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""删掉现有训练数据，把 datasets 里的 CRPD 做成只含 640 宽的训练集。
+"""删掉现有 train_data，把 datasets 里的 CRPD 做成只含 640 宽的训练集。
 
 比 640 宽的图缩到 640，文件名以 _w640 结尾。不放大。
 原图宽不超过 640 的原样放进来，不改名加档位。
@@ -20,7 +20,7 @@ import annotate  # noqa: E402
 
 _ROOT = os.path.dirname(os.path.abspath(__file__))
 _DATASETS = os.path.join(os.path.dirname(_ROOT), "datasets")
-_DST = os.path.join(_ROOT, "训练数据")
+_DST = os.path.join(_ROOT, "train_data")
 _WIDTH = 640
 _SPLITS = ("train", "val")
 
@@ -73,7 +73,7 @@ def _label_text(width, height, quads):
 
 
 def _reset_training():
-    """删掉旧的训练数据，只留下 train / val 两个空目录。"""
+    """删掉旧的 train_data，只留下 train / val 两个空目录。"""
     if os.path.isdir(_DST):
         shutil.rmtree(_DST)
     for split in _SPLITS:

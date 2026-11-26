@@ -10,7 +10,6 @@ import _bootstrap  # noqa: F401
 
 import desensitization_checker as dc
 import face_video_detector as f
-from app.detect.plate import _is_false_plate_text
 
 
 def main():
@@ -33,11 +32,6 @@ def main():
     plates = dc.tally_aligned_plates(only_faces)
     total = dc.combine_object_rates(faces, plates)
     ok = ok and plates["rate"] is None and total["should"] == 2 and total["done"] == 2
-
-    ok = ok and _is_false_plate_text("0km/hh") and _is_false_plate_text("0 kmh")
-    ok = ok and _is_false_plate_text("消防控制室")
-    ok = ok and not _is_false_plate_text("A6577") and not _is_false_plate_text("粤A12345")
-    ok = ok and not _is_false_plate_text("")
 
     f.load_params()
     det = f.PlateDetector()

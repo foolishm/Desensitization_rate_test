@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""把 CCPD 文件名里的车牌框写成 13 列标签，挂进训练数据，然后开始训练。
+"""把 CCPD 文件名里的车牌框写成 13 列标签，挂进 train_data，然后开始训练。
 
 原图不复制第二份，同一块盘上用硬链接。
 CCPD2020 用自带的 train / val，test 不写入。
@@ -19,7 +19,7 @@ import annotate
 
 _ROOT = os.path.dirname(os.path.abspath(__file__))
 _REPO = os.path.dirname(_ROOT)
-_TRAIN = os.path.join(_ROOT, "训练数据")
+_TRAIN = os.path.join(_ROOT, "train_data")
 _GREEN = os.path.join(_REPO, "CCPD2020", "ccpd_green")
 _ZIP = os.path.join(_REPO, "datasets", "CCPD", "ccpd2019train.zip")
 _EXTRACT = os.path.join(_REPO, "datasets", "CCPD", "ccpd2019")

@@ -11,6 +11,7 @@ import cv2
 from app import settings as cfg
 from app.settings import last_video_dir, remember_video_dir
 from app.detect.analyze import FrameAnalyzerPool
+from app.detect.track import LostFrameHold
 from app.report.desens_docx import capture_param_snapshot, write_desens_docx
 from app.theme import (
     ACCENT, BG_CARD, BG_HOVER, BG_PANEL, BORDER, BTN_NORMAL_BORDER, FG, FG_FAINT,
@@ -147,6 +148,7 @@ class DesensMixin(object):
 
             # 原视频不检测马赛克；脱敏视频与参数页「预处理涂抹马赛克」一致
             pool = FrameAnalyzerPool(with_mosaic=(not is_src) and cfg.MOSAIC_MASK_ENABLED)
+            plate_hold = LostFrameHold()
             try:
                 for frame_idx, result in pool.run(_frames(), _still_alive):
                     if result.record is not None:
@@ -157,9 +159,11 @@ class DesensMixin(object):
                         faces.append((frame_idx, result.boxes))
                         # 实时注入框数据，让播放到该帧时能立即显示检测框（边检测边显示）
                         view.face_boxes_by_frame[frame_idx] = result.boxes
-                    if result.plates:
-                        plates.append((frame_idx, result.plates))
-                        view.plate_boxes_by_frame[frame_idx] = result.plates
+                    # 本帧没检出时，容忍帧数内仍沿用上一帧的车牌框
+                    held_plates = plate_hold.step(result.plates)
+                    if held_plates:
+                        plates.append((frame_idx, held_plates))
+                        view.plate_boxes_by_frame[frame_idx] = held_plates
                     idx = frame_idx + 1   # 已完成帧数
                     # 进度（写共享变量，轮询刷新）；未知总帧时不按 1 当总分母，避免第 1 帧就显示 100%
                     if total > 0:

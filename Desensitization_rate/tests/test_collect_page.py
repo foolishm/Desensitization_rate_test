@@ -33,11 +33,19 @@ def _check_steps():
     ok = ok and pending[1]["boxes"] == []
     ok = ok and f.next_pending_index(pending, 5) == 20
     ok = ok and f.next_pending_index(pending, 20) is None
-    marks = [10, 20, 30]
+    marks = [10, 20, 30, 40, 50]
     ok = ok and f.neighbor_frame(marks, 20, True) == 30
     ok = ok and f.neighbor_frame(marks, 20, False) == 10
-    ok = ok and f.neighbor_frame(marks, 30, True) is None
+    ok = ok and f.neighbor_frame(marks, 50, True) is None
     ok = ok and f.neighbor_frame(marks, 10, False) is None
+    # 跳过帧数按列表条数计。当前这一条不计入。不在列表里时从紧邻的一条开始数
+    ok = ok and f.neighbor_frame(marks, 20, True, 2) == 40
+    ok = ok and f.neighbor_frame(marks, 30, False, 2) == 10
+    ok = ok and f.neighbor_frame(marks, 20, False, 2) is None
+    ok = ok and f.neighbor_frame(marks, 20, True, 4) is None
+    ok = ok and f.neighbor_frame(marks, 25, True, 1) == 30
+    ok = ok and f.neighbor_frame(marks, 25, True, 2) == 40
+    ok = ok and f.neighbor_frame(marks, 25, False, 2) == 10
     ok = ok and "负样本" in f.pending_line(5, 0, None, 25)
     ok = ok and "2框" in f.pending_line(20, 2, 65, 25)
     ok = ok and "01:05" in f.pending_line(20, 2, 65, 25)

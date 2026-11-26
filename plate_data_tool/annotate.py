@@ -3,7 +3,7 @@
 
 画框、确认和抽帧都在这里。每次确认同时写两份结果：
 本目录「标注结果」里的 json，以及 dataset 下的图片和 13 列标签。
-右侧勾选的宽度会再写入 plate_score_net/训练数据，只缩小不放大。
+右侧勾选的宽度会再写入 plate_score_net/train_data，只缩小不放大。
 框一律记为单层牌。没有框的帧是负样本，图片仍保存，标签文件为空。
 """
 
@@ -18,9 +18,9 @@ import numpy as np
 _ROOT = os.path.dirname(os.path.abspath(__file__))
 _OUT_DIR = os.path.join(_ROOT, "标注结果")
 _DATASET = os.path.join(_ROOT, "dataset")
-_TRAIN = os.path.join(os.path.dirname(_ROOT), "plate_score_net", "训练数据")
+_TRAIN = os.path.join(os.path.dirname(_ROOT), "plate_score_net", "train_data")
 _WIDTH_FILE = os.path.join(_ROOT, "分辨率.json")
-# 训练用的宽度。2K、4K 不采集：检测时更宽的档不会把 720P 放大，训练数据里也没有这两档
+# 训练用的宽度。2K、4K 不采集：检测时更宽的档不会把 720P 放大，train_data 里也没有这两档
 SCALE_WIDTHS = (640, 854, 1280, 1920)
 _MAX_W = 1600
 _MAX_H = 900

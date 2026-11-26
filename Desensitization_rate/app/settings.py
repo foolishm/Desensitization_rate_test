@@ -24,6 +24,7 @@ PLATE_BACKEND = 0
 FACE_DETECT_ENABLED = True
 PLATE_DETECT_ENABLED = True
 PLATE_SCORE_THRESHOLD = 0.25
+PLATE_MIN_SHORT_SIDE = 4      # X_V1.0 在宽 640 的画面上丢掉短边小于此值的框
 YUNET_SCORE_THRESHOLD = 0.6   # 检测置信度阈值：越高越严格（少误检）。默认 0.6。
 YUNET_NMS_THRESHOLD = 0.3     # 非极大值抑制阈值，抑制重叠框
 YUNET_INPUT_SCALE = 1.0       # 输入帧缩放比例：1.0 = 不降分辨率（在原分辨率上检测，远处人脸最准）。
@@ -166,12 +167,16 @@ PARAM_DEFS = [
          ("yolov5n-0.5", 0),
          ("X_V1.0", 1),
      ],
-     "help": "yolov5n-0.5 是车牌检测模型。X_V1.0 是自己搭建的分数图。"
-          "两者都先按「缩放目标分辨率」缩小画面，框再映回原图。"
-          "选 X_V1.0 时，把下面的置信度调到 0.8 左右。"},
+     "help": "yolov5n-0.5 是车牌检测模型，跟随「缩放目标分辨率」。"
+          "X_V1.0 是按宽 640 训练的分数图，比 640 宽的画面会先缩到 640，短边小于「最小车牌短边」的框丢掉。"
+          "选 X_V1.0 时，把下面的置信度调到 0.8。"},
     {"key": "PLATE_SCORE_THRESHOLD", "label": "车牌置信度阈值", "type": "float",
      "default": 0.25, "min": 0.1, "max": 0.99, "step": 0.05,
      "help": "yolov5n-0.5 用 0.25，远处小牌还能留下。X_V1.0 建议 0.8 左右，过低会多出误框。越高越严格。"},
+    {"key": "PLATE_MIN_SHORT_SIDE", "label": "最小车牌短边(px)", "type": "int",
+     "default": 4, "min": 1, "max": 64, "step": 1,
+     "help": "只对 X_V1.0 生效。在缩到宽 640 的画面上，宽或高小于此值的框丢掉。"
+          "默认 4。调大可以去掉碎点，远处只有几像素高的牌也会一起丢掉。"},
     {"key": "MIN_FACE_SIZE", "label": "最小人脸边长(px)", "type": "int",
      "default": 20, "min": 5, "max": 200, "step": 5,
      "help": "过滤小于该边长的检测框（阴影/噪点）。"},
@@ -189,7 +194,7 @@ PARAM_DEFS = [
      "help": "连续出现多少帧才确认真实人脸（阴影散点通常只出现 1~2 帧）。"},
     {"key": "LOST_FRAMES", "label": "轨迹丢失容忍帧数", "type": "int",
      "default": 5, "min": 1, "max": 30, "step": 1,
-     "help": "确认后连续丢失多少帧才移除该轨迹。"},
+     "help": "已确认的人脸，以及已经检出的车牌，连续丢失这么多帧才从结果里去掉。车牌不需要先连续确认。"},
     {"key": "FACIAL_LANDMARK_CHECK", "label": "五官二次校验", "type": "bool",
      "default": False,
      "help": "检测到人脸框后，再用 SCRFD 判断框内是否有眼/鼻/嘴(挡「只有耳朵/后脑勺」误检)。"
@@ -275,7 +280,7 @@ def apply_params(params):
     global MOSAIC_MASK_ENABLED, MOSAIC_MASK_COLOR, MOSAIC_MASK_THRESHOLD
     global MOSAIC_MASK_MIN_SIDE, MOSAIC_KINDS
     global FACE_DETECT_ENABLED, PLATE_DETECT_ENABLED, PLATE_SCORE_THRESHOLD
-    global PLATE_BACKEND
+    global PLATE_MIN_SHORT_SIDE, PLATE_BACKEND
     if "YUNET_SCORE_THRESHOLD" in params:
         YUNET_SCORE_THRESHOLD = float(params["YUNET_SCORE_THRESHOLD"])
     if "MIN_FACE_SIZE" in params:
@@ -316,6 +321,8 @@ def apply_params(params):
         PLATE_DETECT_ENABLED = bool(params["PLATE_DETECT_ENABLED"])
     if "PLATE_SCORE_THRESHOLD" in params:
         PLATE_SCORE_THRESHOLD = float(params["PLATE_SCORE_THRESHOLD"])
+    if "PLATE_MIN_SHORT_SIDE" in params:
+        PLATE_MIN_SHORT_SIDE = int(params["PLATE_MIN_SHORT_SIDE"])
     if "PLATE_BACKEND" in params:
         PLATE_BACKEND = int(params["PLATE_BACKEND"])
 
