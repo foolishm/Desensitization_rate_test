@@ -14,12 +14,12 @@ import sys
 import cv2
 import numpy as np
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "plate_data_tool"))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import annotate  # noqa: E402
 
 
 _ROOT = os.path.dirname(os.path.abspath(__file__))
-_DATASETS = os.path.join(os.path.dirname(_ROOT), "datasets")
+_DATASETS = os.path.join(os.path.dirname(os.path.dirname(_ROOT)), "datasets")
 _DST = os.path.join(_ROOT, "train_data")
 _WIDTH = 640
 _SPLITS = ("train", "val")
@@ -83,15 +83,16 @@ def _reset_training():
 
 
 def _sources():
-    """datasets 里每个 train / val 的 images 目录。test 不收。"""
+    """datasets 里每个 images/train 和 images/val。test 不收。"""
     found = []
     if os.path.isdir(_DATASETS):
         for dirpath, dirnames, _filenames in os.walk(_DATASETS):
             dirnames.sort()
-            if os.path.basename(dirpath) != "images":
-                continue
-            split = os.path.basename(os.path.dirname(dirpath))
+            split = os.path.basename(dirpath)
             if split not in _SPLITS:
+                continue
+            # 只收 images/train、images/val，跳过别的名叫 train 的目录
+            if os.path.basename(os.path.dirname(dirpath)) != "images":
                 continue
             group = os.path.basename(os.path.dirname(os.path.dirname(dirpath)))
             found.append((split, group, dirpath))
@@ -101,7 +102,7 @@ def _sources():
 
 def _export_dir(split, group, image_dir, counts):
     """把一个 images 目录写成 640 训练图。"""
-    label_dir = os.path.join(os.path.dirname(image_dir), "labels")
+    label_dir = os.path.join(os.path.dirname(os.path.dirname(image_dir)), "labels", split)
     names = sorted(os.listdir(image_dir))
     for name in names:
         stem, ext = os.path.splitext(name)

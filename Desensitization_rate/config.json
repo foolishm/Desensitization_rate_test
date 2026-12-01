@@ -5,7 +5,7 @@
   "SKIN_MIN_SIZE": 60,
   "SKIN_RATIO_THRESHOLD": 0.1,
   "CONFIRM_FRAMES": 3,
-  "LOST_FRAMES": 5,
+  "LOST_FRAMES": 3,
   "FACIAL_LANDMARK_CHECK": false,
   "LANDMARK_MIN_POINTS": 1,
   "SCRFD_THRESHOLD": 0.3,
@@ -18,11 +18,11 @@
   "MOSAIC_MASK_MIN_SIDE": 6,
   "FACE_DETECT_ENABLED": false,
   "PLATE_DETECT_ENABLED": true,
-  "PLATE_SCORE_THRESHOLD": 0.8,
+  "PLATE_SCORE_THRESHOLD": 0.7,
   "MOSAIC_KINDS": [
     "fine"
   ],
-  "last_video_dir": "E:\\Users\\Administrator\\Desktop\\project\\algo\\脱敏视频",
+  "last_video_dir": "E:\\Users\\Administrator\\Desktop\\project\\algo\\cat",
   "PLATE_BACKEND": 1,
-  "PLATE_MIN_SHORT_SIDE": 6
+  "PLATE_MIN_SHORT_SIDE": 8
 }

@@ -36,7 +36,7 @@ def main():
         scaled = os.path.join(train, "images", "train", "sample_000001_w640.jpg")
         label = os.path.join(train, "labels", "train", "sample_000001_w640.txt")
         original = os.path.join(train, "images", "train", "sample_000001.jpg")
-        ok = ok and os.path.isfile(scaled) and os.path.isfile(label) and os.path.isfile(original)
+        ok = ok and os.path.isfile(scaled) and os.path.isfile(label) and not os.path.isfile(original)
         data = np.fromfile(scaled, dtype=np.uint8)
         image = cv2.imdecode(data, cv2.IMREAD_COLOR)
         ok = ok and image is not None and image.shape[1] == 640 and image.shape[0] == 360
@@ -55,12 +55,14 @@ def main():
         # 取消勾选后，这一帧已有的缩小图删掉
         annotate.export_frame("train", "sample_000001", wide, _box(), [], dataset, train)
         ok = ok and not os.path.isfile(scaled)
-        ok = ok and os.path.isfile(original)
+        ok = ok and not os.path.isfile(original)
         # 换到验证集时，训练集里的原图和缩小图一起删
         annotate.export_frame("val", "sample_000001", wide, _box(), [640], dataset, train)
         train_left = os.path.join(train, "images", "train", "sample_000001.jpg")
         val_scaled = os.path.join(train, "images", "val", "sample_000001_w640.jpg")
+        val_original = os.path.join(train, "images", "val", "sample_000001.jpg")
         ok = ok and not os.path.isfile(train_left) and os.path.isfile(val_scaled)
+        ok = ok and not os.path.isfile(val_original)
     finally:
         shutil.rmtree(root, ignore_errors=True)
     print("PASS" if ok else "FAIL")

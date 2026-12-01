@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """只用 640×360 的图训练一套分数图权重。
 
-训练集和验证集只留宽 640、高 360 的图。文件名带 _w640 但高度不是 360 的不读。
+训练集和验证集里的图都是 640×360。
 空标签的负样本保留。
 权重只在 runs/score_640 里接着训。目录里还没有权重时随机初始化。
 不读 runs/score_multi 的 best.pt 或 last.pt。
@@ -37,45 +37,42 @@ _BATCH = 4
 _LR = 1e-3
 _SEED = 0
 _IOU = 0.3
-_WIDTH = 640
-_HEIGHT = 360
 _MIN_SHORT_SIDE = 4
+
+
+def _epoch_count(text):
+    """轮次必须是正整数。不合法时返回 0。"""
+    count = 0
+    stripped = str(text).strip()
+    # 只接受正整数，0、小数和别的文字都不用
+    if stripped.isdigit():
+        count = int(stripped)
+    if count < 1:
+        count = 0
+    return count
+
+
+def _train_threads():
+    """运算线程：留两个核给界面，最多 6 个。和检测工具的工作线程数一样。"""
+    return max(1, min(6, (os.cpu_count() or 2) - 2))
+
+
 _THRESHOLDS = (0.2, 0.35, 0.5, 0.65, 0.8)
 
 
-def _image_size(path):
-    """图片宽和高。读失败时返回 (0, 0)，调用方会丢掉这张。"""
-    width = 0
-    height = 0
-    data = np.fromfile(path, dtype=np.uint8)
-    image = cv2.imdecode(data, cv2.IMREAD_COLOR)
-    # 读不出来就当 0，后面和 640×360 对不上
-    if image is not None:
-        height = int(image.shape[0])
-        width = int(image.shape[1])
-    return width, height
-
-
-def _keep_640(path):
-    """只留正好 640×360 的图。文件名带 _w640 但高度不是 360 的也丢掉。"""
-    width, height = _image_size(path)
-    keep = width == _WIDTH and height == _HEIGHT
-    return keep
-
-
-def _samples(split):
-    """一个划分里要参与这次 640 训练的图片和同名标签。标签可以是空文件。"""
-    image_dir = os.path.join(_DATASET, "images", split)
-    label_dir = os.path.join(_DATASET, "labels", split)
+def _samples(split, dataset):
+    """一个划分里的图片和同名标签。标签可以是空文件。目录不存在时为空。"""
+    image_dir = os.path.join(dataset, "images", split)
+    label_dir = os.path.join(dataset, "labels", split)
     pairs = []
-    for name in sorted(os.listdir(image_dir)):
-        stem, ext = os.path.splitext(name)
-        if ext.lower() not in (".jpg", ".jpeg", ".png"):
-            continue
-        image_path = os.path.join(image_dir, name)
-        if not _keep_640(image_path):
-            continue
-        pairs.append((image_path, os.path.join(label_dir, stem + ".txt")))
+    if os.path.isdir(image_dir):
+        for name in sorted(os.listdir(image_dir)):
+            stem, ext = os.path.splitext(name)
+            if ext.lower() not in (".jpg", ".jpeg", ".png"):
+                continue
+            pairs.append((
+                os.path.join(image_dir, name),
+                os.path.join(label_dir, stem + ".txt")))
     return pairs
 
 
@@ -180,7 +177,7 @@ def _load_one(image_path, label_path):
 
 
 def _run_epoch(net, pairs, optimizer, epoch=0):
-    """一个 epoch。optimizer 为空时只做验证，不算梯度。训练时刷新已训练帧数。"""
+    """一个 epoch。optimizer 为空时只做验证，不算梯度。训练和验证都在本行刷新已处理帧数。"""
     training = optimizer is not None
     if training:
         net.train()
@@ -229,12 +226,10 @@ def _run_epoch(net, pairs, optimizer, epoch=0):
                     loss = plate_loss(logits, targets)
             total += float(loss.detach()) * images.shape[0]
             seen += images.shape[0]
-            # 这一批已经反传，回到本行覆盖已经训练的帧数
+            # 训练在反传后刷新。验证先把这批的几个阈值解码完再刷新
             if training:
                 text = "epoch %d  trained %d/%d" % (epoch, seen, len(pairs))
-                print("\r" + text, end="", flush=True)
-            # 训练时不解码。验证时用同一张分数图试几个阈值
-            if not training:
+            else:
                 item = 0
                 while item < images.shape[0]:
                     scale, content_w, content_h, gts = metas[item]
@@ -248,10 +243,10 @@ def _run_epoch(net, pairs, optimizer, epoch=0):
                         bucket[1] += pred_n
                         bucket[2] += gt_n
                     item += 1
+                text = "epoch %d  val %d/%d" % (epoch, seen, len(pairs))
+            # 行尾再加一个回车，界面不用等下一批就能确定这一行已经写完
+            print("\r" + text + "\r", end="", flush=True)
     mean = total / float(seen) if seen else 0.0
-    # 进度一直占着同一行，这一轮结束再换行，汇总才不会贴在进度后面
-    if training:
-        print("", flush=True)
     return mean, counts, seen
 
 
@@ -300,59 +295,83 @@ def _load_previous(net):
 
 
 def main():
+    # 网络用多线程算。留两个核给界面，读图不再另开一池和它抢核
+    torch.set_num_threads(_train_threads())
+    torch.set_num_interop_threads(1)
+    cv2.setNumThreads(1)
     random.seed(_SEED)
     torch.manual_seed(_SEED)
-    train_pairs = _samples("train")
-    val_pairs = _samples("val")
-    os.makedirs(_OUT_DIR, exist_ok=True)
-    net = PlateScoreNet()
-    previous = _load_previous(net)
-    params = sum(item.numel() for item in net.parameters())
-    optimizer = torch.optim.Adam(net.parameters(), lr=_LR)
-    print("data %s" % _DATASET)
-    print("train %d  val %d  params %d  device cpu" % (len(train_pairs), len(val_pairs), params))
-    log_path = os.path.join(_OUT_DIR, "results.txt")
-    best_loss = None
-    epoch = 1
-    if previous is not None:
-        epoch = int(previous.get("epoch") or 0) + 1
-        same_split = (
-            previous.get("train_count") == len(train_pairs)
-            and previous.get("val_count") == len(val_pairs))
-        # 图片数量变了，旧验证损失是另一份数据上的，不能拿来决定要不要覆盖 best.pt
-        if same_split and previous.get("val_loss") is not None:
-            best_loss = float(previous["val_loss"])
-        print("resume %s  epoch %d  best_val %s" % (
-            previous.get("path"), epoch - 1,
-            "%.4f" % best_loss if best_loss is not None else "-"))
-        with open(log_path, "a", encoding="utf-8") as handle:
-            handle.write("resume %s\n" % previous.get("path"))
-    end_epoch = epoch + _EPOCHS - 1
-    while epoch <= end_epoch:
-        train_loss, _, train_seen = _run_epoch(net, train_pairs, optimizer, epoch)
-        val_loss, counts, val_seen = _run_epoch(net, val_pairs, None)
-        threshold, f1 = _best_threshold(counts)
-        line = "epoch %d  train %.4f (%d)  val %.4f (%d)  %s  f1 %.3f" % (
-            epoch, train_loss, train_seen, val_loss, val_seen,
-            _format_counts(counts, threshold), f1)
-        print(line, flush=True)
-        with open(log_path, "a", encoding="utf-8") as handle:
-            handle.write(line + "\n")
-        state = {
-            "model": net.state_dict(),
-            "epoch": epoch,
-            "val_loss": val_loss,
-            "threshold": threshold,
-            "min_short_side": _MIN_SHORT_SIDE,
-            "train_count": len(train_pairs),
-            "val_count": len(val_pairs),
-        }
-        torch.save(state, os.path.join(_OUT_DIR, "last.pt"))
-        if best_loss is None or val_loss < best_loss:
-            best_loss = val_loss
-            torch.save(state, os.path.join(_OUT_DIR, "best.pt"))
-        epoch += 1
-    print("best_val_loss %.4f  saved %s" % (best_loss, _OUT_DIR))
+    dataset = _DATASET
+    epochs = _EPOCHS
+    # 第一个参数是数据目录，空着就用默认训练集
+    if len(sys.argv) > 1 and sys.argv[1].strip():
+        dataset = sys.argv[1]
+    # 第二个参数是本次训练轮次，不传时仍是默认 5 轮
+    if len(sys.argv) > 2:
+        epochs = _epoch_count(sys.argv[2])
+    train_pairs = []
+    val_pairs = []
+    # 轮次不合法时不读数据，也不动已有权重
+    if epochs > 0:
+        train_pairs = _samples("train", dataset)
+        val_pairs = _samples("val", dataset)
+    else:
+        print("bad epochs")
+    print("data %s" % dataset)
+    # 没有训练图就停，避免空数据把 best.pt 盖掉
+    if epochs > 0 and not train_pairs:
+        print("no train images")
+    # 轮次和训练图都有效才开始，避免空跑把 best.pt 盖掉
+    if epochs > 0 and train_pairs:
+        os.makedirs(_OUT_DIR, exist_ok=True)
+        net = PlateScoreNet()
+        previous = _load_previous(net)
+        params = sum(item.numel() for item in net.parameters())
+        optimizer = torch.optim.Adam(net.parameters(), lr=_LR)
+        print("train %d  val %d  epochs %d  params %d  device cpu  threads %d" % (
+            len(train_pairs), len(val_pairs), epochs, params, torch.get_num_threads()))
+        log_path = os.path.join(_OUT_DIR, "results.txt")
+        best_loss = None
+        # 轮次只在这一次训练里从 1 计，不读权重文件里记下的编号
+        epoch = 1
+        if previous is not None:
+            same_split = (
+                previous.get("train_count") == len(train_pairs)
+                and previous.get("val_count") == len(val_pairs))
+            # 图片数量变了，旧验证损失是另一份数据上的，不能拿来决定要不要覆盖 best.pt
+            if same_split and previous.get("val_loss") is not None:
+                best_loss = float(previous["val_loss"])
+            print("resume %s  best_val %s" % (
+                previous.get("path"),
+                "%.4f" % best_loss if best_loss is not None else "-"))
+            with open(log_path, "a", encoding="utf-8") as handle:
+                handle.write("resume %s\n" % previous.get("path"))
+        end_epoch = epoch + epochs - 1
+        while epoch <= end_epoch:
+            train_loss, _, train_seen = _run_epoch(net, train_pairs, optimizer, epoch)
+            val_loss, counts, val_seen = _run_epoch(net, val_pairs, None, epoch)
+            threshold, f1 = _best_threshold(counts)
+            line = "epoch %d  train %.4f (%d)  val %.4f (%d)  %s  f1 %.3f" % (
+                epoch, train_loss, train_seen, val_loss, val_seen,
+                _format_counts(counts, threshold), f1)
+            print(line, flush=True)
+            with open(log_path, "a", encoding="utf-8") as handle:
+                handle.write(line + "\n")
+            state = {
+                "model": net.state_dict(),
+                "epoch": epoch,
+                "val_loss": val_loss,
+                "threshold": threshold,
+                "min_short_side": _MIN_SHORT_SIDE,
+                "train_count": len(train_pairs),
+                "val_count": len(val_pairs),
+            }
+            torch.save(state, os.path.join(_OUT_DIR, "last.pt"))
+            if best_loss is None or val_loss < best_loss:
+                best_loss = val_loss
+                torch.save(state, os.path.join(_OUT_DIR, "best.pt"))
+            epoch += 1
+        print("best_val_loss %.4f  saved %s" % (best_loss, _OUT_DIR))
     return
 
 

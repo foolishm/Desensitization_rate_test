@@ -66,6 +66,7 @@ class VideoView:
         self._last_ch = 0
         self._display_q = queue.Queue(maxsize=2)
         self._display_pos = 0
+        self._shown_pos = 0          # 画面上正在显示的帧号，信息行用它
         self.show_boxes = bool(load_config().get(self.config_key, True))
         self.face_boxes_by_frame = {}
         self.plate_boxes_by_frame = {}
@@ -271,7 +272,7 @@ class VideoView:
         name = os.path.basename(path)
         self.lbl_info.config(
             text=f"文件：{name}\n分辨率：{self.width}×{self.height}\n"
-                 f"帧率：{self.fps:.1f} fps · 总帧数：{format_frame_count(self.total_frames)}\n待分析…")
+                 f"帧率：{self.fps:.1f} fps · {self.playback_frames_text()}\n待分析…")
         return True
 
     # ---------- 播放 ----------
@@ -857,7 +858,17 @@ class VideoView:
         self._set_progress_value(pos)
         return
 
+    def playback_frames_text(self):
+        """当前画面帧号和总帧数。还没导入时只留总帧数。"""
+        total = format_frame_count(self.total_frames)
+        text = "总帧数：%s" % total
+        # 已导入才带上当前播放帧；空窗口仍是原来的总帧数
+        if self.video_path:
+            text = "当前帧：%d / %s" % (self._shown_pos, text)
+        return text
+
     def _update_time(self, pos):
+        self._shown_pos = max(0, int(pos))
         cur_sec = duration_seconds(pos, self.fps)
         # 未知总帧：只显示当前时间
         if self.total_frames > 0:
@@ -898,6 +909,7 @@ class VideoView:
         self._stop.set()
         self._clear_display_q()
         self._display_pos = 0
+        self._shown_pos = 0
         self._reset_play_chrome()
         if self.cap is not None:
             self.cap.release()

@@ -127,7 +127,7 @@ def _tight_grid(score, gx, gy, gw, gh, threshold):
 
 
 def boxes_from_logits(logits, threshold, scale, content_width, content_height, min_short_side):
-    """分数图还原成传入画面上的 (x, y, w, h)。短边小于 min_short_side 的框丢掉。"""
+    """分数图还原成传入画面上的 (x, y, w, h)。两边都不比下限大的框丢掉。"""
     # 裁剪后再做 sigmoid，避免很大的负数把 exp 溢出
     clipped = np.clip(logits[0, 0], -50.0, 50.0)
     score = 1.0 / (1.0 + np.exp(-clipped))
@@ -143,8 +143,8 @@ def boxes_from_logits(logits, threshold, scale, content_width, content_height, m
         h = y2 - y
         if w <= 0 or h <= 0:
             continue
-        # 下限是网络输入上的像素，要在除回缩放比之前判断
-        if w < min_short_side or h < min_short_side:
+        # 下限是网络输入上的像素，要在除回缩放比之前判断。有一边更大就保留
+        if w <= min_short_side and h <= min_short_side:
             continue
         if scale != 1.0:
             x = x / scale

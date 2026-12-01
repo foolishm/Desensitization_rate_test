@@ -17,7 +17,7 @@ import numpy as np
 _SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 _REPO = os.path.abspath(os.path.join(_SCRIPT_DIR, "..", "..", "..", ".."))
 _DATASET = os.path.join(_REPO, "plate_data_tool", "dataset")
-_TRAIN = os.path.join(_REPO, "plate_score_net", "train_data")
+_TRAIN = os.path.join(_REPO, "plate_data_tool", "plate_score_net", "train_data")
 _WIDTH = 640
 _HEIGHT = 360
 _SPLITS = ("train", "val")

@@ -15,12 +15,12 @@ import sys
 import cv2
 import numpy as np
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "plate_data_tool"))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import annotate  # noqa: E402
 
 
 _ROOT = os.path.dirname(os.path.abspath(__file__))
-_SRC = os.path.join(os.path.dirname(_ROOT), "plate_data_tool", "dataset")
+_SRC = os.path.join(os.path.dirname(_ROOT), "dataset")
 _DST = os.path.join(_ROOT, "train_data")
 _SPLITS = ("train", "val")
 

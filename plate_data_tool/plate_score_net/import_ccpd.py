@@ -12,13 +12,13 @@ import subprocess
 import sys
 import zipfile
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "plate_data_tool"))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import annotate
 
 
 _ROOT = os.path.dirname(os.path.abspath(__file__))
-_REPO = os.path.dirname(_ROOT)
+_REPO = os.path.dirname(os.path.dirname(_ROOT))
 _TRAIN = os.path.join(_ROOT, "train_data")
 _GREEN = os.path.join(_REPO, "CCPD2020", "ccpd_green")
 _ZIP = os.path.join(_REPO, "datasets", "CCPD", "ccpd2019train.zip")

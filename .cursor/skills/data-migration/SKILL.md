@@ -13,13 +13,13 @@ description: >-
 
 `.cursor/skills/data-migration/scripts/merge_split.py`
 
-用 `plate_score_net/.venv/Scripts/python.exe` 执行。用户没说比例时用 `9:1`。说了别的比例就改 `--ratio`，格式是 `训练集:验证集`，例如 `8:2`。
+用 `plate_data_tool/plate_score_net/.venv/Scripts/python.exe` 执行。用户没说比例时用 `9:1`。说了别的比例就改 `--ratio`，格式是 `训练集:验证集`，例如 `8:2`。
 
 ```text
-plate_score_net/.venv/Scripts/python.exe .cursor/skills/data-migration/scripts/merge_split.py --ratio 9:1
+plate_data_tool/plate_score_net/.venv/Scripts/python.exe .cursor/skills/data-migration/scripts/merge_split.py --ratio 9:1
 ```
 
-跑完把脚本打印的数量告诉用户。不要接着运行 `plate_score_net/train.py`，除非用户明确要求开始训练。不要运行 `plate_score_net/prepare_crpd640.py`，它会删掉整个训练目录。
+跑完把脚本打印的数量告诉用户。不要接着运行 `plate_data_tool/plate_score_net/train.py`，除非用户明确要求开始训练。不要运行 `plate_data_tool/plate_score_net/prepare_crpd640.py`，它会删掉整个训练目录。
 
 ## 脚本会做的事
 

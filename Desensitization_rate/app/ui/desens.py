@@ -18,9 +18,7 @@ from app.theme import (
     FG_MUTED,
 )
 from app.ui import dialogs as messagebox
-from app.video.formats import (
-    format_frame_count, probe_frame_count, video_open_filetypes,
-)
+from app.video.formats import probe_frame_count, video_open_filetypes
 
 
 def _kind_count(enabled, count, name):
@@ -317,7 +315,7 @@ class DesensMixin(object):
         name = os.path.basename(view.video_path) if view.video_path else ""
         header = (f"文件：{name}\n"
                   f"分辨率：{view.width}×{view.height} · 帧率：{view.fps:.1f} fps\n"
-                  f"总帧数：{format_frame_count(view.total_frames)}\n")
+                  f"{view.playback_frames_text()}\n")
         # 帧数进度行
         if pct >= 100 and info is not None:
             progress = f"分析完成 · {done}/{total} 帧"
