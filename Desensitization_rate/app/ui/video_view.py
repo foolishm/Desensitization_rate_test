@@ -26,6 +26,9 @@ from app.video.formats import (
 )
 from app.settings import BOX_COLOR, BOX_THICKNESS
 
+# 顺播期间预处理可能跑在播放前面。只留这一窗口里的帧，避免整段视频堆在内存里。
+_READY_KEEP = 120
+
 
 class VideoView:
     """封装单个视频的预览窗口：画布 + 播放/暂停按钮 + 进度条 + 时间标签。
@@ -54,7 +57,10 @@ class VideoView:
         self._scrub_frame = 0        # 拖动目标帧，只由进度条写
         self._scrub_bound = False    # 已 bind_all 松手
         self._linear_seek = False    # True=裸流，后退只能重开文件
-        self._decode_idx = -1        # cap 当前解到的帧号
+        self._decode_idx = -1        # 顺播逻辑上的帧号
+        self._cap_pos = -1           # 播放用 VideoCapture 实际停在哪一帧
+        self._ready_frames = {}      # 预处理检测完的原帧，顺播优先拿这里
+        self._ready_lock = threading.Lock()
         self._cap_lock = threading.Lock()
         self._seek_gen = 0           # 跳转代次，新拖动作废旧线程
         self._exact_loading = False  # 列表精确跳转显示「加载中」
@@ -259,6 +265,7 @@ class VideoView:
         ok, frame = cap.read()
         if ok:
             self._decode_idx = 0
+            self._cap_pos = 0
             self._last_raw = frame
             self._show(self._draw_boxes(frame, 0))
         self._updating_progress = True
@@ -534,7 +541,43 @@ class VideoView:
                     self._last_raw = result_frame
             if result_ok:
                 self._frame_idx = clamped
+                self._cap_pos = clamped
         return result_ok, result_frame
+
+    def keep_decoded_frame(self, frame_idx, frame):
+        """检测完成后按帧号留下原帧。顺播从这里取，分析未结束时不再读文件。"""
+        if frame is None:
+            return
+        frame_idx = int(frame_idx)
+        with self._ready_lock:
+            self._ready_frames[frame_idx] = frame
+            # 没在播放时播放位置不前进，只留刚完成的这一帧
+            if self.playing:
+                floor = self._decode_idx
+            else:
+                floor = frame_idx
+            for old in list(self._ready_frames):
+                if old < floor:
+                    del self._ready_frames[old]
+            extra = len(self._ready_frames) - _READY_KEEP
+            # 超限时丢掉离播放位置最远的，下一帧仍留在缓存里
+            if extra > 0 and self.playing:
+                ahead = sorted(i for i in self._ready_frames if i > floor)
+                for old in ahead[-extra:]:
+                    del self._ready_frames[old]
+        return
+
+    def take_decoded_frame(self, frame_idx):
+        """取出检测时留下的这一帧。没有时返回 None。"""
+        frame = None
+        frame_idx = int(frame_idx)
+        with self._ready_lock:
+            frame = self._ready_frames.pop(frame_idx, None)
+            if frame is not None:
+                for old in list(self._ready_frames):
+                    if old < frame_idx:
+                        del self._ready_frames[old]
+        return frame
 
     def _begin_seek(self, exact=False):
         """作废上一次跳转，返回新代次。exact 时显示「加载中」。"""
@@ -556,7 +599,7 @@ class VideoView:
             if ok and gen == self._seek_gen:
                 drawn = self._draw_boxes(frame, self._frame_idx)
                 self._queued_exact_gen = gen
-                self._push_display(drawn, self._frame_idx)
+                self._push_display(self._fit_for_display(drawn), self._frame_idx)
                 self._seek_pending = None
         return
 
@@ -573,27 +616,19 @@ class VideoView:
             t0 = time.time()
             action = "stop"
             frame = None
+            next_idx = None
             with self._cap_lock:
                 pending = self._seek_pending
                 self._seek_pending = None
-                # 分支：松手跳转
+                # 分支：松手跳转，走解码器
                 if pending is not None:
                     ok, frame = self._read_detected_frame(pending)
                     action = "frame" if ok else "wait"
                 else:
                     next_idx = 0 if self._decode_idx < 0 else self._decode_idx + 1
-                    # 分支：下一帧已检测，顺序读
+                    # 分支：下一帧已检测。分析未结束时只用预处理留下的帧
                     if next_idx < self.detected_frames:
-                        ok, raw = (self.cap.read()
-                                   if self.cap is not None else (False, None))
-                        if ok and raw is not None:
-                            self._decode_idx = next_idx
-                            self._frame_idx = next_idx
-                            frame = raw.copy()
-                            self._last_raw = frame
-                            action = "frame"
-                        else:
-                            action = "stop"
+                        action = "next"
                     # 分支：整段检测完，循环回开头
                     elif self._play_reached_end():
                         ok, frame = self._read_detected_frame(0)
@@ -603,6 +638,37 @@ class VideoView:
                         action = "wait"
                     else:
                         action = "stop"
+            if action == "next":
+                cached = self.take_decoded_frame(next_idx)
+                # 分析还在跑且这一帧是预处理留下的：不读文件
+                if cached is not None:
+                    frame = cached
+                    with self._cap_lock:
+                        self._decode_idx = next_idx
+                        self._frame_idx = next_idx
+                        self._last_raw = frame
+                    action = "frame"
+                else:
+                    with self._cap_lock:
+                        if self.cap is None:
+                            action = "stop"
+                        elif self._cap_pos == next_idx - 1 or (
+                                next_idx == 0 and self._cap_pos < 0):
+                            ok, raw = (self.cap.read()
+                                       if self.cap is not None else (False, None))
+                            if ok and raw is not None:
+                                self._cap_pos = next_idx
+                                self._decode_idx = next_idx
+                                self._frame_idx = next_idx
+                                frame = raw.copy()
+                                self._last_raw = frame
+                                action = "frame"
+                            else:
+                                action = "stop"
+                        else:
+                            # 播放位置和文件位置已经岔开，跳回这一帧再继续
+                            ok, frame = self._read_detected_frame(next_idx)
+                            action = "frame" if ok else "stop"
             # 还没检出下一帧：停在当前画面等
             if action == "wait":
                 self._stop.wait(0.05)
@@ -614,7 +680,8 @@ class VideoView:
             if gen != self._play_gen:
                 break
             drawn = self._draw_boxes(frame, self._frame_idx)
-            self._push_display(drawn, self._frame_idx)
+            # 缩放送进队列之前做完，界面线程只贴图
+            self._push_display(self._fit_for_display(drawn), self._frame_idx)
             remain = delay - (time.time() - t0)
             if remain > 0:
                 self._stop.wait(remain)
@@ -711,16 +778,27 @@ class VideoView:
             w, h = 420, 260
         return w, h
 
+    def _fit_for_display(self, frame):
+        """缩到当前窗口大小。预览用线性插值，不占界面线程做整帧 INTER_AREA。"""
+        cw = self._last_cw
+        ch = self._last_ch
+        if cw < 10 or ch < 10:
+            cw, ch = 420, 260
+        height, width = frame.shape[:2]
+        scale = min(cw / float(width), ch / float(height))
+        fitted = frame
+        # 已经不比窗口大，不用再缩
+        if scale < 0.99 and width > 0 and height > 0:
+            nw = max(int(width * scale), 1)
+            nh = max(int(height * scale), 1)
+            fitted = cv2.resize(frame, (nw, nh), interpolation=cv2.INTER_LINEAR)
+        return fitted
+
     def _show(self, frame_bgr):
         self._last_frame = frame_bgr          # 缓存原始帧，供窗口缩放时重绘
         cw, ch = self._alloc_size()
         self._last_cw, self._last_ch = cw, ch  # 记录上次渲染尺寸
-        h, w = frame_bgr.shape[:2]
-        # 按分配区域等比缩小，禁止用图片尺寸反推布局
-        scale = min(cw / w, ch / h)
-        nw = max(int(w * scale), 1)
-        nh = max(int(h * scale), 1)
-        resized = cv2.resize(frame_bgr, (nw, nh), interpolation=cv2.INTER_AREA)
+        resized = self._fit_for_display(frame_bgr)
         rgb = cv2.cvtColor(resized, cv2.COLOR_BGR2RGB)
         import PIL.Image
         import PIL.ImageTk
@@ -738,11 +816,12 @@ class VideoView:
         if self._exact_loading:
             self._show_loading()
             return
-        # 有画面则按新尺寸缩放；无画面则铺实心底
-        if self._last_frame is None:
+        # 有画面则按新尺寸缩放；无画面则铺实心底。用未画框原图，避免把已经缩小的画面再放大
+        source = self._last_raw if self._last_raw is not None else self._last_frame
+        if source is None:
             self._paint_canvas_bg()
         else:
-            self._show(self._last_frame)
+            self._show(source)
         return
 
     def _paint_canvas_bg(self):
@@ -915,6 +994,9 @@ class VideoView:
             self.cap.release()
             self.cap = None
         self._last_raw = None
+        self._cap_pos = -1
+        with self._ready_lock:
+            self._ready_frames = {}
         self.detected_frames = 0
         self.analysis_done = False
         self._overlay_detected = -1

@@ -18,11 +18,11 @@
   "MOSAIC_MASK_MIN_SIDE": 6,
   "FACE_DETECT_ENABLED": false,
   "PLATE_DETECT_ENABLED": true,
-  "PLATE_SCORE_THRESHOLD": 0.7,
+  "PLATE_SCORE_THRESHOLD": 0.8,
   "MOSAIC_KINDS": [
     "fine"
   ],
-  "last_video_dir": "E:\\Users\\Administrator\\Desktop\\project\\algo\\cat",
+  "last_video_dir": "E:\\Users\\Administrator\\Desktop\\project\\algo\\脱敏视频",
   "PLATE_BACKEND": 1,
-  "PLATE_MIN_SHORT_SIDE": 8
+  "PLATE_MIN_SHORT_SIDE": 10
 }

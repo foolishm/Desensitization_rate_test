@@ -5,9 +5,10 @@
 空标签的负样本保留。
 权重只在 runs/score_640 里接着训。目录里还没有权重时随机初始化。
 不读 runs/score_multi 的 best.pt 或 last.pt。
-验证解码的最短边是 4 像素，阈值和这个下限一起写进权重。
+验证解码的最短边是 4 像素。每轮只写出 0.7、0.8、0.9 的精度、召回和 F1，并标出 F1 最高的阈值。best.pt 按这一档的 F1 留下，F1 相同才看验证损失。
 标签是 13 列：类别、外接矩形、四个角点。
 角点画进步长 4 的格子，损失用 plate_loss。不改网络结构。
+自己采集的整图损失按网络图张数除以自己采集张数放大，使两组总权重相同。验证不乘这个系数。
 """
 
 import os
@@ -36,7 +37,8 @@ _EPOCHS = 5
 _BATCH = 4
 _LR = 1e-3
 _SEED = 0
-_IOU = 0.3
+# 交并比到 0.7 才算命中。牌心小框和整牌的交并比过不了这条线
+_IOU = 0.7
 _MIN_SHORT_SIDE = 4
 
 
@@ -57,7 +59,10 @@ def _train_threads():
     return max(1, min(6, (os.cpu_count() or 2) - 2))
 
 
-_THRESHOLDS = (0.2, 0.35, 0.5, 0.65, 0.8)
+# 同一轮里两档 F1 相同时，留更靠近检测工具出框分数的那一档
+_SELECT_THRESHOLD = 0.8
+# 只留 0.7、0.8、0.9。0.1 到 0.6 的框几乎都是误检，不再解码
+_THRESHOLDS = (0.7, 0.8, 0.9)
 
 
 def _samples(split, dataset):
@@ -154,6 +159,33 @@ def _match(preds, gts):
     return hit, len(preds), len(gts)
 
 
+def _source_stem(path):
+    """文件名去掉缩小后缀。own00001_w640 和 own00001 算同一来源。"""
+    stem = os.path.splitext(os.path.basename(path))[0]
+    mark = stem.rfind("_w")
+    # 只去掉宽度后缀，避免把 web 编号里的数字截掉
+    if mark >= 0 and stem[mark + 2:].isdigit():
+        stem = stem[:mark]
+    return stem
+
+
+def _own_weight(pairs):
+    """自己采集的整图系数。网络图更多时，一组自己采集的总权重等于一组网络图。"""
+    own = 0
+    web = 0
+    for image_path, _label_path in pairs:
+        stem = _source_stem(image_path)
+        if stem.startswith("own"):
+            own += 1
+        elif stem.startswith("web"):
+            web += 1
+    weight = 1.0
+    # 张数已经不少于网络图时不再放大
+    if own > 0 and web > own:
+        weight = web / float(own)
+    return weight
+
+
 def _load_one(image_path, label_path):
     """读一张图和它的格子标注。读失败时返回 None。"""
     rgb = _read_rgb(image_path)
@@ -176,7 +208,7 @@ def _load_one(image_path, label_path):
     return sample
 
 
-def _run_epoch(net, pairs, optimizer, epoch=0):
+def _run_epoch(net, pairs, optimizer, epoch=0, own_weight=1.0):
     """一个 epoch。optimizer 为空时只做验证，不算梯度。训练和验证都在本行刷新已处理帧数。"""
     training = optimizer is not None
     if training:
@@ -207,17 +239,22 @@ def _run_epoch(net, pairs, optimizer, epoch=0):
             if bucket is None:
                 bucket = []
                 groups[shape] = bucket
-            bucket.append(sample)
+            image_weight = 1.0
+            # 只在训练时放大自己采集的图。验证仍按每张图 1 次计损失
+            if training and _source_stem(pair[0]).startswith("own"):
+                image_weight = own_weight
+            bucket.append((sample[0], sample[1], sample[2], image_weight))
             if len(bucket) >= _BATCH:
                 ready.append(groups.pop(shape))
         for samples in ready:
             images = torch.cat([item[0] for item in samples], dim=0)
             targets = torch.cat([item[1] for item in samples], dim=0)
             metas = [item[2] for item in samples]
+            image_weight = [item[3] for item in samples]
             if training:
                 optimizer.zero_grad()
                 logits = net(images)
-                loss = plate_loss(logits, targets)
+                loss = plate_loss(logits, targets, image_weight)
                 loss.backward()
                 optimizer.step()
             else:
@@ -244,36 +281,61 @@ def _run_epoch(net, pairs, optimizer, epoch=0):
                         bucket[2] += gt_n
                     item += 1
                 text = "epoch %d  val %d/%d" % (epoch, seen, len(pairs))
-            # 行尾再加一个回车，界面不用等下一批就能确定这一行已经写完
             print("\r" + text + "\r", end="", flush=True)
     mean = total / float(seen) if seen else 0.0
     return mean, counts, seen
 
 
-def _best_threshold(counts):
-    """验证集上 F1 最高的阈值。召回和精度都是 0 时沿用 0.5。"""
-    chosen = 0.5
-    best = -1.0
-    for threshold in _THRESHOLDS:
-        hit, pred_n, gt_n = counts[threshold]
-        precision = hit / float(pred_n) if pred_n else 0.0
-        recall = hit / float(gt_n) if gt_n else 0.0
-        score = 0.0
-        if precision + recall > 0.0:
-            score = 2.0 * precision * recall / (precision + recall)
-        if score > best:
-            best = score
-            chosen = threshold
-    return chosen, best
+def _prf(hit, pred_n, gt_n):
+    """精度、召回、F1。没有预测或没有标注时对应的一项是 0。"""
+    precision = hit / float(pred_n) if pred_n else 0.0
+    recall = hit / float(gt_n) if gt_n else 0.0
+    score = 0.0
+    if precision + recall > 0.0:
+        score = 2.0 * precision * recall / (precision + recall)
+    return precision, recall, score
+
+
+def _f1_at(counts, threshold):
+    """某一个阈值上的 F1。"""
+    hit, pred_n, gt_n = counts[threshold]
+    _precision, _recall, score = _prf(hit, pred_n, gt_n)
+    return score
 
 
 def _format_counts(counts, threshold):
     """一行验证数字：命中、预测框数、标注框数。"""
     hit, pred_n, gt_n = counts[threshold]
-    precision = hit / float(pred_n) if pred_n else 0.0
-    recall = hit / float(gt_n) if gt_n else 0.0
-    return "thr %.2f  P %.3f  R %.3f  hit %d/%d  pred %d" % (
-        threshold, precision, recall, hit, gt_n, pred_n)
+    precision, recall, score = _prf(hit, pred_n, gt_n)
+    return "thr %.1f  P %.3f  R %.3f  hit %d/%d  pred %d  f1 %.3f" % (
+        threshold, precision, recall, hit, gt_n, pred_n, score)
+
+
+def _best_f1_threshold(counts):
+    """本轮 F1 最高的阈值。打平时留更靠近 0.8 的那一档。"""
+    chosen = _SELECT_THRESHOLD
+    best = -1.0
+    for threshold in _THRESHOLDS:
+        score = _f1_at(counts, threshold)
+        closer = abs(threshold - _SELECT_THRESHOLD) < abs(chosen - _SELECT_THRESHOLD)
+        # 更高的 F1 优先；相同则更靠近 0.8
+        if score > best or (score == best and closer):
+            best = score
+            chosen = threshold
+    return chosen, best
+
+
+def _threshold_lines(counts):
+    """每一档一行。F1 最高的那档末尾标 best。"""
+    chosen, _best = _best_f1_threshold(counts)
+    lines = []
+    for threshold in _THRESHOLDS:
+        line = _format_counts(counts, threshold)
+        # 这一档就是本轮效果最好的阈值
+        if threshold == chosen:
+            line += "  best"
+        lines.append(line)
+    return lines
 
 
 def _load_previous(net):
@@ -328,9 +390,12 @@ def main():
         previous = _load_previous(net)
         params = sum(item.numel() for item in net.parameters())
         optimizer = torch.optim.Adam(net.parameters(), lr=_LR)
+        own_weight = _own_weight(train_pairs)
         print("train %d  val %d  epochs %d  params %d  device cpu  threads %d" % (
             len(train_pairs), len(val_pairs), epochs, params, torch.get_num_threads()))
+        print("own_weight %.3f" % own_weight)
         log_path = os.path.join(_OUT_DIR, "results.txt")
+        best_f1 = None
         best_loss = None
         # 轮次只在这一次训练里从 1 计，不读权重文件里记下的编号
         epoch = 1
@@ -338,40 +403,73 @@ def main():
             same_split = (
                 previous.get("train_count") == len(train_pairs)
                 and previous.get("val_count") == len(val_pairs))
-            # 图片数量变了，旧验证损失是另一份数据上的，不能拿来决定要不要覆盖 best.pt
-            if same_split and previous.get("val_loss") is not None:
-                best_loss = float(previous["val_loss"])
-            print("resume %s  best_val %s" % (
-                previous.get("path"),
-                "%.4f" % best_loss if best_loss is not None else "-"))
+            saved_grid = tuple(previous.get("thresholds") or ())
+            resumed_thr = None
+            # 图片数量变了，旧 F1 是另一份数据上的，不能拿来决定要不要覆盖 best.pt
+            # 文件里的 f1 已是当前这组阈值里的最高值时，直接接着比
+            if (
+                same_split
+                and previous.get("f1") is not None
+                and saved_grid == _THRESHOLDS
+            ):
+                best_f1 = float(previous["f1"])
+                resumed_thr = float(previous.get("threshold", _SELECT_THRESHOLD))
+                if previous.get("val_loss") is not None:
+                    best_loss = float(previous["val_loss"])
+            # 旧文件的阈值列表和现在不一致时，先按 0.7、0.8、0.9 算出最高 F1 再接着比
+            elif same_split and val_pairs:
+                print("score best.pt", flush=True)
+                base_loss, base_counts, _base_seen = _run_epoch(net, val_pairs, None, 1)
+                resumed_thr, best_f1 = _best_f1_threshold(base_counts)
+                if previous.get("val_loss") is not None:
+                    best_loss = float(previous["val_loss"])
+                else:
+                    best_loss = base_loss
+            # 数据划分变了时没有可比较的 F1
+            if best_f1 is None:
+                print("resume %s  best_f1 -" % previous.get("path"))
+            else:
+                print("resume %s  best_thr %.1f  best_f1 %.3f" % (
+                    previous.get("path"), resumed_thr, best_f1))
             with open(log_path, "a", encoding="utf-8") as handle:
                 handle.write("resume %s\n" % previous.get("path"))
         end_epoch = epoch + epochs - 1
         while epoch <= end_epoch:
-            train_loss, _, train_seen = _run_epoch(net, train_pairs, optimizer, epoch)
+            train_loss, _, train_seen = _run_epoch(
+                net, train_pairs, optimizer, epoch, own_weight)
             val_loss, counts, val_seen = _run_epoch(net, val_pairs, None, epoch)
-            threshold, f1 = _best_threshold(counts)
-            line = "epoch %d  train %.4f (%d)  val %.4f (%d)  %s  f1 %.3f" % (
+            best_thr, f1 = _best_f1_threshold(counts)
+            line = "epoch %d  train %.4f (%d)  val %.4f (%d)  best_thr %.1f f1 %.3f" % (
                 epoch, train_loss, train_seen, val_loss, val_seen,
-                _format_counts(counts, threshold), f1)
-            print(line, flush=True)
+                best_thr, f1)
+            lines = [line] + _threshold_lines(counts)
+            for item in lines:
+                print(item, flush=True)
             with open(log_path, "a", encoding="utf-8") as handle:
-                handle.write(line + "\n")
+                for item in lines:
+                    handle.write(item + "\n")
             state = {
                 "model": net.state_dict(),
                 "epoch": epoch,
                 "val_loss": val_loss,
-                "threshold": threshold,
+                "f1": f1,
+                "threshold": best_thr,
+                "thresholds": list(_THRESHOLDS),
                 "min_short_side": _MIN_SHORT_SIDE,
                 "train_count": len(train_pairs),
                 "val_count": len(val_pairs),
             }
             torch.save(state, os.path.join(_OUT_DIR, "last.pt"))
-            if best_loss is None or val_loss < best_loss:
+            # 各阈值里最高的 F1 更高就留下。相同才改用更低的验证损失
+            better = best_f1 is None or f1 > best_f1
+            if best_f1 is not None and f1 == best_f1 and (best_loss is None or val_loss < best_loss):
+                better = True
+            if better:
+                best_f1 = f1
                 best_loss = val_loss
                 torch.save(state, os.path.join(_OUT_DIR, "best.pt"))
             epoch += 1
-        print("best_val_loss %.4f  saved %s" % (best_loss, _OUT_DIR))
+        print("best_f1 %.3f  saved %s" % (best_f1, _OUT_DIR))
     return
 
 

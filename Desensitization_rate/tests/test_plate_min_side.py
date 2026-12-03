@@ -29,6 +29,14 @@ def _wide_logits():
     return logits
 
 
+def _edge_logits():
+    """同一行两格都过 0.8，其中一格只有大约 0.9。整格外接矩形是 8×4。"""
+    logits = np.full((1, 1, 8, 8), -20.0, np.float32)
+    logits[0, 0, 2, 3] = 2.2
+    logits[0, 0, 2, 4] = 20.0
+    return logits
+
+
 def main():
     ok = True
     f.load_params()
@@ -54,6 +62,10 @@ def main():
     print("wide min_side=8", dropped)
     ok = ok and dropped == []
     f.apply_params({"PLATE_MIN_SHORT_SIDE": 4})
+    # 过阈值但不到 0.99 的格子留在连通域里，框是两格的整格外接矩形
+    edge = boxes_from_logits(_edge_logits(), 0.8, 1.0, 32, 32, cfg.PLATE_MIN_SHORT_SIDE)
+    print("edge", edge)
+    ok = ok and edge == [(12, 8, 8, 4)]
     print("PASS" if ok else "FAIL")
     return 0 if ok else 1
 

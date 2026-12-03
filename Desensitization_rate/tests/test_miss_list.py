@@ -70,7 +70,7 @@ def check_list_rows():
         ok = ok and app.miss_list.size() == 1
         ok = ok and app.lbl_miss_title.cget("text") == "漏脱敏帧（1）"
         line = app.miss_list.get(0)
-        ok = ok and line == "00:01 原帧10 → 00:01 脱敏帧10  2/1"
+        ok = ok and line == "00:01 原帧10 → 00:01 脱敏帧10  人脸 2/1  车牌 0/0"
         ok = ok and "原帧10" not in text
         ok = ok and "漏脱敏帧（" not in text
         ok = ok and "全部人脸帧均已脱敏" not in text

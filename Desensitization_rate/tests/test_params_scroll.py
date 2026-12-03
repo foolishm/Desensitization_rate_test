@@ -64,8 +64,30 @@ def main():
     if max_c <= max_v:
         max_ok = max_after[0] <= 0.001
 
-    print("small_can_scroll", small_can_scroll, "full_ok", full_ok, "max_ok", max_ok)
-    if small_can_scroll and full_ok and max_ok:
+    # 三栏默认收起，小窗口往往一屏能放下，这时不能空滚。
+    # 全部展开后内容变高，必须还能往下滚。
+    sections = []
+
+    def _walk(widget):
+        if hasattr(widget, "_body") and hasattr(widget, "_expanded"):
+            sections.append(widget)
+        for child in widget.winfo_children():
+            _walk(child)
+        return
+
+    _walk(app._params_canvas)
+    for section in sections:
+        if not section._expanded:
+            app._toggle_param_section(section)
+    root.update()
+    root.update_idletasks()
+    open_c, open_v, _, open_after = dump(app, "opened")
+    open_can_scroll = open_c > open_v and open_after[0] > 0.001
+    collapsed_ok = (not small_can_scroll) if small_c <= small_v else small_can_scroll
+
+    print("collapsed_ok", collapsed_ok, "full_ok", full_ok, "max_ok", max_ok,
+          "open_can_scroll", open_can_scroll, "sections", len(sections))
+    if collapsed_ok and full_ok and max_ok and open_can_scroll and len(sections) == 3:
         print("PASS")
         exit_code = 0
     else:

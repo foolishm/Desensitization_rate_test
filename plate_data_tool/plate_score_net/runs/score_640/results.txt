@@ -203,3 +203,2012 @@ epoch 1  train 0.0945 (12636)  val 0.0841 (3156)  thr 0.80  P 0.449  R 0.929  hi
 epoch 2  train 0.0924 (12636)  val 0.1045 (3156)  thr 0.80  P 0.521  R 0.948  hit 2945/3106  pred 5649  f1 0.673
 epoch 3  train 0.0928 (12636)  val 0.0821 (3156)  thr 0.80  P 0.533  R 0.920  hit 2859/3106  pred 5362  f1 0.675
 epoch 4  train 0.0912 (12636)  val 0.0903 (3156)  thr 0.80  P 0.533  R 0.944  hit 2931/3106  pred 5499  f1 0.681
+epoch 5  train 0.0910 (12636)  val 0.0783 (3156)  thr 0.80  P 0.511  R 0.939  hit 2916/3106  pred 5701  f1 0.662
+epoch 6  train 0.0903 (12636)  val 0.1835 (3156)  thr 0.80  P 0.322  R 0.985  hit 3058/3106  pred 9490  f1 0.486
+epoch 7  train 0.0899 (12636)  val 0.0769 (3156)  thr 0.80  P 0.507  R 0.929  hit 2886/3106  pred 5692  f1 0.656
+epoch 8  train 0.0896 (12636)  val 0.0834 (3156)  thr 0.80  P 0.543  R 0.920  hit 2858/3106  pred 5260  f1 0.683
+epoch 9  train 0.0892 (12636)  val 0.0914 (3156)  thr 0.80  P 0.504  R 0.930  hit 2890/3106  pred 5736  f1 0.654
+epoch 10  train 0.0883 (12636)  val 0.0772 (3156)  thr 0.80  P 0.586  R 0.923  hit 2867/3106  pred 4889  f1 0.717
+epoch 11  train 0.0871 (12636)  val 0.0887 (3156)  thr 0.80  P 0.379  R 0.898  hit 2788/3106  pred 7352  f1 0.533
+epoch 12  train 0.0866 (12636)  val 0.2758 (3156)  thr 0.80  P 0.194  R 0.988  hit 3068/3106  pred 15813  f1 0.324
+epoch 13  train 0.0861 (12636)  val 0.0837 (3156)  thr 0.80  P 0.478  R 0.916  hit 2846/3106  pred 5955  f1 0.628
+epoch 14  train 0.0869 (12636)  val 0.2530 (3156)  thr 0.80  P 0.199  R 0.989  hit 3073/3106  pred 15424  f1 0.332
+epoch 15  train 0.0865 (12636)  val 0.0753 (3156)  thr 0.80  P 0.466  R 0.917  hit 2849/3106  pred 6116  f1 0.618
+epoch 16  train 0.0859 (12636)  val 0.1861 (3156)  thr 0.80  P 0.298  R 0.986  hit 3063/3106  pred 10277  f1 0.458
+epoch 17  train 0.0853 (12636)  val 0.0790 (3156)  thr 0.80  P 0.591  R 0.927  hit 2880/3106  pred 4870  f1 0.722
+epoch 18  train 0.0847 (12636)  val 0.0753 (3156)  thr 0.80  P 0.563  R 0.924  hit 2871/3106  pred 5096  f1 0.700
+epoch 19  train 0.0849 (12636)  val 0.0715 (3156)  thr 0.80  P 0.521  R 0.916  hit 2846/3106  pred 5460  f1 0.664
+epoch 20  train 0.0848 (12636)  val 0.0757 (3156)  thr 0.80  P 0.554  R 0.925  hit 2873/3106  pred 5190  f1 0.693
+resume E:\Users\Administrator\Desktop\Desensitization_rate_test\plate_data_tool\plate_score_net\runs\score_640\best.pt
+epoch 1  train 0.0847 (12636)  val 0.0769 (3156)  thr 0.80  P 0.511  R 0.933  hit 2897/3106  pred 5670  f1 0.660
+epoch 2  train 0.0840 (12636)  val 0.1024 (3156)  thr 0.80  P 0.539  R 0.951  hit 2954/3106  pred 5483  f1 0.688
+epoch 3  train 0.0839 (12636)  val 0.0778 (3156)  thr 0.80  P 0.598  R 0.934  hit 2902/3106  pred 4850  f1 0.730
+epoch 4  train 0.0834 (12636)  val 0.0801 (3156)  thr 0.80  P 0.565  R 0.947  hit 2942/3106  pred 5208  f1 0.708
+epoch 5  train 0.0830 (12636)  val 0.0727 (3156)  thr 0.80  P 0.556  R 0.935  hit 2905/3106  pred 5224  f1 0.697
+epoch 6  train 0.0823 (12636)  val 0.0742 (3156)  thr 0.80  P 0.572  R 0.928  hit 2881/3106  pred 5034  f1 0.708
+epoch 7  train 0.0830 (12636)  val 0.0727 (3156)  thr 0.80  P 0.512  R 0.920  hit 2856/3106  pred 5581  f1 0.658
+epoch 8  train 0.0825 (12636)  val 0.0744 (3156)  thr 0.80  P 0.592  R 0.936  hit 2907/3106  pred 4909  f1 0.725
+epoch 9  train 0.0824 (12636)  val 0.0909 (3156)  thr 0.80  P 0.518  R 0.928  hit 2881/3106  pred 5561  f1 0.665
+epoch 10  train 0.0823 (12636)  val 0.2053 (3156)  thr 0.80  P 0.264  R 0.989  hit 3071/3106  pred 11653  f1 0.416
+epoch 11  train 0.0810 (12636)  val 0.0844 (3156)  thr 0.80  P 0.374  R 0.905  hit 2812/3106  pred 7513  f1 0.530
+epoch 12  train 0.0817 (12636)  val 0.0754 (3156)  thr 0.80  P 0.561  R 0.943  hit 2930/3106  pred 5221  f1 0.704
+epoch 13  train 0.0805 (12636)  val 0.0817 (3156)  thr 0.80  P 0.475  R 0.913  hit 2835/3106  pred 5969  f1 0.625
+epoch 14  train 0.0811 (12636)  val 0.2455 (3156)  thr 0.80  P 0.202  R 0.990  hit 3074/3106  pred 15249  f1 0.335
+epoch 15  train 0.0822 (12636)  val 0.0724 (3156)  thr 0.80  P 0.514  R 0.927  hit 2878/3106  pred 5604  f1 0.661
+epoch 16  train 0.0806 (12636)  val 0.0745 (3156)  thr 0.80  P 0.576  R 0.935  hit 2903/3106  pred 5038  f1 0.713
+epoch 17  train 0.0814 (12636)  val 0.1815 (3156)  thr 0.80  P 0.323  R 0.987  hit 3066/3106  pred 9502  f1 0.486
+epoch 18  train 0.0800 (12636)  val 0.0755 (3156)  thr 0.80  P 0.565  R 0.923  hit 2867/3106  pred 5076  f1 0.701
+epoch 19  train 0.0813 (12636)  val 0.0685 (3156)  thr 0.80  P 0.547  R 0.920  hit 2856/3106  pred 5222  f1 0.686
+epoch 20  train 0.0802 (12636)  val 0.0716 (3156)  thr 0.80  P 0.574  R 0.922  hit 2865/3106  pred 4988  f1 0.708
+resume E:\Users\Administrator\Desktop\Desensitization_rate_test\plate_data_tool\plate_score_net\runs\score_640\best.pt
+epoch 1  train 0.0804 (12636)  val 0.0756 (3156)  thr 0.80  P 0.533  R 0.941  hit 2922/3106  pred 5482  f1 0.680
+epoch 2  train 0.0800 (12636)  val 0.1033 (3156)  thr 0.80  P 0.526  R 0.952  hit 2957/3106  pred 5623  f1 0.678
+epoch 3  train 0.0798 (12636)  val 0.1829 (3156)  thr 0.80  P 0.332  R 0.986  hit 3061/3106  pred 9208  f1 0.497
+epoch 4  train 0.0797 (12636)  val 0.0769 (3156)  thr 0.80  P 0.595  R 0.950  hit 2950/3106  pred 4955  f1 0.732
+epoch 5  train 0.0787 (12636)  val 0.0712 (3156)  thr 0.80  P 0.550  R 0.940  hit 2920/3106  pred 5305  f1 0.694
+epoch 6  train 0.0798 (12636)  val 0.0720 (3156)  thr 0.80  P 0.580  R 0.937  hit 2909/3106  pred 5014  f1 0.717
+epoch 7  train 0.0791 (12636)  val 0.0697 (3156)  thr 0.80  P 0.532  R 0.913  hit 2837/3106  pred 5335  f1 0.672
+epoch 8  train 0.0798 (12636)  val 0.0739 (3156)  thr 0.80  P 0.612  R 0.934  hit 2900/3106  pred 4735  f1 0.740
+epoch 9  train 0.0796 (12636)  val 0.0736 (3156)  thr 0.80  P 0.572  R 0.932  hit 2895/3106  pred 5060  f1 0.709
+epoch 10  train 0.0786 (12636)  val 0.0697 (3156)  thr 0.80  P 0.585  R 0.926  hit 2877/3106  pred 4915  f1 0.717
+epoch 11  train 0.0774 (12636)  val 0.0800 (3156)  thr 0.80  P 0.381  R 0.906  hit 2813/3106  pred 7391  f1 0.536
+epoch 12  train 0.0778 (12636)  val 0.0752 (3156)  thr 0.80  P 0.587  R 0.956  hit 2970/3106  pred 5059  f1 0.727
+epoch 13  train 0.0776 (12636)  val 0.0785 (3156)  thr 0.80  P 0.501  R 0.923  hit 2868/3106  pred 5726  f1 0.649
+epoch 14  train 0.0782 (12636)  val 0.0804 (3156)  thr 0.80  P 0.413  R 0.923  hit 2868/3106  pred 6944  f1 0.571
+epoch 15  train 0.0794 (12636)  val 0.0711 (3156)  thr 0.80  P 0.475  R 0.920  hit 2858/3106  pred 6014  f1 0.627
+epoch 16  train 0.0779 (12636)  val 0.0712 (3156)  thr 0.80  P 0.554  R 0.930  hit 2888/3106  pred 5211  f1 0.694
+epoch 17  train 0.0784 (12636)  val 0.0737 (3156)  thr 0.80  P 0.598  R 0.941  hit 2922/3106  pred 4890  f1 0.731
+epoch 18  train 0.0774 (12636)  val 0.0749 (3156)  thr 0.80  P 0.593  R 0.936  hit 2907/3106  pred 4904  f1 0.726
+epoch 19  train 0.0782 (12636)  val 0.0675 (3156)  thr 0.80  P 0.534  R 0.927  hit 2880/3106  pred 5398  f1 0.677
+epoch 20  train 0.0781 (12636)  val 0.0703 (3156)  thr 0.80  P 0.586  R 0.924  hit 2870/3106  pred 4900  f1 0.717
+resume E:\Users\Administrator\Desktop\Desensitization_rate_test\plate_data_tool\plate_score_net\runs\score_640\best.pt
+epoch 1  train 0.0777 (12636)  val 0.0741 (3156)  thr 0.80  P 0.503  R 0.937  hit 2911/3106  pred 5791  f1 0.654
+epoch 2  train 0.0770 (12636)  val 0.0983 (3156)  thr 0.80  P 0.568  R 0.960  hit 2982/3106  pred 5250  f1 0.714
+epoch 3  train 0.0782 (12636)  val 0.0730 (3156)  thr 0.80  P 0.598  R 0.933  hit 2898/3106  pred 4843  f1 0.729
+epoch 4  train 0.0768 (12636)  val 0.0772 (3156)  thr 0.80  P 0.608  R 0.953  hit 2961/3106  pred 4873  f1 0.742
+epoch 5  train 0.0770 (12636)  val 0.0698 (3156)  thr 0.80  P 0.553  R 0.943  hit 2928/3106  pred 5297  f1 0.697
+epoch 6  train 0.0769 (12636)  val 0.0697 (3156)  thr 0.80  P 0.591  R 0.935  hit 2905/3106  pred 4917  f1 0.724
+epoch 7  train 0.0769 (12636)  val 0.0693 (3156)  thr 0.80  P 0.567  R 0.936  hit 2906/3106  pred 5122  f1 0.706
+epoch 8  train 0.0775 (12636)  val 0.0713 (3156)  thr 0.80  P 0.613  R 0.934  hit 2901/3106  pred 4729  f1 0.741
+epoch 9  train 0.0766 (12636)  val 0.0763 (3156)  thr 0.80  P 0.572  R 0.942  hit 2927/3106  pred 5113  f1 0.712
+epoch 10  train 0.0766 (12636)  val 0.0684 (3156)  thr 0.80  P 0.589  R 0.931  hit 2893/3106  pred 4910  f1 0.722
+epoch 11  train 0.0756 (12636)  val 0.0774 (3156)  thr 0.80  P 0.418  R 0.914  hit 2838/3106  pred 6794  f1 0.573
+epoch 12  train 0.0763 (12636)  val 0.0745 (3156)  thr 0.80  P 0.595  R 0.961  hit 2985/3106  pred 5017  f1 0.735
+epoch 13  train 0.0754 (12636)  val 0.0758 (3156)  thr 0.80  P 0.501  R 0.921  hit 2862/3106  pred 5711  f1 0.649
+epoch 14  train 0.0765 (12636)  val 0.2421 (3156)  thr 0.80  P 0.208  R 0.988  hit 3069/3106  pred 14790  f1 0.343
+epoch 15  train 0.0767 (12636)  val 0.0707 (3156)  thr 0.80  P 0.513  R 0.932  hit 2895/3106  pred 5641  f1 0.662
+epoch 16  train 0.0757 (12636)  val 0.0738 (3156)  thr 0.80  P 0.559  R 0.928  hit 2882/3106  pred 5158  f1 0.697
+epoch 17  train 0.0761 (12636)  val 0.0748 (3156)  thr 0.80  P 0.600  R 0.930  hit 2889/3106  pred 4812  f1 0.730
+epoch 18  train 0.0753 (12636)  val 0.0766 (3156)  thr 0.80  P 0.580  R 0.931  hit 2892/3106  pred 4984  f1 0.715
+epoch 19  train 0.0765 (12636)  val 0.1804 (3156)  thr 0.80  P 0.323  R 0.988  hit 3069/3106  pred 9507  f1 0.487
+epoch 20  train 0.0754 (12636)  val 0.0706 (3156)  thr 0.80  P 0.600  R 0.943  hit 2929/3106  pred 4882  f1 0.733
+resume E:\Users\Administrator\Desktop\Desensitization_rate_test\plate_data_tool\plate_score_net\runs\score_640\best.pt
+epoch 1  train 0.0777 (12636)  val 0.0741 (3156)  thr 0.80  P 0.503  R 0.937  hit 2911/3106  pred 5791  f1 0.654
+epoch 2  train 0.0770 (12636)  val 0.0983 (3156)  thr 0.80  P 0.568  R 0.960  hit 2982/3106  pred 5250  f1 0.714
+epoch 3  train 0.0782 (12636)  val 0.0730 (3156)  thr 0.80  P 0.598  R 0.933  hit 2898/3106  pred 4843  f1 0.729
+epoch 4  train 0.0768 (12636)  val 0.0772 (3156)  thr 0.80  P 0.608  R 0.953  hit 2961/3106  pred 4873  f1 0.742
+epoch 5  train 0.0770 (12636)  val 0.0698 (3156)  thr 0.80  P 0.553  R 0.943  hit 2928/3106  pred 5297  f1 0.697
+resume E:\Users\Administrator\Desktop\Desensitization_rate_test\plate_data_tool\plate_score_net\runs\score_640\best.pt
+epoch 1  train 0.0769 (12636)  val 0.0713 (3156)  thr 0.80  P 0.526  R 0.937  hit 2909/3106  pred 5530  f1 0.674
+epoch 2  train 0.0771 (12636)  val 0.0993 (3156)  thr 0.80  P 0.568  R 0.962  hit 2988/3106  pred 5265  f1 0.714
+epoch 3  train 0.0771 (12636)  val 0.0730 (3156)  thr 0.80  P 0.587  R 0.937  hit 2909/3106  pred 4953  f1 0.722
+epoch 4  train 0.0761 (12636)  val 0.0781 (3156)  thr 0.80  P 0.602  R 0.957  hit 2973/3106  pred 4939  f1 0.739
+epoch 5  train 0.0767 (12636)  val 0.0704 (3156)  thr 0.80  P 0.556  R 0.942  hit 2925/3106  pred 5258  f1 0.699
+epoch 6  train 0.0772 (12636)  val 0.0701 (3156)  thr 0.80  P 0.584  R 0.934  hit 2901/3106  pred 4966  f1 0.719
+epoch 7  train 0.0760 (12636)  val 0.0736 (3156)  thr 0.80  P 0.583  R 0.941  hit 2923/3106  pred 5014  f1 0.720
+epoch 8  train 0.0771 (12636)  val 0.0694 (3156)  thr 0.80  P 0.616  R 0.931  hit 2893/3106  pred 4700  f1 0.741
+epoch 9  train 0.0767 (12636)  val 0.0730 (3156)  thr 0.80  P 0.583  R 0.936  hit 2908/3106  pred 4992  f1 0.718
+epoch 10  train 0.0761 (12636)  val 0.0695 (3156)  thr 0.80  P 0.619  R 0.940  hit 2920/3106  pred 4718  f1 0.746
+epoch 11  train 0.0749 (12636)  val 0.0796 (3156)  thr 0.80  P 0.391  R 0.903  hit 2806/3106  pred 7170  f1 0.546
+epoch 12  train 0.0763 (12636)  val 0.0739 (3156)  thr 0.80  P 0.584  R 0.957  hit 2972/3106  pred 5091  f1 0.725
+epoch 13  train 0.0748 (12636)  val 0.0742 (3156)  thr 0.80  P 0.515  R 0.929  hit 2886/3106  pred 5601  f1 0.663
+epoch 14  train 0.0765 (12636)  val 0.2526 (3156)  thr 0.80  P 0.197  R 0.988  hit 3069/3106  pred 15598  f1 0.328
+epoch 15  train 0.0763 (12636)  val 0.0730 (3156)  thr 0.80  P 0.442  R 0.922  hit 2865/3106  pred 6482  f1 0.598
+epoch 16  train 0.0762 (12636)  val 0.1571 (3156)  thr 0.80  P 0.388  R 0.988  hit 3069/3106  pred 7917  f1 0.557
+epoch 17  train 0.0753 (12636)  val 0.0713 (3156)  thr 0.80  P 0.618  R 0.933  hit 2897/3106  pred 4689  f1 0.743
+epoch 18  train 0.0757 (12636)  val 0.0746 (3156)  thr 0.80  P 0.592  R 0.943  hit 2928/3106  pred 4946  f1 0.727
+epoch 19  train 0.0761 (12636)  val 0.0664 (3156)  thr 0.80  P 0.539  R 0.922  hit 2865/3106  pred 5314  f1 0.681
+epoch 20  train 0.0749 (12636)  val 0.0710 (3156)  thr 0.80  P 0.597  R 0.933  hit 2899/3106  pred 4858  f1 0.728
+resume E:\Users\Administrator\Desktop\Desensitization_rate_test\plate_data_tool\plate_score_net\runs\score_640\best.pt
+epoch 1  train 0.0762 (12636)  val 0.0733 (3156)  best_thr 0.8 f1 0.654
+thr 0.1  P 0.024  R 0.856  hit 2659/3106  pred 112712  f1 0.046
+thr 0.2  P 0.038  R 0.913  hit 2836/3106  pred 75104  f1 0.073
+thr 0.3  P 0.053  R 0.939  hit 2916/3106  pred 54765  f1 0.101
+thr 0.4  P 0.072  R 0.957  hit 2971/3106  pred 41357  f1 0.134
+thr 0.5  P 0.094  R 0.969  hit 3009/3106  pred 32000  f1 0.171
+thr 0.6  P 0.121  R 0.979  hit 3041/3106  pred 25200  f1 0.215
+thr 0.7  P 0.157  R 0.984  hit 3057/3106  pred 19422  f1 0.271
+thr 0.8  P 0.501  R 0.940  hit 2921/3106  pred 5826  f1 0.654  best
+thr 0.9  P 0.438  R 0.910  hit 2827/3106  pred 6459  f1 0.591
+epoch 2  train 0.0755 (12636)  val 0.0959 (3156)  best_thr 0.9 f1 0.759
+thr 0.1  P 0.022  R 0.877  hit 2724/3106  pred 121136  f1 0.044
+thr 0.2  P 0.035  R 0.926  hit 2877/3106  pred 82640  f1 0.067
+thr 0.3  P 0.047  R 0.951  hit 2953/3106  pred 62375  f1 0.090
+thr 0.4  P 0.061  R 0.965  hit 2998/3106  pred 48875  f1 0.115
+thr 0.5  P 0.078  R 0.972  hit 3018/3106  pred 38644  f1 0.145
+thr 0.6  P 0.098  R 0.979  hit 3041/3106  pred 31006  f1 0.178
+thr 0.7  P 0.124  R 0.985  hit 3058/3106  pred 24736  f1 0.220
+thr 0.8  P 0.580  R 0.958  hit 2974/3106  pred 5127  f1 0.722
+thr 0.9  P 0.634  R 0.946  hit 2937/3106  pred 4636  f1 0.759  best
+epoch 3  train 0.0765 (12636)  val 0.0729 (3156)  best_thr 0.8 f1 0.740
+thr 0.1  P 0.059  R 0.956  hit 2968/3106  pred 49980  f1 0.112
+thr 0.2  P 0.091  R 0.971  hit 3016/3106  pred 33320  f1 0.166
+thr 0.3  P 0.121  R 0.978  hit 3039/3106  pred 25218  f1 0.215
+thr 0.4  P 0.149  R 0.982  hit 3049/3106  pred 20453  f1 0.259
+thr 0.5  P 0.181  R 0.984  hit 3056/3106  pred 16869  f1 0.306
+thr 0.6  P 0.217  R 0.987  hit 3065/3106  pred 14152  f1 0.355
+thr 0.7  P 0.260  R 0.986  hit 3064/3106  pred 11781  f1 0.412
+thr 0.8  P 0.609  R 0.943  hit 2930/3106  pred 4812  f1 0.740  best
+thr 0.9  P 0.614  R 0.930  hit 2890/3106  pred 4708  f1 0.740
+epoch 4  train 0.0757 (12636)  val 0.0754 (3156)  best_thr 0.9 f1 0.758
+thr 0.1  P 0.032  R 0.901  hit 2797/3106  pred 86237  f1 0.063
+thr 0.2  P 0.051  R 0.940  hit 2919/3106  pred 56840  f1 0.097
+thr 0.3  P 0.070  R 0.957  hit 2972/3106  pred 42598  f1 0.130
+thr 0.4  P 0.089  R 0.969  hit 3011/3106  pred 33818  f1 0.163
+thr 0.5  P 0.111  R 0.978  hit 3038/3106  pred 27351  f1 0.199
+thr 0.6  P 0.137  R 0.983  hit 3053/3106  pred 22205  f1 0.241
+thr 0.7  P 0.169  R 0.987  hit 3066/3106  pred 18097  f1 0.289
+thr 0.8  P 0.610  R 0.955  hit 2965/3106  pred 4864  f1 0.744
+thr 0.9  P 0.635  R 0.941  hit 2922/3106  pred 4604  f1 0.758  best
+epoch 5  train 0.0750 (12636)  val 0.0690 (3156)  best_thr 0.8 f1 0.719
+thr 0.1  P 0.037  R 0.911  hit 2830/3106  pred 76068  f1 0.071
+thr 0.2  P 0.060  R 0.945  hit 2934/3106  pred 49211  f1 0.112
+thr 0.3  P 0.082  R 0.962  hit 2987/3106  pred 36329  f1 0.151
+thr 0.4  P 0.106  R 0.971  hit 3015/3106  pred 28312  f1 0.192
+thr 0.5  P 0.132  R 0.974  hit 3026/3106  pred 22903  f1 0.233
+thr 0.6  P 0.162  R 0.981  hit 3048/3106  pred 18853  f1 0.278
+thr 0.7  P 0.199  R 0.985  hit 3059/3106  pred 15359  f1 0.331
+thr 0.8  P 0.580  R 0.945  hit 2936/3106  pred 5066  f1 0.719  best
+thr 0.9  P 0.579  R 0.929  hit 2885/3106  pred 4983  f1 0.713
+epoch 6  train 0.0759 (12636)  val 0.0689 (3156)  best_thr 0.8 f1 0.717
+thr 0.1  P 0.064  R 0.949  hit 2947/3106  pred 46092  f1 0.120
+thr 0.2  P 0.101  R 0.967  hit 3002/3106  pred 29720  f1 0.183
+thr 0.3  P 0.135  R 0.975  hit 3029/3106  pred 22436  f1 0.237
+thr 0.4  P 0.169  R 0.980  hit 3045/3106  pred 18038  f1 0.288
+thr 0.5  P 0.205  R 0.983  hit 3053/3106  pred 14900  f1 0.339
+thr 0.6  P 0.242  R 0.985  hit 3060/3106  pred 12651  f1 0.388
+thr 0.7  P 0.291  R 0.988  hit 3070/3106  pred 10552  f1 0.450
+thr 0.8  P 0.582  R 0.935  hit 2903/3106  pred 4990  f1 0.717  best
+thr 0.9  P 0.575  R 0.918  hit 2851/3106  pred 4962  f1 0.707
+epoch 7  train 0.0753 (12636)  val 0.0700 (3156)  best_thr 0.8 f1 0.701
+thr 0.1  P 0.046  R 0.935  hit 2905/3106  pred 63610  f1 0.087
+thr 0.2  P 0.077  R 0.962  hit 2987/3106  pred 38871  f1 0.142
+thr 0.3  P 0.108  R 0.975  hit 3029/3106  pred 28018  f1 0.195
+thr 0.4  P 0.139  R 0.979  hit 3041/3106  pred 21812  f1 0.244
+thr 0.5  P 0.175  R 0.982  hit 3051/3106  pred 17444  f1 0.297
+thr 0.6  P 0.215  R 0.985  hit 3058/3106  pred 14200  f1 0.353
+thr 0.7  P 0.267  R 0.988  hit 3069/3106  pred 11504  f1 0.420
+thr 0.8  P 0.560  R 0.937  hit 2910/3106  pred 5197  f1 0.701  best
+thr 0.9  P 0.556  R 0.923  hit 2868/3106  pred 5154  f1 0.694
+epoch 8  train 0.0757 (12636)  val 0.0685 (3156)  best_thr 0.8 f1 0.735
+thr 0.1  P 0.045  R 0.946  hit 2938/3106  pred 65614  f1 0.086
+thr 0.2  P 0.071  R 0.970  hit 3014/3106  pred 42484  f1 0.132
+thr 0.3  P 0.095  R 0.978  hit 3038/3106  pred 32115  f1 0.173
+thr 0.4  P 0.119  R 0.984  hit 3057/3106  pred 25753  f1 0.212
+thr 0.5  P 0.144  R 0.985  hit 3060/3106  pred 21258  f1 0.251
+thr 0.6  P 0.175  R 0.987  hit 3067/3106  pred 17494  f1 0.298
+thr 0.7  P 0.212  R 0.987  hit 3066/3106  pred 14481  f1 0.349
+thr 0.8  P 0.606  R 0.932  hit 2894/3106  pred 4772  f1 0.735  best
+thr 0.9  P 0.611  R 0.918  hit 2851/3106  pred 4663  f1 0.734
+epoch 9  train 0.0754 (12636)  val 0.0750 (3156)  best_thr 0.9 f1 0.734
+thr 0.1  P 0.040  R 0.946  hit 2939/3106  pred 73071  f1 0.077
+thr 0.2  P 0.060  R 0.967  hit 3005/3106  pred 49731  f1 0.114
+thr 0.3  P 0.080  R 0.980  hit 3044/3106  pred 38246  f1 0.147
+thr 0.4  P 0.099  R 0.982  hit 3051/3106  pred 30916  f1 0.179
+thr 0.5  P 0.120  R 0.986  hit 3063/3106  pred 25452  f1 0.215
+thr 0.6  P 0.146  R 0.987  hit 3066/3106  pred 21058  f1 0.254
+thr 0.7  P 0.179  R 0.988  hit 3069/3106  pred 17120  f1 0.303
+thr 0.8  P 0.582  R 0.933  hit 2898/3106  pred 4980  f1 0.717
+thr 0.9  P 0.611  R 0.920  hit 2856/3106  pred 4671  f1 0.734  best
+epoch 10  train 0.0749 (12636)  val 0.0699 (3156)  best_thr 0.8 f1 0.747
+thr 0.1  P 0.048  R 0.940  hit 2921/3106  pred 60492  f1 0.092
+thr 0.2  P 0.074  R 0.967  hit 3002/3106  pred 40569  f1 0.137
+thr 0.3  P 0.097  R 0.974  hit 3024/3106  pred 31216  f1 0.176
+thr 0.4  P 0.120  R 0.979  hit 3041/3106  pred 25256  f1 0.214
+thr 0.5  P 0.147  R 0.984  hit 3056/3106  pred 20750  f1 0.256
+thr 0.6  P 0.178  R 0.986  hit 3062/3106  pred 17221  f1 0.301
+thr 0.7  P 0.217  R 0.987  hit 3067/3106  pred 14149  f1 0.355
+thr 0.8  P 0.618  R 0.943  hit 2929/3106  pred 4736  f1 0.747  best
+thr 0.9  P 0.617  R 0.927  hit 2880/3106  pred 4666  f1 0.741
+epoch 11  train 0.0746 (12636)  val 0.0720 (3156)  best_thr 0.8 f1 0.667
+thr 0.1  P 0.068  R 0.955  hit 2965/3106  pred 43299  f1 0.128
+thr 0.2  P 0.108  R 0.971  hit 3017/3106  pred 27830  f1 0.195
+thr 0.3  P 0.145  R 0.979  hit 3040/3106  pred 20905  f1 0.253
+thr 0.4  P 0.182  R 0.983  hit 3054/3106  pred 16800  f1 0.307
+thr 0.5  P 0.220  R 0.985  hit 3060/3106  pred 13934  f1 0.359
+thr 0.6  P 0.260  R 0.986  hit 3064/3106  pred 11774  f1 0.412
+thr 0.7  P 0.309  R 0.986  hit 3063/3106  pred 9904  f1 0.471
+thr 0.8  P 0.520  R 0.930  hit 2889/3106  pred 5556  f1 0.667  best
+thr 0.9  P 0.467  R 0.911  hit 2831/3106  pred 6056  f1 0.618
+epoch 12  train 0.0754 (12636)  val 0.0766 (3156)  best_thr 0.9 f1 0.732
+thr 0.1  P 0.029  R 0.884  hit 2746/3106  pred 94961  f1 0.056
+thr 0.2  P 0.046  R 0.931  hit 2891/3106  pred 63245  f1 0.087
+thr 0.3  P 0.062  R 0.951  hit 2954/3106  pred 47372  f1 0.117
+thr 0.4  P 0.079  R 0.963  hit 2992/3106  pred 37726  f1 0.147
+thr 0.5  P 0.099  R 0.972  hit 3018/3106  pred 30564  f1 0.179
+thr 0.6  P 0.123  R 0.978  hit 3037/3106  pred 24778  f1 0.218
+thr 0.7  P 0.153  R 0.984  hit 3056/3106  pred 19942  f1 0.265
+thr 0.8  P 0.579  R 0.957  hit 2973/3106  pred 5136  f1 0.721
+thr 0.9  P 0.597  R 0.946  hit 2939/3106  pred 4924  f1 0.732  best
+epoch 13  train 0.0744 (12636)  val 0.0769 (3156)  best_thr 0.8 f1 0.672
+thr 0.1  P 0.078  R 0.950  hit 2950/3106  pred 37799  f1 0.144
+thr 0.2  P 0.125  R 0.968  hit 3008/3106  pred 24085  f1 0.221
+thr 0.3  P 0.167  R 0.977  hit 3034/3106  pred 18139  f1 0.286
+thr 0.4  P 0.208  R 0.979  hit 3041/3106  pred 14653  f1 0.342
+thr 0.5  P 0.250  R 0.983  hit 3052/3106  pred 12226  f1 0.398
+thr 0.6  P 0.292  R 0.986  hit 3062/3106  pred 10473  f1 0.451
+thr 0.7  P 0.349  R 0.986  hit 3064/3106  pred 8782  f1 0.515
+thr 0.8  P 0.526  R 0.929  hit 2884/3106  pred 5482  f1 0.672  best
+thr 0.9  P 0.452  R 0.901  hit 2799/3106  pred 6194  f1 0.602
+epoch 14  train 0.0751 (12636)  val 0.2580 (3156)  best_thr 0.9 f1 0.456
+thr 0.1  P 0.024  R 0.903  hit 2805/3106  pred 115661  f1 0.047
+thr 0.2  P 0.039  R 0.943  hit 2929/3106  pred 74804  f1 0.075
+thr 0.3  P 0.055  R 0.959  hit 2978/3106  pred 54562  f1 0.103
+thr 0.4  P 0.070  R 0.968  hit 3007/3106  pred 42656  f1 0.131
+thr 0.5  P 0.089  R 0.975  hit 3029/3106  pred 33917  f1 0.164
+thr 0.6  P 0.112  R 0.982  hit 3049/3106  pred 27298  f1 0.201
+thr 0.7  P 0.143  R 0.985  hit 3060/3106  pred 21430  f1 0.249
+thr 0.8  P 0.191  R 0.987  hit 3065/3106  pred 16045  f1 0.320
+thr 0.9  P 0.306  R 0.890  hit 2764/3106  pred 9024  f1 0.456  best
+epoch 15  train 0.0762 (12636)  val 0.0721 (3156)  best_thr 0.8 f1 0.608
+thr 0.1  P 0.051  R 0.948  hit 2944/3106  pred 57631  f1 0.097
+thr 0.2  P 0.086  R 0.971  hit 3015/3106  pred 35146  f1 0.158
+thr 0.3  P 0.119  R 0.979  hit 3040/3106  pred 25629  f1 0.212
+thr 0.4  P 0.153  R 0.981  hit 3047/3106  pred 19883  f1 0.265
+thr 0.5  P 0.190  R 0.982  hit 3051/3106  pred 16017  f1 0.319
+thr 0.6  P 0.232  R 0.985  hit 3059/3106  pred 13180  f1 0.376
+thr 0.7  P 0.282  R 0.985  hit 3059/3106  pred 10866  f1 0.438
+thr 0.8  P 0.458  R 0.905  hit 2812/3106  pred 6139  f1 0.608  best
+thr 0.9  P 0.426  R 0.880  hit 2733/3106  pred 6412  f1 0.574
+epoch 16  train 0.0747 (12636)  val 0.0712 (3156)  best_thr 0.8 f1 0.689
+thr 0.1  P 0.059  R 0.930  hit 2888/3106  pred 49301  f1 0.110
+thr 0.2  P 0.095  R 0.959  hit 2980/3106  pred 31252  f1 0.173
+thr 0.3  P 0.131  R 0.972  hit 3018/3106  pred 23038  f1 0.231
+thr 0.4  P 0.166  R 0.976  hit 3031/3106  pred 18227  f1 0.284
+thr 0.5  P 0.205  R 0.980  hit 3044/3106  pred 14868  f1 0.339
+thr 0.6  P 0.247  R 0.984  hit 3057/3106  pred 12353  f1 0.395
+thr 0.7  P 0.296  R 0.986  hit 3062/3106  pred 10358  f1 0.455
+thr 0.8  P 0.547  R 0.931  hit 2892/3106  pred 5290  f1 0.689  best
+thr 0.9  P 0.536  R 0.916  hit 2846/3106  pred 5312  f1 0.676
+epoch 17  train 0.0751 (12636)  val 0.0731 (3156)  best_thr 0.8 f1 0.748
+thr 0.1  P 0.070  R 0.962  hit 2987/3106  pred 42869  f1 0.130
+thr 0.2  P 0.105  R 0.978  hit 3037/3106  pred 28910  f1 0.190
+thr 0.3  P 0.136  R 0.982  hit 3049/3106  pred 22450  f1 0.239
+thr 0.4  P 0.167  R 0.983  hit 3053/3106  pred 18268  f1 0.286
+thr 0.5  P 0.200  R 0.986  hit 3061/3106  pred 15268  f1 0.333
+thr 0.6  P 0.239  R 0.985  hit 3059/3106  pred 12789  f1 0.385
+thr 0.7  P 0.284  R 0.985  hit 3060/3106  pred 10768  f1 0.441
+thr 0.8  P 0.622  R 0.937  hit 2909/3106  pred 4676  f1 0.748  best
+thr 0.9  P 0.619  R 0.922  hit 2865/3106  pred 4631  f1 0.741
+epoch 18  train 0.0749 (12636)  val 0.0746 (3156)  best_thr 0.8 f1 0.740
+thr 0.1  P 0.024  R 0.889  hit 2761/3106  pred 115849  f1 0.046
+thr 0.2  P 0.047  R 0.941  hit 2923/3106  pred 61675  f1 0.090
+thr 0.3  P 0.073  R 0.958  hit 2975/3106  pred 40814  f1 0.135
+thr 0.4  P 0.102  R 0.972  hit 3019/3106  pred 29660  f1 0.184
+thr 0.5  P 0.135  R 0.979  hit 3041/3106  pred 22523  f1 0.237
+thr 0.6  P 0.173  R 0.982  hit 3050/3106  pred 17670  f1 0.294
+thr 0.7  P 0.221  R 0.985  hit 3060/3106  pred 13818  f1 0.362
+thr 0.8  P 0.612  R 0.936  hit 2908/3106  pred 4751  f1 0.740  best
+thr 0.9  P 0.576  R 0.913  hit 2837/3106  pred 4928  f1 0.706
+resume E:\Users\Administrator\Desktop\Desensitization_rate_test\plate_data_tool\plate_score_net\runs\score_640\best.pt
+epoch 1  train 0.0829 (12636)  val 0.0813 (3156)  best_thr 0.8 f1 0.609
+thr 0.1  P 0.021  R 0.841  hit 2611/3106  pred 126008  f1 0.040
+thr 0.2  P 0.033  R 0.899  hit 2792/3106  pred 83569  f1 0.064
+thr 0.3  P 0.048  R 0.933  hit 2897/3106  pred 60670  f1 0.091
+thr 0.4  P 0.065  R 0.951  hit 2954/3106  pred 45728  f1 0.121
+thr 0.5  P 0.085  R 0.965  hit 2996/3106  pred 35220  f1 0.156
+thr 0.6  P 0.111  R 0.972  hit 3020/3106  pred 27102  f1 0.200
+thr 0.7  P 0.147  R 0.980  hit 3044/3106  pred 20761  f1 0.255
+thr 0.8  P 0.454  R 0.922  hit 2865/3106  pred 6306  f1 0.609  best
+thr 0.9  P 0.383  R 0.894  hit 2776/3106  pred 7247  f1 0.536
+epoch 2  train 0.0825 (12636)  val 0.1088 (3156)  best_thr 0.9 f1 0.776
+thr 0.1  P 0.022  R 0.865  hit 2686/3106  pred 122397  f1 0.043
+thr 0.2  P 0.035  R 0.923  hit 2868/3106  pred 81891  f1 0.067
+thr 0.3  P 0.049  R 0.949  hit 2949/3106  pred 60552  f1 0.093
+thr 0.4  P 0.063  R 0.960  hit 2982/3106  pred 47009  f1 0.119
+thr 0.5  P 0.081  R 0.969  hit 3009/3106  pred 37351  f1 0.149
+thr 0.6  P 0.101  R 0.976  hit 3030/3106  pred 29974  f1 0.183
+thr 0.7  P 0.126  R 0.983  hit 3054/3106  pred 24159  f1 0.224
+thr 0.8  P 0.617  R 0.952  hit 2958/3106  pred 4795  f1 0.749
+thr 0.9  P 0.661  R 0.941  hit 2922/3106  pred 4421  f1 0.776  best
+epoch 3  train 0.0846 (12636)  val 0.0805 (3156)  best_thr 0.8 f1 0.741
+thr 0.1  P 0.056  R 0.948  hit 2945/3106  pred 52384  f1 0.106
+thr 0.2  P 0.087  R 0.969  hit 3009/3106  pred 34765  f1 0.159
+thr 0.3  P 0.114  R 0.976  hit 3033/3106  pred 26541  f1 0.205
+thr 0.4  P 0.141  R 0.981  hit 3048/3106  pred 21541  f1 0.247
+thr 0.5  P 0.172  R 0.982  hit 3051/3106  pred 17703  f1 0.293
+thr 0.6  P 0.208  R 0.984  hit 3056/3106  pred 14668  f1 0.344
+thr 0.7  P 0.249  R 0.986  hit 3062/3106  pred 12295  f1 0.398
+thr 0.8  P 0.614  R 0.934  hit 2901/3106  pred 4726  f1 0.741  best
+thr 0.9  P 0.608  R 0.921  hit 2862/3106  pred 4711  f1 0.732
+epoch 4  train 0.0831 (12636)  val 0.0823 (3156)  best_thr 0.8 f1 0.745
+thr 0.1  P 0.032  R 0.901  hit 2800/3106  pred 88283  f1 0.061
+thr 0.2  P 0.050  R 0.944  hit 2931/3106  pred 58148  f1 0.096
+thr 0.3  P 0.068  R 0.958  hit 2976/3106  pred 43515  f1 0.128
+thr 0.4  P 0.088  R 0.970  hit 3012/3106  pred 34336  f1 0.161
+thr 0.5  P 0.110  R 0.976  hit 3033/3106  pred 27695  f1 0.197
+thr 0.6  P 0.137  R 0.982  hit 3050/3106  pred 22323  f1 0.240
+thr 0.7  P 0.169  R 0.987  hit 3066/3106  pred 18094  f1 0.289
+thr 0.8  P 0.615  R 0.944  hit 2932/3106  pred 4765  f1 0.745  best
+thr 0.9  P 0.612  R 0.929  hit 2886/3106  pred 4718  f1 0.738
+epoch 5  train 0.0830 (12636)  val 0.0812 (3156)  best_thr 0.8 f1 0.715
+thr 0.1  P 0.041  R 0.913  hit 2835/3106  pred 69720  f1 0.078
+thr 0.2  P 0.064  R 0.945  hit 2936/3106  pred 45777  f1 0.120
+thr 0.3  P 0.087  R 0.960  hit 2983/3106  pred 34314  f1 0.159
+thr 0.4  P 0.110  R 0.968  hit 3006/3106  pred 27451  f1 0.197
+thr 0.5  P 0.135  R 0.976  hit 3030/3106  pred 22450  f1 0.237
+thr 0.6  P 0.163  R 0.978  hit 3037/3106  pred 18597  f1 0.280
+thr 0.7  P 0.201  R 0.983  hit 3054/3106  pred 15227  f1 0.333
+thr 0.8  P 0.577  R 0.939  hit 2917/3106  pred 5055  f1 0.715  best
+thr 0.9  P 0.563  R 0.926  hit 2877/3106  pred 5113  f1 0.700
+epoch 6  train 0.0833 (12636)  val 0.0769 (3156)  best_thr 0.8 f1 0.689
+thr 0.1  P 0.062  R 0.948  hit 2943/3106  pred 47224  f1 0.117
+thr 0.2  P 0.100  R 0.968  hit 3007/3106  pred 30174  f1 0.181
+thr 0.3  P 0.136  R 0.976  hit 3031/3106  pred 22335  f1 0.238
+thr 0.4  P 0.172  R 0.979  hit 3041/3106  pred 17715  f1 0.292
+thr 0.5  P 0.210  R 0.982  hit 3051/3106  pred 14531  f1 0.346
+thr 0.6  P 0.254  R 0.985  hit 3058/3106  pred 12053  f1 0.403
+thr 0.7  P 0.303  R 0.987  hit 3065/3106  pred 10101  f1 0.464
+thr 0.8  P 0.554  R 0.913  hit 2835/3106  pred 5118  f1 0.689  best
+thr 0.9  P 0.530  R 0.892  hit 2771/3106  pred 5232  f1 0.665
+epoch 7  train 0.0833 (12636)  val 0.0787 (3156)  best_thr 0.8 f1 0.674
+thr 0.1  P 0.049  R 0.945  hit 2936/3106  pred 59348  f1 0.094
+thr 0.2  P 0.082  R 0.971  hit 3015/3106  pred 36618  f1 0.152
+thr 0.3  P 0.115  R 0.977  hit 3036/3106  pred 26334  f1 0.206
+thr 0.4  P 0.151  R 0.982  hit 3049/3106  pred 20149  f1 0.262
+thr 0.5  P 0.189  R 0.984  hit 3056/3106  pred 16173  f1 0.317
+thr 0.6  P 0.232  R 0.985  hit 3059/3106  pred 13177  f1 0.376
+thr 0.7  P 0.281  R 0.986  hit 3062/3106  pred 10913  f1 0.437
+thr 0.8  P 0.532  R 0.917  hit 2848/3106  pred 5351  f1 0.674  best
+thr 0.9  P 0.509  R 0.901  hit 2800/3106  pred 5503  f1 0.650
+epoch 8  train 0.0844 (12636)  val 0.0785 (3156)  best_thr 0.8 f1 0.736
+thr 0.1  P 0.041  R 0.941  hit 2922/3106  pred 71560  f1 0.078
+thr 0.2  P 0.065  R 0.968  hit 3006/3106  pred 46209  f1 0.122
+thr 0.3  P 0.088  R 0.979  hit 3041/3106  pred 34487  f1 0.162
+thr 0.4  P 0.111  R 0.984  hit 3056/3106  pred 27536  f1 0.199
+thr 0.5  P 0.136  R 0.986  hit 3062/3106  pred 22482  f1 0.239
+thr 0.6  P 0.167  R 0.987  hit 3066/3106  pred 18381  f1 0.285
+thr 0.7  P 0.204  R 0.987  hit 3065/3106  pred 15038  f1 0.338
+thr 0.8  P 0.620  R 0.905  hit 2812/3106  pred 4533  f1 0.736  best
+thr 0.9  P 0.608  R 0.893  hit 2773/3106  pred 4558  f1 0.724
+epoch 9  train 0.0828 (12636)  val 0.0784 (3156)  best_thr 0.9 f1 0.734
+thr 0.1  P 0.039  R 0.939  hit 2918/3106  pred 75664  f1 0.074
+thr 0.2  P 0.058  R 0.964  hit 2995/3106  pred 51235  f1 0.110
+thr 0.3  P 0.078  R 0.974  hit 3025/3106  pred 38947  f1 0.144
+thr 0.4  P 0.096  R 0.979  hit 3041/3106  pred 31537  f1 0.176
+thr 0.5  P 0.119  R 0.984  hit 3055/3106  pred 25580  f1 0.213
+thr 0.6  P 0.144  R 0.987  hit 3065/3106  pred 21232  f1 0.252
+thr 0.7  P 0.177  R 0.988  hit 3068/3106  pred 17314  f1 0.300
+thr 0.8  P 0.602  R 0.930  hit 2888/3106  pred 4796  f1 0.731
+thr 0.9  P 0.614  R 0.914  hit 2838/3106  pred 4623  f1 0.734  best
+epoch 10  train 0.0824 (12636)  val 0.0752 (3156)  best_thr 0.8 f1 0.705
+thr 0.1  P 0.049  R 0.942  hit 2927/3106  pred 60195  f1 0.092
+thr 0.2  P 0.077  R 0.969  hit 3009/3106  pred 39310  f1 0.142
+thr 0.3  P 0.103  R 0.976  hit 3031/3106  pred 29395  f1 0.187
+thr 0.4  P 0.130  R 0.980  hit 3044/3106  pred 23369  f1 0.230
+thr 0.5  P 0.160  R 0.982  hit 3049/3106  pred 19068  f1 0.275
+thr 0.6  P 0.193  R 0.985  hit 3059/3106  pred 15814  f1 0.323
+thr 0.7  P 0.236  R 0.986  hit 3063/3106  pred 12966  f1 0.381
+thr 0.8  P 0.574  R 0.913  hit 2837/3106  pred 4939  f1 0.705  best
+thr 0.9  P 0.542  R 0.897  hit 2785/3106  pred 5134  f1 0.676
+epoch 11  train 0.0819 (12636)  val 0.0857 (3156)  best_thr 0.8 f1 0.534
+thr 0.1  P 0.076  R 0.958  hit 2975/3106  pred 39285  f1 0.140
+thr 0.2  P 0.122  R 0.971  hit 3016/3106  pred 24761  f1 0.216
+thr 0.3  P 0.162  R 0.975  hit 3029/3106  pred 18693  f1 0.278
+thr 0.4  P 0.202  R 0.979  hit 3040/3106  pred 15062  f1 0.335
+thr 0.5  P 0.243  R 0.982  hit 3049/3106  pred 12535  f1 0.390
+thr 0.6  P 0.287  R 0.984  hit 3057/3106  pred 10664  f1 0.444
+thr 0.7  P 0.340  R 0.986  hit 3062/3106  pred 9008  f1 0.506
+thr 0.8  P 0.380  R 0.894  hit 2776/3106  pred 7298  f1 0.534  best
+thr 0.9  P 0.309  R 0.857  hit 2661/3106  pred 8609  f1 0.454
+epoch 12  train 0.0835 (12636)  val 0.0828 (3156)  best_thr 0.8 f1 0.728
+thr 0.1  P 0.033  R 0.904  hit 2807/3106  pred 85996  f1 0.063
+thr 0.2  P 0.051  R 0.939  hit 2918/3106  pred 56926  f1 0.097
+thr 0.3  P 0.069  R 0.957  hit 2972/3106  pred 43125  f1 0.129
+thr 0.4  P 0.088  R 0.968  hit 3006/3106  pred 34116  f1 0.162
+thr 0.5  P 0.109  R 0.974  hit 3025/3106  pred 27772  f1 0.196
+thr 0.6  P 0.134  R 0.981  hit 3047/3106  pred 22669  f1 0.236
+thr 0.7  P 0.167  R 0.984  hit 3055/3106  pred 18258  f1 0.286
+thr 0.8  P 0.592  R 0.946  hit 2938/3106  pred 4964  f1 0.728  best
+thr 0.9  P 0.583  R 0.935  hit 2904/3106  pred 4985  f1 0.718
+epoch 13  train 0.0820 (12636)  val 0.0792 (3156)  best_thr 0.8 f1 0.612
+thr 0.1  P 0.067  R 0.953  hit 2959/3106  pred 44135  f1 0.125
+thr 0.2  P 0.107  R 0.970  hit 3014/3106  pred 28104  f1 0.193
+thr 0.3  P 0.146  R 0.977  hit 3035/3106  pred 20776  f1 0.254
+thr 0.4  P 0.185  R 0.980  hit 3045/3106  pred 16461  f1 0.311
+thr 0.5  P 0.225  R 0.984  hit 3055/3106  pred 13548  f1 0.367
+thr 0.6  P 0.267  R 0.985  hit 3059/3106  pred 11466  f1 0.420
+thr 0.7  P 0.320  R 0.987  hit 3067/3106  pred 9589  f1 0.483
+thr 0.8  P 0.461  R 0.908  hit 2819/3106  pred 6113  f1 0.612  best
+thr 0.9  P 0.384  R 0.876  hit 2720/3106  pred 7081  f1 0.534
+epoch 14  train 0.0830 (12636)  val 0.0909 (3156)  best_thr 0.8 f1 0.427
+thr 0.1  P 0.022  R 0.889  hit 2762/3106  pred 125225  f1 0.043
+thr 0.2  P 0.036  R 0.939  hit 2918/3106  pred 81376  f1 0.069
+thr 0.3  P 0.051  R 0.957  hit 2973/3106  pred 58768  f1 0.096
+thr 0.4  P 0.067  R 0.969  hit 3010/3106  pred 44761  f1 0.126
+thr 0.5  P 0.086  R 0.976  hit 3032/3106  pred 35077  f1 0.159
+thr 0.6  P 0.110  R 0.981  hit 3046/3106  pred 27745  f1 0.197
+thr 0.7  P 0.141  R 0.983  hit 3054/3106  pred 21700  f1 0.246
+thr 0.8  P 0.282  R 0.879  hit 2730/3106  pred 9689  f1 0.427  best
+thr 0.9  P 0.210  R 0.831  hit 2580/3106  pred 12270  f1 0.336
+epoch 15  train 0.0836 (12636)  val 0.0741 (3156)  best_thr 0.8 f1 0.587
+thr 0.1  P 0.051  R 0.939  hit 2917/3106  pred 57664  f1 0.096
+thr 0.2  P 0.084  R 0.965  hit 2996/3106  pred 35741  f1 0.154
+thr 0.3  P 0.118  R 0.976  hit 3031/3106  pred 25692  f1 0.211
+thr 0.4  P 0.153  R 0.979  hit 3041/3106  pred 19910  f1 0.264
+thr 0.5  P 0.188  R 0.982  hit 3050/3106  pred 16185  f1 0.316
+thr 0.6  P 0.229  R 0.985  hit 3058/3106  pred 13376  f1 0.371
+thr 0.7  P 0.280  R 0.986  hit 3063/3106  pred 10956  f1 0.436
+thr 0.8  P 0.436  R 0.896  hit 2784/3106  pred 6383  f1 0.587  best
+thr 0.9  P 0.394  R 0.870  hit 2701/3106  pred 6850  f1 0.543
+epoch 16  train 0.0829 (12636)  val 0.0759 (3156)  best_thr 0.8 f1 0.693
+thr 0.1  P 0.053  R 0.928  hit 2881/3106  pred 54282  f1 0.100
+thr 0.2  P 0.086  R 0.956  hit 2969/3106  pred 34596  f1 0.157
+thr 0.3  P 0.118  R 0.964  hit 2994/3106  pred 25408  f1 0.210
+thr 0.4  P 0.151  R 0.973  hit 3021/3106  pred 19989  f1 0.262
+thr 0.5  P 0.186  R 0.977  hit 3034/3106  pred 16272  f1 0.313
+thr 0.6  P 0.226  R 0.981  hit 3046/3106  pred 13465  f1 0.368
+thr 0.7  P 0.276  R 0.988  hit 3068/3106  pred 11100  f1 0.432
+thr 0.8  P 0.555  R 0.923  hit 2866/3106  pred 5164  f1 0.693  best
+thr 0.9  P 0.545  R 0.910  hit 2825/3106  pred 5185  f1 0.681
+epoch 17  train 0.0833 (12636)  val 0.0792 (3156)  best_thr 0.8 f1 0.754
+thr 0.1  P 0.069  R 0.957  hit 2971/3106  pred 43152  f1 0.128
+thr 0.2  P 0.102  R 0.972  hit 3020/3106  pred 29530  f1 0.185
+thr 0.3  P 0.132  R 0.979  hit 3041/3106  pred 23056  f1 0.232
+thr 0.4  P 0.162  R 0.984  hit 3056/3106  pred 18895  f1 0.278
+thr 0.5  P 0.194  R 0.984  hit 3055/3106  pred 15780  f1 0.324
+thr 0.6  P 0.230  R 0.986  hit 3063/3106  pred 13300  f1 0.373
+thr 0.7  P 0.276  R 0.988  hit 3068/3106  pred 11125  f1 0.431
+thr 0.8  P 0.632  R 0.933  hit 2898/3106  pred 4583  f1 0.754  best
+thr 0.9  P 0.618  R 0.920  hit 2856/3106  pred 4625  f1 0.739
+epoch 18  train 0.0822 (12636)  val 0.0800 (3156)  best_thr 0.8 f1 0.741
+thr 0.1  P 0.026  R 0.901  hit 2800/3106  pred 106087  f1 0.051
+thr 0.2  P 0.051  R 0.942  hit 2926/3106  pred 56908  f1 0.098
+thr 0.3  P 0.078  R 0.958  hit 2975/3106  pred 38021  f1 0.145
+thr 0.4  P 0.107  R 0.970  hit 3012/3106  pred 28236  f1 0.192
+thr 0.5  P 0.139  R 0.976  hit 3032/3106  pred 21752  f1 0.244
+thr 0.6  P 0.177  R 0.981  hit 3047/3106  pred 17252  f1 0.299
+thr 0.7  P 0.224  R 0.985  hit 3060/3106  pred 13659  f1 0.365
+thr 0.8  P 0.615  R 0.932  hit 2896/3106  pred 4707  f1 0.741  best
+thr 0.9  P 0.562  R 0.908  hit 2819/3106  pred 5018  f1 0.694
+epoch 19  train 0.0835 (12636)  val 0.0712 (3156)  best_thr 0.8 f1 0.632
+thr 0.1  P 0.047  R 0.941  hit 2924/3106  pred 62354  f1 0.089
+thr 0.2  P 0.076  R 0.960  hit 2981/3106  pred 39241  f1 0.141
+thr 0.3  P 0.105  R 0.970  hit 3013/3106  pred 28745  f1 0.189
+thr 0.4  P 0.135  R 0.976  hit 3033/3106  pred 22412  f1 0.238
+thr 0.5  P 0.171  R 0.980  hit 3043/3106  pred 17834  f1 0.291
+thr 0.6  P 0.208  R 0.985  hit 3058/3106  pred 14703  f1 0.343
+thr 0.7  P 0.254  R 0.987  hit 3066/3106  pred 12051  f1 0.405
+thr 0.8  P 0.485  R 0.908  hit 2819/3106  pred 5817  f1 0.632  best
+thr 0.9  P 0.455  R 0.883  hit 2743/3106  pred 6022  f1 0.601
+epoch 20  train 0.0822 (12636)  val 0.0761 (3156)  best_thr 0.8 f1 0.706
+thr 0.1  P 0.059  R 0.941  hit 2924/3106  pred 49290  f1 0.112
+thr 0.2  P 0.098  R 0.963  hit 2992/3106  pred 30625  f1 0.177
+thr 0.3  P 0.134  R 0.974  hit 3025/3106  pred 22547  f1 0.236
+thr 0.4  P 0.172  R 0.980  hit 3043/3106  pred 17742  f1 0.292
+thr 0.5  P 0.211  R 0.982  hit 3051/3106  pred 14461  f1 0.347
+thr 0.6  P 0.251  R 0.986  hit 3061/3106  pred 12191  f1 0.400
+thr 0.7  P 0.299  R 0.988  hit 3068/3106  pred 10276  f1 0.459
+thr 0.8  P 0.576  R 0.912  hit 2833/3106  pred 4921  f1 0.706  best
+thr 0.9  P 0.558  R 0.897  hit 2786/3106  pred 4990  f1 0.688
+epoch 21  train 0.0828 (12636)  val 0.0777 (3156)  best_thr 0.8 f1 0.585
+thr 0.1  P 0.043  R 0.934  hit 2901/3106  pred 67093  f1 0.083
+thr 0.2  P 0.075  R 0.960  hit 2983/3106  pred 39904  f1 0.139
+thr 0.3  P 0.106  R 0.972  hit 3020/3106  pred 28432  f1 0.192
+thr 0.4  P 0.137  R 0.977  hit 3036/3106  pred 22083  f1 0.241
+thr 0.5  P 0.173  R 0.981  hit 3048/3106  pred 17625  f1 0.294
+thr 0.6  P 0.217  R 0.984  hit 3056/3106  pred 14092  f1 0.355
+thr 0.7  P 0.266  R 0.986  hit 3062/3106  pred 11527  f1 0.419
+thr 0.8  P 0.432  R 0.905  hit 2812/3106  pred 6507  f1 0.585  best
+thr 0.9  P 0.373  R 0.878  hit 2727/3106  pred 7303  f1 0.524
+epoch 22  train 0.0816 (12636)  val 0.0749 (3156)  best_thr 0.8 f1 0.727
+thr 0.1  P 0.057  R 0.955  hit 2967/3106  pred 51681  f1 0.108
+thr 0.2  P 0.093  R 0.971  hit 3015/3106  pred 32458  f1 0.170
+thr 0.3  P 0.126  R 0.979  hit 3040/3106  pred 24039  f1 0.224
+thr 0.4  P 0.160  R 0.982  hit 3051/3106  pred 19034  f1 0.276
+thr 0.5  P 0.195  R 0.984  hit 3055/3106  pred 15651  f1 0.326
+thr 0.6  P 0.237  R 0.988  hit 3069/3106  pred 12958  f1 0.382
+thr 0.7  P 0.289  R 0.987  hit 3066/3106  pred 10615  f1 0.447
+thr 0.8  P 0.602  R 0.919  hit 2854/3106  pred 4743  f1 0.727  best
+thr 0.9  P 0.600  R 0.906  hit 2814/3106  pred 4689  f1 0.722
+epoch 23  train 0.0810 (12636)  val 0.0711 (3156)  best_thr 0.8 f1 0.723
+thr 0.1  P 0.045  R 0.927  hit 2878/3106  pred 64145  f1 0.086
+thr 0.2  P 0.073  R 0.957  hit 2973/3106  pred 40908  f1 0.135
+thr 0.3  P 0.100  R 0.970  hit 3014/3106  pred 30099  f1 0.182
+thr 0.4  P 0.127  R 0.976  hit 3031/3106  pred 23820  f1 0.225
+thr 0.5  P 0.158  R 0.979  hit 3041/3106  pred 19290  f1 0.272
+thr 0.6  P 0.193  R 0.984  hit 3057/3106  pred 15832  f1 0.323
+thr 0.7  P 0.235  R 0.987  hit 3065/3106  pred 13038  f1 0.380
+thr 0.8  P 0.598  R 0.914  hit 2839/3106  pred 4744  f1 0.723  best
+thr 0.9  P 0.589  R 0.901  hit 2798/3106  pred 4754  f1 0.712
+epoch 24  train 0.0809 (12636)  val 0.0858 (3156)  best_thr 0.9 f1 0.764
+thr 0.1  P 0.025  R 0.886  hit 2753/3106  pred 108434  f1 0.049
+thr 0.2  P 0.039  R 0.935  hit 2905/3106  pred 74203  f1 0.075
+thr 0.3  P 0.052  R 0.956  hit 2968/3106  pred 56683  f1 0.099
+thr 0.4  P 0.066  R 0.967  hit 3002/3106  pred 45475  f1 0.124
+thr 0.5  P 0.081  R 0.975  hit 3028/3106  pred 37418  f1 0.149
+thr 0.6  P 0.098  R 0.979  hit 3042/3106  pred 30976  f1 0.179
+thr 0.7  P 0.121  R 0.984  hit 3057/3106  pred 25318  f1 0.215
+thr 0.8  P 0.630  R 0.938  hit 2914/3106  pred 4625  f1 0.754
+thr 0.9  P 0.650  R 0.928  hit 2881/3106  pred 4433  f1 0.764  best
+epoch 25  train 0.0824 (12636)  val 0.0798 (3156)  best_thr 0.8 f1 0.734
+thr 0.1  P 0.062  R 0.938  hit 2912/3106  pred 46811  f1 0.117
+thr 0.2  P 0.091  R 0.962  hit 2987/3106  pred 32869  f1 0.166
+thr 0.3  P 0.116  R 0.969  hit 3011/3106  pred 25998  f1 0.207
+thr 0.4  P 0.140  R 0.976  hit 3032/3106  pred 21701  f1 0.244
+thr 0.5  P 0.166  R 0.980  hit 3045/3106  pred 18362  f1 0.284
+thr 0.6  P 0.195  R 0.983  hit 3053/3106  pred 15677  f1 0.325
+thr 0.7  P 0.231  R 0.986  hit 3062/3106  pred 13247  f1 0.374
+thr 0.8  P 0.604  R 0.934  hit 2900/3106  pred 4798  f1 0.734  best
+thr 0.9  P 0.594  R 0.920  hit 2856/3106  pred 4809  f1 0.722
+epoch 26  train 0.0822 (12636)  val 0.0843 (3156)  best_thr 0.9 f1 0.751
+thr 0.1  P 0.043  R 0.944  hit 2932/3106  pred 68274  f1 0.082
+thr 0.2  P 0.064  R 0.965  hit 2996/3106  pred 46906  f1 0.120
+thr 0.3  P 0.083  R 0.975  hit 3027/3106  pred 36478  f1 0.153
+thr 0.4  P 0.101  R 0.978  hit 3039/3106  pred 30218  f1 0.182
+thr 0.5  P 0.120  R 0.982  hit 3050/3106  pred 25467  f1 0.213
+thr 0.6  P 0.142  R 0.986  hit 3062/3106  pred 21510  f1 0.249
+thr 0.7  P 0.174  R 0.988  hit 3070/3106  pred 17648  f1 0.296
+thr 0.8  P 0.621  R 0.931  hit 2892/3106  pred 4656  f1 0.745
+thr 0.9  P 0.633  R 0.922  hit 2864/3106  pred 4522  f1 0.751  best
+epoch 27  train 0.0814 (12636)  val 0.0817 (3156)  best_thr 0.8 f1 0.752
+thr 0.1  P 0.046  R 0.917  hit 2848/3106  pred 61742  f1 0.088
+thr 0.2  P 0.070  R 0.949  hit 2947/3106  pred 42138  f1 0.130
+thr 0.3  P 0.092  R 0.965  hit 2997/3106  pred 32532  f1 0.168
+thr 0.4  P 0.114  R 0.973  hit 3023/3106  pred 26607  f1 0.203
+thr 0.5  P 0.136  R 0.977  hit 3035/3106  pred 22265  f1 0.239
+thr 0.6  P 0.162  R 0.980  hit 3044/3106  pred 18778  f1 0.278
+thr 0.7  P 0.196  R 0.984  hit 3056/3106  pred 15595  f1 0.327
+thr 0.8  P 0.627  R 0.939  hit 2915/3106  pred 4650  f1 0.752  best
+thr 0.9  P 0.632  R 0.927  hit 2878/3106  pred 4555  f1 0.751
+epoch 28  train 0.0824 (12636)  val 0.0897 (3156)  best_thr 0.9 f1 0.772
+thr 0.1  P 0.028  R 0.881  hit 2735/3106  pred 96578  f1 0.055
+thr 0.2  P 0.047  R 0.934  hit 2900/3106  pred 62158  f1 0.089
+thr 0.3  P 0.065  R 0.953  hit 2961/3106  pred 45886  f1 0.121
+thr 0.4  P 0.083  R 0.963  hit 2991/3106  pred 35963  f1 0.153
+thr 0.5  P 0.104  R 0.970  hit 3012/3106  pred 28935  f1 0.188
+thr 0.6  P 0.128  R 0.977  hit 3036/3106  pred 23694  f1 0.227
+thr 0.7  P 0.158  R 0.983  hit 3052/3106  pred 19285  f1 0.273
+thr 0.8  P 0.632  R 0.951  hit 2955/3106  pred 4676  f1 0.759
+thr 0.9  P 0.656  R 0.938  hit 2914/3106  pred 4439  f1 0.772  best
+epoch 29  train 0.0817 (12636)  val 0.0728 (3156)  best_thr 0.8 f1 0.690
+thr 0.1  P 0.060  R 0.963  hit 2990/3106  pred 49868  f1 0.113
+thr 0.2  P 0.101  R 0.978  hit 3037/3106  pred 30149  f1 0.183
+thr 0.3  P 0.138  R 0.985  hit 3058/3106  pred 22137  f1 0.242
+thr 0.4  P 0.175  R 0.986  hit 3061/3106  pred 17477  f1 0.297
+thr 0.5  P 0.216  R 0.987  hit 3065/3106  pred 14211  f1 0.354
+thr 0.6  P 0.261  R 0.988  hit 3069/3106  pred 11740  f1 0.413
+thr 0.7  P 0.314  R 0.986  hit 3064/3106  pred 9760  f1 0.476
+thr 0.8  P 0.558  R 0.904  hit 2807/3106  pred 5033  f1 0.690  best
+thr 0.9  P 0.522  R 0.883  hit 2743/3106  pred 5259  f1 0.656
+epoch 30  train 0.0827 (12636)  val 0.0744 (3156)  best_thr 0.8 f1 0.747
+thr 0.1  P 0.050  R 0.947  hit 2942/3106  pred 58895  f1 0.095
+thr 0.2  P 0.082  R 0.969  hit 3011/3106  pred 36587  f1 0.152
+thr 0.3  P 0.113  R 0.976  hit 3032/3106  pred 26881  f1 0.202
+thr 0.4  P 0.144  R 0.982  hit 3049/3106  pred 21117  f1 0.252
+thr 0.5  P 0.180  R 0.986  hit 3061/3106  pred 17043  f1 0.304
+thr 0.6  P 0.220  R 0.987  hit 3066/3106  pred 13964  f1 0.359
+thr 0.7  P 0.269  R 0.989  hit 3071/3106  pred 11437  f1 0.422
+thr 0.8  P 0.626  R 0.925  hit 2874/3106  pred 4592  f1 0.747  best
+thr 0.9  P 0.624  R 0.910  hit 2825/3106  pred 4524  f1 0.740
+epoch 31  train 0.0818 (12636)  val 0.0758 (3156)  best_thr 0.8 f1 0.704
+thr 0.1  P 0.038  R 0.908  hit 2820/3106  pred 74303  f1 0.073
+thr 0.2  P 0.061  R 0.947  hit 2940/3106  pred 48324  f1 0.114
+thr 0.3  P 0.083  R 0.963  hit 2991/3106  pred 35961  f1 0.153
+thr 0.4  P 0.106  R 0.973  hit 3021/3106  pred 28392  f1 0.192
+thr 0.5  P 0.133  R 0.981  hit 3046/3106  pred 22941  f1 0.234
+thr 0.6  P 0.163  R 0.983  hit 3053/3106  pred 18675  f1 0.280
+thr 0.7  P 0.201  R 0.986  hit 3064/3106  pred 15210  f1 0.335
+thr 0.8  P 0.567  R 0.930  hit 2888/3106  pred 5094  f1 0.704  best
+thr 0.9  P 0.541  R 0.914  hit 2839/3106  pred 5243  f1 0.680
+epoch 32  train 0.0810 (12636)  val 0.0741 (3156)  best_thr 0.8 f1 0.735
+thr 0.1  P 0.053  R 0.953  hit 2959/3106  pred 56192  f1 0.100
+thr 0.2  P 0.081  R 0.971  hit 3017/3106  pred 37222  f1 0.150
+thr 0.3  P 0.109  R 0.981  hit 3047/3106  pred 28077  f1 0.195
+thr 0.4  P 0.138  R 0.984  hit 3055/3106  pred 22215  f1 0.241
+thr 0.5  P 0.168  R 0.985  hit 3058/3106  pred 18214  f1 0.287
+thr 0.6  P 0.202  R 0.986  hit 3062/3106  pred 15172  f1 0.335
+thr 0.7  P 0.246  R 0.989  hit 3072/3106  pred 12466  f1 0.395
+thr 0.8  P 0.605  R 0.934  hit 2902/3106  pred 4794  f1 0.735  best
+thr 0.9  P 0.585  R 0.917  hit 2849/3106  pred 4873  f1 0.714
+epoch 33  train 0.0804 (12636)  val 0.0831 (3156)  best_thr 0.8 f1 0.712
+thr 0.1  P 0.052  R 0.947  hit 2941/3106  pred 56539  f1 0.099
+thr 0.2  P 0.080  R 0.965  hit 2998/3106  pred 37545  f1 0.147
+thr 0.3  P 0.105  R 0.973  hit 3023/3106  pred 28847  f1 0.189
+thr 0.4  P 0.130  R 0.979  hit 3041/3106  pred 23383  f1 0.230
+thr 0.5  P 0.156  R 0.981  hit 3046/3106  pred 19549  f1 0.269
+thr 0.6  P 0.186  R 0.985  hit 3059/3106  pred 16485  f1 0.312
+thr 0.7  P 0.222  R 0.987  hit 3066/3106  pred 13785  f1 0.363
+thr 0.8  P 0.573  R 0.940  hit 2921/3106  pred 5096  f1 0.712  best
+thr 0.9  P 0.574  R 0.927  hit 2880/3106  pred 5020  f1 0.709
+epoch 34  train 0.0816 (12636)  val 0.0777 (3156)  best_thr 0.8 f1 0.730
+thr 0.1  P 0.021  R 0.857  hit 2663/3106  pred 129725  f1 0.040
+thr 0.2  P 0.034  R 0.919  hit 2855/3106  pred 83247  f1 0.066
+thr 0.3  P 0.050  R 0.948  hit 2945/3106  pred 59382  f1 0.094
+thr 0.4  P 0.067  R 0.966  hit 2999/3106  pred 44508  f1 0.126
+thr 0.5  P 0.088  R 0.974  hit 3024/3106  pred 34298  f1 0.162
+thr 0.6  P 0.114  R 0.977  hit 3035/3106  pred 26595  f1 0.204
+thr 0.7  P 0.148  R 0.984  hit 3057/3106  pred 20637  f1 0.258
+thr 0.8  P 0.600  R 0.933  hit 2897/3106  pred 4827  f1 0.730  best
+thr 0.9  P 0.593  R 0.918  hit 2851/3106  pred 4804  f1 0.721
+epoch 35  train 0.0802 (12636)  val 0.0771 (3156)  best_thr 0.8 f1 0.480
+thr 0.1  P 0.036  R 0.916  hit 2844/3106  pred 79817  f1 0.069
+thr 0.2  P 0.066  R 0.952  hit 2957/3106  pred 44709  f1 0.124
+thr 0.3  P 0.099  R 0.965  hit 2998/3106  pred 30318  f1 0.179
+thr 0.4  P 0.135  R 0.972  hit 3018/3106  pred 22430  f1 0.236
+thr 0.5  P 0.177  R 0.980  hit 3045/3106  pred 17195  f1 0.300
+thr 0.6  P 0.221  R 0.984  hit 3057/3106  pred 13812  f1 0.361
+thr 0.7  P 0.276  R 0.987  hit 3067/3106  pred 11107  f1 0.432
+thr 0.8  P 0.332  R 0.872  hit 2708/3106  pred 8167  f1 0.480  best
+thr 0.9  P 0.275  R 0.835  hit 2593/3106  pred 9421  f1 0.414
+epoch 36  train 0.0802 (12636)  val 0.0838 (3156)  best_thr 0.8 f1 0.755
+thr 0.1  P 0.030  R 0.896  hit 2783/3106  pred 92703  f1 0.058
+thr 0.2  P 0.048  R 0.942  hit 2925/3106  pred 61039  f1 0.091
+thr 0.3  P 0.064  R 0.957  hit 2973/3106  pred 46299  f1 0.120
+thr 0.4  P 0.082  R 0.970  hit 3013/3106  pred 36537  f1 0.152
+thr 0.5  P 0.102  R 0.975  hit 3028/3106  pred 29814  f1 0.184
+thr 0.6  P 0.126  R 0.982  hit 3051/3106  pred 24245  f1 0.223
+thr 0.7  P 0.156  R 0.986  hit 3064/3106  pred 19583  f1 0.270
+thr 0.8  P 0.626  R 0.951  hit 2953/3106  pred 4720  f1 0.755  best
+thr 0.9  P 0.628  R 0.937  hit 2910/3106  pred 4633  f1 0.752
+epoch 37  train 0.0819 (12636)  val 0.0805 (3156)  best_thr 0.8 f1 0.652
+thr 0.1  P 0.076  R 0.956  hit 2968/3106  pred 38942  f1 0.141
+thr 0.2  P 0.119  R 0.972  hit 3019/3106  pred 25360  f1 0.212
+thr 0.3  P 0.158  R 0.977  hit 3035/3106  pred 19192  f1 0.272
+thr 0.4  P 0.198  R 0.983  hit 3052/3106  pred 15443  f1 0.329
+thr 0.5  P 0.235  R 0.985  hit 3060/3106  pred 13002  f1 0.380
+thr 0.6  P 0.275  R 0.987  hit 3067/3106  pred 11149  f1 0.430
+thr 0.7  P 0.322  R 0.989  hit 3071/3106  pred 9528  f1 0.486
+thr 0.8  P 0.505  R 0.920  hit 2858/3106  pred 5656  f1 0.652  best
+thr 0.9  P 0.470  R 0.904  hit 2809/3106  pred 5976  f1 0.619
+epoch 38  train 0.0806 (12636)  val 0.0871 (3156)  best_thr 0.8 f1 0.718
+thr 0.1  P 0.044  R 0.923  hit 2866/3106  pred 65461  f1 0.084
+thr 0.2  P 0.065  R 0.948  hit 2944/3106  pred 45610  f1 0.121
+thr 0.3  P 0.084  R 0.963  hit 2990/3106  pred 35533  f1 0.155
+thr 0.4  P 0.104  R 0.969  hit 3009/3106  pred 28965  f1 0.188
+thr 0.5  P 0.126  R 0.975  hit 3028/3106  pred 24014  f1 0.223
+thr 0.6  P 0.153  R 0.979  hit 3041/3106  pred 19886  f1 0.265
+thr 0.7  P 0.183  R 0.984  hit 3056/3106  pred 16671  f1 0.309
+thr 0.8  P 0.577  R 0.950  hit 2952/3106  pred 5112  f1 0.718  best
+thr 0.9  P 0.567  R 0.939  hit 2916/3106  pred 5139  f1 0.707
+epoch 39  train 0.0809 (12636)  val 0.0767 (3156)  best_thr 0.9 f1 0.740
+thr 0.1  P 0.048  R 0.939  hit 2915/3106  pred 61346  f1 0.090
+thr 0.2  P 0.073  R 0.965  hit 2996/3106  pred 41098  f1 0.136
+thr 0.3  P 0.097  R 0.974  hit 3025/3106  pred 31053  f1 0.177
+thr 0.4  P 0.120  R 0.977  hit 3036/3106  pred 25197  f1 0.215
+thr 0.5  P 0.147  R 0.982  hit 3049/3106  pred 20739  f1 0.256
+thr 0.6  P 0.177  R 0.986  hit 3062/3106  pred 17308  f1 0.300
+thr 0.7  P 0.214  R 0.988  hit 3068/3106  pred 14306  f1 0.352
+thr 0.8  P 0.611  R 0.939  hit 2917/3106  pred 4777  f1 0.740
+thr 0.9  P 0.617  R 0.925  hit 2873/3106  pred 4656  f1 0.740  best
+epoch 40  train 0.0817 (12636)  val 0.0770 (3156)  best_thr 0.8 f1 0.732
+thr 0.1  P 0.058  R 0.945  hit 2934/3106  pred 50728  f1 0.109
+thr 0.2  P 0.097  R 0.963  hit 2992/3106  pred 31005  f1 0.175
+thr 0.3  P 0.131  R 0.974  hit 3024/3106  pred 23030  f1 0.231
+thr 0.4  P 0.164  R 0.980  hit 3045/3106  pred 18574  f1 0.281
+thr 0.5  P 0.199  R 0.983  hit 3053/3106  pred 15327  f1 0.331
+thr 0.6  P 0.236  R 0.986  hit 3063/3106  pred 12954  f1 0.381
+thr 0.7  P 0.280  R 0.987  hit 3066/3106  pred 10948  f1 0.436
+thr 0.8  P 0.604  R 0.929  hit 2884/3106  pred 4777  f1 0.732  best
+thr 0.9  P 0.593  R 0.917  hit 2849/3106  pred 4803  f1 0.720
+epoch 41  train 0.0798 (12636)  val 0.0788 (3156)  best_thr 0.8 f1 0.706
+thr 0.1  P 0.029  R 0.914  hit 2839/3106  pred 98799  f1 0.056
+thr 0.2  P 0.044  R 0.950  hit 2951/3106  pred 67402  f1 0.084
+thr 0.3  P 0.058  R 0.967  hit 3002/3106  pred 51663  f1 0.110
+thr 0.4  P 0.073  R 0.974  hit 3026/3106  pred 41500  f1 0.136
+thr 0.5  P 0.089  R 0.983  hit 3052/3106  pred 34212  f1 0.164
+thr 0.6  P 0.109  R 0.986  hit 3063/3106  pred 28067  f1 0.197
+thr 0.7  P 0.135  R 0.989  hit 3072/3106  pred 22834  f1 0.237
+thr 0.8  P 0.568  R 0.933  hit 2898/3106  pred 5105  f1 0.706  best
+thr 0.9  P 0.555  R 0.914  hit 2840/3106  pred 5121  f1 0.690
+epoch 42  train 0.0808 (12636)  val 0.0781 (3156)  best_thr 0.8 f1 0.741
+thr 0.1  P 0.079  R 0.962  hit 2987/3106  pred 37631  f1 0.147
+thr 0.2  P 0.125  R 0.976  hit 3030/3106  pred 24322  f1 0.221
+thr 0.3  P 0.164  R 0.979  hit 3042/3106  pred 18523  f1 0.281
+thr 0.4  P 0.204  R 0.984  hit 3056/3106  pred 14996  f1 0.338
+thr 0.5  P 0.242  R 0.987  hit 3065/3106  pred 12667  f1 0.389
+thr 0.6  P 0.282  R 0.986  hit 3061/3106  pred 10869  f1 0.438
+thr 0.7  P 0.330  R 0.987  hit 3067/3106  pred 9298  f1 0.495
+thr 0.8  P 0.620  R 0.919  hit 2855/3106  pred 4605  f1 0.741  best
+thr 0.9  P 0.602  R 0.903  hit 2806/3106  pred 4658  f1 0.723
+epoch 43  train 0.0805 (12636)  val 0.0790 (3156)  best_thr 0.8 f1 0.704
+thr 0.1  P 0.060  R 0.934  hit 2902/3106  pred 48326  f1 0.113
+thr 0.2  P 0.096  R 0.963  hit 2992/3106  pred 31279  f1 0.174
+thr 0.3  P 0.126  R 0.971  hit 3016/3106  pred 23867  f1 0.224
+thr 0.4  P 0.156  R 0.976  hit 3031/3106  pred 19401  f1 0.269
+thr 0.5  P 0.189  R 0.979  hit 3042/3106  pred 16115  f1 0.317
+thr 0.6  P 0.224  R 0.982  hit 3051/3106  pred 13603  f1 0.365
+thr 0.7  P 0.270  R 0.985  hit 3059/3106  pred 11331  f1 0.424
+thr 0.8  P 0.568  R 0.924  hit 2871/3106  pred 5053  f1 0.704  best
+thr 0.9  P 0.566  R 0.912  hit 2832/3106  pred 5005  f1 0.698
+epoch 44  train 0.0815 (12636)  val 0.0762 (3156)  best_thr 0.8 f1 0.566
+thr 0.1  P 0.028  R 0.903  hit 2804/3106  pred 101949  f1 0.053
+thr 0.2  P 0.053  R 0.949  hit 2949/3106  pred 55970  f1 0.100
+thr 0.3  P 0.080  R 0.966  hit 3001/3106  pred 37558  f1 0.148
+thr 0.4  P 0.110  R 0.974  hit 3024/3106  pred 27374  f1 0.198
+thr 0.5  P 0.147  R 0.980  hit 3043/3106  pred 20748  f1 0.255
+thr 0.6  P 0.189  R 0.985  hit 3059/3106  pred 16217  f1 0.317
+thr 0.7  P 0.239  R 0.988  hit 3070/3106  pred 12822  f1 0.385
+thr 0.8  P 0.415  R 0.890  hit 2765/3106  pred 6669  f1 0.566  best
+thr 0.9  P 0.336  R 0.855  hit 2657/3106  pred 7898  f1 0.483
+epoch 45  train 0.0801 (12636)  val 0.1009 (3156)  best_thr 0.9 f1 0.759
+thr 0.1  P 0.024  R 0.869  hit 2698/3106  pred 113020  f1 0.046
+thr 0.2  P 0.038  R 0.921  hit 2860/3106  pred 74669  f1 0.074
+thr 0.3  P 0.053  R 0.945  hit 2934/3106  pred 55797  f1 0.100
+thr 0.4  P 0.067  R 0.961  hit 2985/3106  pred 44327  f1 0.126
+thr 0.5  P 0.085  R 0.971  hit 3017/3106  pred 35512  f1 0.156
+thr 0.6  P 0.105  R 0.977  hit 3036/3106  pred 28842  f1 0.190
+thr 0.7  P 0.133  R 0.982  hit 3049/3106  pred 22930  f1 0.234
+thr 0.8  P 0.601  R 0.962  hit 2989/3106  pred 4974  f1 0.740
+thr 0.9  P 0.630  R 0.955  hit 2965/3106  pred 4703  f1 0.759  best
+epoch 46  train 0.0820 (12636)  val 0.0798 (3156)  best_thr 0.8 f1 0.757
+thr 0.1  P 0.067  R 0.950  hit 2952/3106  pred 44289  f1 0.125
+thr 0.2  P 0.105  R 0.971  hit 3016/3106  pred 28817  f1 0.189
+thr 0.3  P 0.138  R 0.978  hit 3038/3106  pred 22091  f1 0.241
+thr 0.4  P 0.167  R 0.981  hit 3048/3106  pred 18265  f1 0.285
+thr 0.5  P 0.199  R 0.984  hit 3055/3106  pred 15373  f1 0.331
+thr 0.6  P 0.233  R 0.985  hit 3058/3106  pred 13131  f1 0.377
+thr 0.7  P 0.274  R 0.986  hit 3063/3106  pred 11169  f1 0.429
+thr 0.8  P 0.634  R 0.938  hit 2914/3106  pred 4597  f1 0.757  best
+thr 0.9  P 0.634  R 0.927  hit 2878/3106  pred 4537  f1 0.753
+epoch 47  train 0.0811 (12636)  val 0.0870 (3156)  best_thr 0.8 f1 0.703
+thr 0.1  P 0.024  R 0.899  hit 2793/3106  pred 114866  f1 0.047
+thr 0.2  P 0.039  R 0.939  hit 2916/3106  pred 75682  f1 0.074
+thr 0.3  P 0.053  R 0.955  hit 2967/3106  pred 56270  f1 0.100
+thr 0.4  P 0.068  R 0.967  hit 3003/3106  pred 43850  f1 0.128
+thr 0.5  P 0.087  R 0.973  hit 3022/3106  pred 34912  f1 0.159
+thr 0.6  P 0.109  R 0.980  hit 3044/3106  pred 27886  f1 0.196
+thr 0.7  P 0.139  R 0.984  hit 3055/3106  pred 22036  f1 0.243
+thr 0.8  P 0.562  R 0.940  hit 2919/3106  pred 5197  f1 0.703  best
+thr 0.9  P 0.565  R 0.929  hit 2884/3106  pred 5105  f1 0.702
+epoch 48  train 0.0804 (12636)  val 0.0765 (3156)  best_thr 0.8 f1 0.712
+thr 0.1  P 0.048  R 0.940  hit 2920/3106  pred 61217  f1 0.091
+thr 0.2  P 0.076  R 0.964  hit 2993/3106  pred 39234  f1 0.141
+thr 0.3  P 0.104  R 0.973  hit 3022/3106  pred 29059  f1 0.188
+thr 0.4  P 0.132  R 0.979  hit 3040/3106  pred 23009  f1 0.233
+thr 0.5  P 0.162  R 0.984  hit 3057/3106  pred 18898  f1 0.278
+thr 0.6  P 0.196  R 0.985  hit 3060/3106  pred 15606  f1 0.327
+thr 0.7  P 0.238  R 0.988  hit 3070/3106  pred 12877  f1 0.384
+thr 0.8  P 0.572  R 0.940  hit 2920/3106  pred 5102  f1 0.712  best
+thr 0.9  P 0.546  R 0.924  hit 2871/3106  pred 5260  f1 0.686
+epoch 49  train 0.0812 (12636)  val 0.0772 (3156)  best_thr 0.9 f1 0.722
+thr 0.1  P 0.072  R 0.958  hit 2976/3106  pred 41489  f1 0.133
+thr 0.2  P 0.110  R 0.972  hit 3019/3106  pred 27482  f1 0.197
+thr 0.3  P 0.144  R 0.978  hit 3039/3106  pred 21171  f1 0.250
+thr 0.4  P 0.177  R 0.981  hit 3047/3106  pred 17229  f1 0.300
+thr 0.5  P 0.214  R 0.985  hit 3058/3106  pred 14294  f1 0.351
+thr 0.6  P 0.249  R 0.987  hit 3065/3106  pred 12312  f1 0.398
+thr 0.7  P 0.291  R 0.988  hit 3070/3106  pred 10533  f1 0.450
+thr 0.8  P 0.585  R 0.926  hit 2876/3106  pred 4918  f1 0.717
+thr 0.9  P 0.596  R 0.917  hit 2847/3106  pred 4778  f1 0.722  best
+epoch 50  train 0.0802 (12636)  val 0.0750 (3156)  best_thr 0.8 f1 0.735
+thr 0.1  P 0.049  R 0.936  hit 2906/3106  pred 59199  f1 0.093
+thr 0.2  P 0.079  R 0.964  hit 2993/3106  pred 37907  f1 0.146
+thr 0.3  P 0.106  R 0.975  hit 3029/3106  pred 28442  f1 0.192
+thr 0.4  P 0.134  R 0.979  hit 3040/3106  pred 22761  f1 0.235
+thr 0.5  P 0.163  R 0.984  hit 3057/3106  pred 18789  f1 0.279
+thr 0.6  P 0.196  R 0.988  hit 3068/3106  pred 15684  f1 0.327
+thr 0.7  P 0.238  R 0.987  hit 3065/3106  pred 12879  f1 0.383
+thr 0.8  P 0.610  R 0.925  hit 2874/3106  pred 4712  f1 0.735  best
+thr 0.9  P 0.610  R 0.914  hit 2838/3106  pred 4656  f1 0.731
+epoch 51  train 0.0802 (12636)  val 0.3379 (3156)  best_thr 0.9 f1 0.767
+thr 0.1  P 0.035  R 0.932  hit 2894/3106  pred 82648  f1 0.067
+thr 0.2  P 0.057  R 0.957  hit 2972/3106  pred 52516  f1 0.107
+thr 0.3  P 0.077  R 0.968  hit 3006/3106  pred 38993  f1 0.143
+thr 0.4  P 0.099  R 0.976  hit 3032/3106  pred 30703  f1 0.179
+thr 0.5  P 0.123  R 0.983  hit 3054/3106  pred 24740  f1 0.219
+thr 0.6  P 0.154  R 0.986  hit 3061/3106  pred 19915  f1 0.266
+thr 0.7  P 0.189  R 0.988  hit 3068/3106  pred 16262  f1 0.317
+thr 0.8  P 0.239  R 0.987  hit 3065/3106  pred 12815  f1 0.385
+thr 0.9  P 0.654  R 0.925  hit 2874/3106  pred 4393  f1 0.767  best
+epoch 52  train 0.0797 (12636)  val 0.0828 (3156)  best_thr 0.8 f1 0.675
+thr 0.1  P 0.034  R 0.892  hit 2770/3106  pred 80521  f1 0.066
+thr 0.2  P 0.055  R 0.933  hit 2898/3106  pred 52258  f1 0.105
+thr 0.3  P 0.077  R 0.954  hit 2963/3106  pred 38530  f1 0.142
+thr 0.4  P 0.100  R 0.965  hit 2998/3106  pred 30034  f1 0.181
+thr 0.5  P 0.124  R 0.973  hit 3022/3106  pred 24417  f1 0.220
+thr 0.6  P 0.151  R 0.977  hit 3036/3106  pred 20054  f1 0.262
+thr 0.7  P 0.185  R 0.981  hit 3047/3106  pred 16429  f1 0.312
+thr 0.8  P 0.527  R 0.938  hit 2912/3106  pred 5527  f1 0.675  best
+thr 0.9  P 0.483  R 0.919  hit 2853/3106  pred 5907  f1 0.633
+epoch 53  train 0.0811 (12636)  val 0.0761 (3156)  best_thr 0.8 f1 0.747
+thr 0.1  P 0.033  R 0.915  hit 2841/3106  pred 87135  f1 0.063
+thr 0.2  P 0.051  R 0.950  hit 2952/3106  pred 58328  f1 0.096
+thr 0.3  P 0.068  R 0.967  hit 3002/3106  pred 44421  f1 0.126
+thr 0.4  P 0.086  R 0.975  hit 3028/3106  pred 35246  f1 0.158
+thr 0.5  P 0.107  R 0.982  hit 3051/3106  pred 28631  f1 0.192
+thr 0.6  P 0.130  R 0.986  hit 3061/3106  pred 23509  f1 0.230
+thr 0.7  P 0.162  R 0.989  hit 3072/3106  pred 18934  f1 0.279
+thr 0.8  P 0.621  R 0.938  hit 2913/3106  pred 4689  f1 0.747  best
+thr 0.9  P 0.620  R 0.923  hit 2867/3106  pred 4627  f1 0.741
+epoch 54  train 0.0799 (12636)  val 0.0803 (3156)  best_thr 0.8 f1 0.702
+thr 0.1  P 0.030  R 0.905  hit 2812/3106  pred 93494  f1 0.058
+thr 0.2  P 0.051  R 0.946  hit 2939/3106  pred 58127  f1 0.096
+thr 0.3  P 0.071  R 0.961  hit 2984/3106  pred 42094  f1 0.132
+thr 0.4  P 0.093  R 0.970  hit 3013/3106  pred 32302  f1 0.170
+thr 0.5  P 0.117  R 0.976  hit 3032/3106  pred 25913  f1 0.209
+thr 0.6  P 0.147  R 0.981  hit 3047/3106  pred 20710  f1 0.256
+thr 0.7  P 0.184  R 0.986  hit 3064/3106  pred 16608  f1 0.311
+thr 0.8  P 0.560  R 0.941  hit 2923/3106  pred 5216  f1 0.702  best
+thr 0.9  P 0.485  R 0.918  hit 2852/3106  pred 5884  f1 0.634
+epoch 55  train 0.0794 (12636)  val 0.0842 (3156)  best_thr 0.8 f1 0.711
+thr 0.1  P 0.029  R 0.906  hit 2813/3106  pred 98540  f1 0.055
+thr 0.2  P 0.044  R 0.946  hit 2938/3106  pred 66269  f1 0.085
+thr 0.3  P 0.060  R 0.961  hit 2985/3106  pred 49724  f1 0.113
+thr 0.4  P 0.076  R 0.967  hit 3005/3106  pred 39326  f1 0.142
+thr 0.5  P 0.095  R 0.975  hit 3028/3106  pred 31792  f1 0.174
+thr 0.6  P 0.117  R 0.981  hit 3046/3106  pred 25975  f1 0.209
+thr 0.7  P 0.147  R 0.986  hit 3061/3106  pred 20892  f1 0.255
+thr 0.8  P 0.572  R 0.939  hit 2917/3106  pred 5097  f1 0.711  best
+thr 0.9  P 0.559  R 0.924  hit 2869/3106  pred 5136  f1 0.696
+epoch 56  train 0.0796 (12636)  val 0.0730 (3156)  best_thr 0.8 f1 0.737
+thr 0.1  P 0.041  R 0.941  hit 2924/3106  pred 71511  f1 0.078
+thr 0.2  P 0.064  R 0.967  hit 3004/3106  pred 46940  f1 0.120
+thr 0.3  P 0.086  R 0.978  hit 3038/3106  pred 35266  f1 0.158
+thr 0.4  P 0.109  R 0.982  hit 3049/3106  pred 27902  f1 0.197
+thr 0.5  P 0.135  R 0.986  hit 3061/3106  pred 22703  f1 0.237
+thr 0.6  P 0.165  R 0.989  hit 3072/3106  pred 18631  f1 0.283
+thr 0.7  P 0.206  R 0.988  hit 3069/3106  pred 14889  f1 0.341
+thr 0.8  P 0.608  R 0.934  hit 2901/3106  pred 4770  f1 0.737  best
+thr 0.9  P 0.605  R 0.922  hit 2865/3106  pred 4735  f1 0.731
+epoch 57  train 0.0801 (12636)  val 0.0786 (3156)  best_thr 0.8 f1 0.639
+thr 0.1  P 0.081  R 0.953  hit 2960/3106  pred 36668  f1 0.149
+thr 0.2  P 0.124  R 0.970  hit 3014/3106  pred 24245  f1 0.220
+thr 0.3  P 0.161  R 0.975  hit 3028/3106  pred 18793  f1 0.277
+thr 0.4  P 0.196  R 0.981  hit 3047/3106  pred 15522  f1 0.327
+thr 0.5  P 0.234  R 0.985  hit 3058/3106  pred 13081  f1 0.378
+thr 0.6  P 0.275  R 0.986  hit 3064/3106  pred 11140  f1 0.430
+thr 0.7  P 0.322  R 0.987  hit 3067/3106  pred 9512  f1 0.486
+thr 0.8  P 0.490  R 0.921  hit 2860/3106  pred 5841  f1 0.639  best
+thr 0.9  P 0.462  R 0.906  hit 2814/3106  pred 6095  f1 0.612
+epoch 58  train 0.0802 (12636)  val 0.0797 (3156)  best_thr 0.8 f1 0.745
+thr 0.1  P 0.056  R 0.951  hit 2953/3106  pred 52585  f1 0.106
+thr 0.2  P 0.086  R 0.969  hit 3011/3106  pred 34928  f1 0.158
+thr 0.3  P 0.114  R 0.976  hit 3032/3106  pred 26649  f1 0.204
+thr 0.4  P 0.139  R 0.983  hit 3053/3106  pred 21949  f1 0.244
+thr 0.5  P 0.168  R 0.985  hit 3060/3106  pred 18176  f1 0.288
+thr 0.6  P 0.200  R 0.987  hit 3065/3106  pred 15312  f1 0.333
+thr 0.7  P 0.240  R 0.989  hit 3071/3106  pred 12774  f1 0.387
+thr 0.8  P 0.619  R 0.937  hit 2911/3106  pred 4705  f1 0.745  best
+thr 0.9  P 0.613  R 0.924  hit 2871/3106  pred 4686  f1 0.737
+epoch 59  train 0.0806 (12636)  val 0.0827 (3156)  best_thr 0.9 f1 0.767
+thr 0.1  P 0.068  R 0.958  hit 2975/3106  pred 43655  f1 0.127
+thr 0.2  P 0.098  R 0.972  hit 3019/3106  pred 30921  f1 0.177
+thr 0.3  P 0.124  R 0.980  hit 3044/3106  pred 24622  f1 0.220
+thr 0.4  P 0.149  R 0.983  hit 3052/3106  pred 20518  f1 0.258
+thr 0.5  P 0.175  R 0.985  hit 3058/3106  pred 17464  f1 0.297
+thr 0.6  P 0.203  R 0.987  hit 3065/3106  pred 15082  f1 0.337
+thr 0.7  P 0.236  R 0.987  hit 3065/3106  pred 12961  f1 0.382
+thr 0.8  P 0.644  R 0.937  hit 2910/3106  pred 4516  f1 0.764
+thr 0.9  P 0.654  R 0.926  hit 2876/3106  pred 4395  f1 0.767  best
+epoch 60  train 0.0802 (12636)  val 0.0816 (3156)  best_thr 0.8 f1 0.757
+thr 0.1  P 0.060  R 0.959  hit 2978/3106  pred 49907  f1 0.112
+thr 0.2  P 0.090  R 0.975  hit 3027/3106  pred 33625  f1 0.165
+thr 0.3  P 0.118  R 0.982  hit 3049/3106  pred 25883  f1 0.210
+thr 0.4  P 0.146  R 0.985  hit 3058/3106  pred 20955  f1 0.254
+thr 0.5  P 0.176  R 0.987  hit 3065/3106  pred 17380  f1 0.299
+thr 0.6  P 0.211  R 0.990  hit 3075/3106  pred 14608  f1 0.347
+thr 0.7  P 0.253  R 0.989  hit 3071/3106  pred 12157  f1 0.402
+thr 0.8  P 0.629  R 0.949  hit 2948/3106  pred 4686  f1 0.757  best
+thr 0.9  P 0.607  R 0.937  hit 2910/3106  pred 4795  f1 0.737
+epoch 61  train 0.0808 (12636)  val 0.0847 (3156)  best_thr 0.8 f1 0.758
+thr 0.1  P 0.072  R 0.962  hit 2988/3106  pred 41375  f1 0.134
+thr 0.2  P 0.114  R 0.975  hit 3029/3106  pred 26507  f1 0.205
+thr 0.3  P 0.151  R 0.979  hit 3040/3106  pred 20137  f1 0.262
+thr 0.4  P 0.187  R 0.983  hit 3054/3106  pred 16372  f1 0.314
+thr 0.5  P 0.223  R 0.986  hit 3061/3106  pred 13700  f1 0.364
+thr 0.6  P 0.261  R 0.986  hit 3061/3106  pred 11711  f1 0.413
+thr 0.7  P 0.307  R 0.986  hit 3063/3106  pred 9966  f1 0.469
+thr 0.8  P 0.634  R 0.941  hit 2922/3106  pred 4606  f1 0.758  best
+thr 0.9  P 0.633  R 0.929  hit 2884/3106  pred 4555  f1 0.753
+epoch 62  train 0.0800 (12636)  val 0.0832 (3156)  best_thr 0.9 f1 0.774
+thr 0.1  P 0.024  R 0.867  hit 2692/3106  pred 113251  f1 0.046
+thr 0.2  P 0.040  R 0.920  hit 2858/3106  pred 71945  f1 0.076
+thr 0.3  P 0.056  R 0.944  hit 2931/3106  pred 52379  f1 0.106
+thr 0.4  P 0.073  R 0.956  hit 2970/3106  pred 40417  f1 0.136
+thr 0.5  P 0.093  R 0.969  hit 3011/3106  pred 32353  f1 0.170
+thr 0.6  P 0.117  R 0.980  hit 3043/3106  pred 25899  f1 0.210
+thr 0.7  P 0.146  R 0.985  hit 3060/3106  pred 21029  f1 0.254
+thr 0.8  P 0.644  R 0.947  hit 2941/3106  pred 4569  f1 0.766
+thr 0.9  P 0.658  R 0.939  hit 2918/3106  pred 4435  f1 0.774  best
+epoch 63  train 0.0797 (12636)  val 0.0862 (3156)  best_thr 0.9 f1 0.765
+thr 0.1  P 0.067  R 0.959  hit 2980/3106  pred 44243  f1 0.126
+thr 0.2  P 0.101  R 0.972  hit 3019/3106  pred 29898  f1 0.183
+thr 0.3  P 0.131  R 0.979  hit 3042/3106  pred 23255  f1 0.231
+thr 0.4  P 0.160  R 0.983  hit 3053/3106  pred 19045  f1 0.276
+thr 0.5  P 0.190  R 0.985  hit 3059/3106  pred 16112  f1 0.318
+thr 0.6  P 0.222  R 0.988  hit 3069/3106  pred 13805  f1 0.363
+thr 0.7  P 0.262  R 0.988  hit 3070/3106  pred 11736  f1 0.414
+thr 0.8  P 0.638  R 0.944  hit 2932/3106  pred 4595  f1 0.761
+thr 0.9  P 0.646  R 0.938  hit 2912/3106  pred 4506  f1 0.765  best
+epoch 64  train 0.0794 (12636)  val 0.3701 (3156)  best_thr 0.9 f1 0.739
+thr 0.1  P 0.031  R 0.914  hit 2838/3106  pred 91004  f1 0.060
+thr 0.2  P 0.048  R 0.947  hit 2940/3106  pred 60983  f1 0.092
+thr 0.3  P 0.064  R 0.963  hit 2991/3106  pred 46419  f1 0.121
+thr 0.4  P 0.082  R 0.972  hit 3018/3106  pred 36970  f1 0.151
+thr 0.5  P 0.101  R 0.978  hit 3037/3106  pred 30046  f1 0.183
+thr 0.6  P 0.124  R 0.985  hit 3060/3106  pred 24629  f1 0.221
+thr 0.7  P 0.153  R 0.987  hit 3066/3106  pred 20033  f1 0.265
+thr 0.8  P 0.194  R 0.989  hit 3071/3106  pred 15841  f1 0.324
+thr 0.9  P 0.610  R 0.936  hit 2908/3106  pred 4764  f1 0.739  best
+epoch 65  train 0.0812 (12636)  val 0.2849 (3156)  best_thr 0.9 f1 0.716
+thr 0.1  P 0.037  R 0.909  hit 2823/3106  pred 76215  f1 0.071
+thr 0.2  P 0.063  R 0.951  hit 2954/3106  pred 47027  f1 0.118
+thr 0.3  P 0.090  R 0.969  hit 3010/3106  pred 33495  f1 0.164
+thr 0.4  P 0.118  R 0.978  hit 3038/3106  pred 25736  f1 0.211
+thr 0.5  P 0.148  R 0.983  hit 3054/3106  pred 20647  f1 0.257
+thr 0.6  P 0.183  R 0.985  hit 3058/3106  pred 16748  f1 0.308
+thr 0.7  P 0.231  R 0.988  hit 3068/3106  pred 13306  f1 0.374
+thr 0.8  P 0.297  R 0.988  hit 3070/3106  pred 10332  f1 0.457
+thr 0.9  P 0.586  R 0.919  hit 2855/3106  pred 4868  f1 0.716  best
+epoch 66  train 0.0801 (12636)  val 0.0762 (3156)  best_thr 0.8 f1 0.746
+thr 0.1  P 0.052  R 0.940  hit 2919/3106  pred 55726  f1 0.099
+thr 0.2  P 0.080  R 0.962  hit 2989/3106  pred 37151  f1 0.148
+thr 0.3  P 0.105  R 0.973  hit 3022/3106  pred 28674  f1 0.190
+thr 0.4  P 0.130  R 0.979  hit 3040/3106  pred 23352  f1 0.230
+thr 0.5  P 0.155  R 0.982  hit 3051/3106  pred 19640  f1 0.268
+thr 0.6  P 0.185  R 0.984  hit 3057/3106  pred 16546  f1 0.311
+thr 0.7  P 0.223  R 0.985  hit 3060/3106  pred 13714  f1 0.364
+thr 0.8  P 0.618  R 0.940  hit 2919/3106  pred 4722  f1 0.746  best
+thr 0.9  P 0.620  R 0.926  hit 2876/3106  pred 4638  f1 0.743
+epoch 67  train 0.0796 (12636)  val 0.0757 (3156)  best_thr 0.8 f1 0.638
+thr 0.1  P 0.037  R 0.928  hit 2883/3106  pred 78003  f1 0.071
+thr 0.2  P 0.062  R 0.961  hit 2986/3106  pred 48198  f1 0.116
+thr 0.3  P 0.087  R 0.974  hit 3026/3106  pred 34980  f1 0.159
+thr 0.4  P 0.113  R 0.979  hit 3041/3106  pred 27012  f1 0.202
+thr 0.5  P 0.142  R 0.984  hit 3055/3106  pred 21485  f1 0.248
+thr 0.6  P 0.179  R 0.986  hit 3064/3106  pred 17124  f1 0.303
+thr 0.7  P 0.224  R 0.985  hit 3059/3106  pred 13637  f1 0.365
+thr 0.8  P 0.496  R 0.891  hit 2766/3106  pred 5571  f1 0.638  best
+thr 0.9  P 0.418  R 0.864  hit 2685/3106  pred 6429  f1 0.563
+epoch 68  train 0.0792 (12636)  val 0.0704 (3156)  best_thr 0.8 f1 0.712
+thr 0.1  P 0.045  R 0.929  hit 2884/3106  pred 63906  f1 0.086
+thr 0.2  P 0.074  R 0.963  hit 2992/3106  pred 40410  f1 0.138
+thr 0.3  P 0.101  R 0.976  hit 3030/3106  pred 29873  f1 0.184
+thr 0.4  P 0.129  R 0.982  hit 3049/3106  pred 23600  f1 0.228
+thr 0.5  P 0.159  R 0.986  hit 3061/3106  pred 19263  f1 0.274
+thr 0.6  P 0.196  R 0.987  hit 3066/3106  pred 15651  f1 0.327
+thr 0.7  P 0.245  R 0.988  hit 3069/3106  pred 12548  f1 0.392
+thr 0.8  P 0.586  R 0.906  hit 2814/3106  pred 4800  f1 0.712  best
+thr 0.9  P 0.557  R 0.893  hit 2773/3106  pred 4979  f1 0.686
+epoch 69  train 0.0809 (12636)  val 0.0784 (3156)  best_thr 0.8 f1 0.716
+thr 0.1  P 0.053  R 0.948  hit 2946/3106  pred 55758  f1 0.100
+thr 0.2  P 0.087  R 0.969  hit 3009/3106  pred 34441  f1 0.160
+thr 0.3  P 0.117  R 0.976  hit 3031/3106  pred 25841  f1 0.209
+thr 0.4  P 0.148  R 0.984  hit 3056/3106  pred 20609  f1 0.258
+thr 0.5  P 0.179  R 0.986  hit 3061/3106  pred 17065  f1 0.304
+thr 0.6  P 0.215  R 0.987  hit 3065/3106  pred 14255  f1 0.353
+thr 0.7  P 0.261  R 0.988  hit 3069/3106  pred 11773  f1 0.413
+thr 0.8  P 0.581  R 0.933  hit 2897/3106  pred 4989  f1 0.716  best
+thr 0.9  P 0.559  R 0.916  hit 2846/3106  pred 5092  f1 0.694
+epoch 70  train 0.0797 (12636)  val 0.0821 (3156)  best_thr 0.8 f1 0.689
+thr 0.1  P 0.032  R 0.906  hit 2814/3106  pred 87231  f1 0.062
+thr 0.2  P 0.053  R 0.942  hit 2927/3106  pred 55536  f1 0.100
+thr 0.3  P 0.072  R 0.961  hit 2984/3106  pred 41300  f1 0.134
+thr 0.4  P 0.091  R 0.969  hit 3011/3106  pred 33019  f1 0.167
+thr 0.5  P 0.112  R 0.977  hit 3035/3106  pred 27204  f1 0.200
+thr 0.6  P 0.136  R 0.981  hit 3047/3106  pred 22454  f1 0.238
+thr 0.7  P 0.167  R 0.985  hit 3059/3106  pred 18280  f1 0.286
+thr 0.8  P 0.547  R 0.933  hit 2898/3106  pred 5302  f1 0.689  best
+thr 0.9  P 0.483  R 0.910  hit 2827/3106  pred 5858  f1 0.631
+epoch 71  train 0.0790 (12636)  val 0.0842 (3156)  best_thr 0.8 f1 0.757
+thr 0.1  P 0.052  R 0.947  hit 2942/3106  pred 57115  f1 0.098
+thr 0.2  P 0.077  R 0.969  hit 3011/3106  pred 39058  f1 0.143
+thr 0.3  P 0.099  R 0.978  hit 3039/3106  pred 30609  f1 0.180
+thr 0.4  P 0.122  R 0.983  hit 3054/3106  pred 25057  f1 0.217
+thr 0.5  P 0.146  R 0.986  hit 3062/3106  pred 20919  f1 0.255
+thr 0.6  P 0.172  R 0.988  hit 3070/3106  pred 17806  f1 0.294
+thr 0.7  P 0.208  R 0.988  hit 3070/3106  pred 14756  f1 0.344
+thr 0.8  P 0.630  R 0.950  hit 2950/3106  pred 4685  f1 0.757  best
+thr 0.9  P 0.614  R 0.937  hit 2909/3106  pred 4738  f1 0.742
+epoch 72  train 0.0791 (12636)  val 0.3137 (3156)  best_thr 0.9 f1 0.749
+thr 0.1  P 0.050  R 0.933  hit 2897/3106  pred 57841  f1 0.095
+thr 0.2  P 0.075  R 0.958  hit 2974/3106  pred 39393  f1 0.140
+thr 0.3  P 0.099  R 0.969  hit 3009/3106  pred 30541  f1 0.179
+thr 0.4  P 0.121  R 0.976  hit 3031/3106  pred 25083  f1 0.215
+thr 0.5  P 0.145  R 0.980  hit 3044/3106  pred 20926  f1 0.253
+thr 0.6  P 0.175  R 0.983  hit 3054/3106  pred 17407  f1 0.298
+thr 0.7  P 0.211  R 0.987  hit 3065/3106  pred 14505  f1 0.348
+thr 0.8  P 0.262  R 0.987  hit 3066/3106  pred 11717  f1 0.414
+thr 0.9  P 0.627  R 0.930  hit 2889/3106  pred 4611  f1 0.749  best
+epoch 73  train 0.0785 (12636)  val 0.2679 (3156)  best_thr 0.9 f1 0.554
+thr 0.1  P 0.041  R 0.931  hit 2891/3106  pred 70139  f1 0.079
+thr 0.2  P 0.069  R 0.958  hit 2976/3106  pred 43442  f1 0.128
+thr 0.3  P 0.096  R 0.966  hit 3001/3106  pred 31413  f1 0.174
+thr 0.4  P 0.126  R 0.976  hit 3033/3106  pred 24089  f1 0.223
+thr 0.5  P 0.158  R 0.982  hit 3051/3106  pred 19330  f1 0.272
+thr 0.6  P 0.193  R 0.985  hit 3060/3106  pred 15827  f1 0.323
+thr 0.7  P 0.238  R 0.985  hit 3058/3106  pred 12861  f1 0.383
+thr 0.8  P 0.310  R 0.984  hit 3057/3106  pred 9851  f1 0.472
+thr 0.9  P 0.409  R 0.858  hit 2666/3106  pred 6514  f1 0.554  best
+epoch 74  train 0.0790 (12636)  val 0.2820 (3156)  best_thr 0.9 f1 0.639
+thr 0.1  P 0.044  R 0.930  hit 2890/3106  pred 65135  f1 0.085
+thr 0.2  P 0.070  R 0.958  hit 2975/3106  pred 42435  f1 0.131
+thr 0.3  P 0.095  R 0.970  hit 3012/3106  pred 31606  f1 0.174
+thr 0.4  P 0.121  R 0.978  hit 3039/3106  pred 25086  f1 0.216
+thr 0.5  P 0.150  R 0.984  hit 3056/3106  pred 20422  f1 0.260
+thr 0.6  P 0.182  R 0.986  hit 3062/3106  pred 16797  f1 0.308
+thr 0.7  P 0.224  R 0.986  hit 3064/3106  pred 13681  f1 0.365
+thr 0.8  P 0.287  R 0.989  hit 3071/3106  pred 10701  f1 0.445
+thr 0.9  P 0.490  R 0.920  hit 2857/3106  pred 5834  f1 0.639  best
+epoch 75  train 0.0797 (12636)  val 0.0806 (3156)  best_thr 0.8 f1 0.766
+thr 0.1  P 0.056  R 0.953  hit 2960/3106  pred 52565  f1 0.106
+thr 0.2  P 0.086  R 0.970  hit 3013/3106  pred 35158  f1 0.157
+thr 0.3  P 0.112  R 0.978  hit 3037/3106  pred 26999  f1 0.202
+thr 0.4  P 0.139  R 0.983  hit 3052/3106  pred 21978  f1 0.243
+thr 0.5  P 0.168  R 0.986  hit 3061/3106  pred 18256  f1 0.287
+thr 0.6  P 0.199  R 0.986  hit 3063/3106  pred 15397  f1 0.331
+thr 0.7  P 0.236  R 0.986  hit 3061/3106  pred 12989  f1 0.380
+thr 0.8  P 0.649  R 0.933  hit 2899/3106  pred 4464  f1 0.766  best
+thr 0.9  P 0.640  R 0.922  hit 2863/3106  pred 4471  f1 0.756
+epoch 76  train 0.0793 (12636)  val 0.0837 (3156)  best_thr 0.8 f1 0.728
+thr 0.1  P 0.050  R 0.932  hit 2895/3106  pred 58203  f1 0.094
+thr 0.2  P 0.074  R 0.957  hit 2973/3106  pred 39966  f1 0.138
+thr 0.3  P 0.096  R 0.969  hit 3009/3106  pred 31294  f1 0.175
+thr 0.4  P 0.118  R 0.976  hit 3033/3106  pred 25754  f1 0.210
+thr 0.5  P 0.141  R 0.983  hit 3052/3106  pred 21645  f1 0.247
+thr 0.6  P 0.168  R 0.986  hit 3061/3106  pred 18211  f1 0.287
+thr 0.7  P 0.202  R 0.986  hit 3062/3106  pred 15126  f1 0.336
+thr 0.8  P 0.591  R 0.949  hit 2947/3106  pred 4990  f1 0.728  best
+thr 0.9  P 0.566  R 0.932  hit 2896/3106  pred 5119  f1 0.704
+epoch 77  train 0.0799 (12636)  val 0.0786 (3156)  best_thr 0.8 f1 0.742
+thr 0.1  P 0.045  R 0.925  hit 2874/3106  pred 64498  f1 0.085
+thr 0.2  P 0.069  R 0.953  hit 2959/3106  pred 43080  f1 0.128
+thr 0.3  P 0.091  R 0.965  hit 2997/3106  pred 32971  f1 0.166
+thr 0.4  P 0.115  R 0.975  hit 3028/3106  pred 26421  f1 0.205
+thr 0.5  P 0.139  R 0.980  hit 3044/3106  pred 21932  f1 0.243
+thr 0.6  P 0.169  R 0.984  hit 3055/3106  pred 18083  f1 0.288
+thr 0.7  P 0.206  R 0.987  hit 3065/3106  pred 14854  f1 0.341
+thr 0.8  P 0.616  R 0.933  hit 2898/3106  pred 4708  f1 0.742  best
+thr 0.9  P 0.611  R 0.918  hit 2851/3106  pred 4668  f1 0.733
+epoch 78  train 0.0791 (12636)  val 0.0824 (3156)  best_thr 0.8 f1 0.749
+thr 0.1  P 0.038  R 0.930  hit 2889/3106  pred 76255  f1 0.073
+thr 0.2  P 0.057  R 0.955  hit 2967/3106  pred 51643  f1 0.108
+thr 0.3  P 0.076  R 0.971  hit 3017/3106  pred 39897  f1 0.140
+thr 0.4  P 0.095  R 0.977  hit 3035/3106  pred 32112  f1 0.172
+thr 0.5  P 0.115  R 0.982  hit 3049/3106  pred 26471  f1 0.206
+thr 0.6  P 0.140  R 0.986  hit 3061/3106  pred 21805  f1 0.246
+thr 0.7  P 0.172  R 0.987  hit 3065/3106  pred 17819  f1 0.293
+thr 0.8  P 0.622  R 0.941  hit 2922/3106  pred 4698  f1 0.749  best
+thr 0.9  P 0.599  R 0.926  hit 2877/3106  pred 4806  f1 0.727
+epoch 79  train 0.0777 (12636)  val 0.0777 (3156)  best_thr 0.8 f1 0.703
+thr 0.1  P 0.069  R 0.961  hit 2984/3106  pred 43087  f1 0.129
+thr 0.2  P 0.107  R 0.973  hit 3021/3106  pred 28243  f1 0.193
+thr 0.3  P 0.141  R 0.979  hit 3040/3106  pred 21628  f1 0.246
+thr 0.4  P 0.174  R 0.982  hit 3051/3106  pred 17497  f1 0.296
+thr 0.5  P 0.209  R 0.986  hit 3064/3106  pred 14682  f1 0.345
+thr 0.6  P 0.248  R 0.987  hit 3065/3106  pred 12382  f1 0.396
+thr 0.7  P 0.292  R 0.988  hit 3070/3106  pred 10518  f1 0.451
+thr 0.8  P 0.567  R 0.927  hit 2878/3106  pred 5080  f1 0.703  best
+thr 0.9  P 0.544  R 0.913  hit 2836/3106  pred 5212  f1 0.682
+epoch 80  train 0.0788 (12636)  val 0.0779 (3156)  best_thr 0.8 f1 0.657
+thr 0.1  P 0.034  R 0.904  hit 2808/3106  pred 83508  f1 0.065
+thr 0.2  P 0.058  R 0.943  hit 2930/3106  pred 50092  f1 0.110
+thr 0.3  P 0.084  R 0.959  hit 2980/3106  pred 35574  f1 0.154
+thr 0.4  P 0.111  R 0.970  hit 3012/3106  pred 27245  f1 0.198
+thr 0.5  P 0.138  R 0.977  hit 3036/3106  pred 21932  f1 0.243
+thr 0.6  P 0.170  R 0.984  hit 3056/3106  pred 17928  f1 0.291
+thr 0.7  P 0.212  R 0.989  hit 3072/3106  pred 14499  f1 0.349
+thr 0.8  P 0.512  R 0.919  hit 2855/3106  pred 5579  f1 0.657  best
+thr 0.9  P 0.423  R 0.889  hit 2761/3106  pred 6527  f1 0.573
+epoch 81  train 0.0794 (12636)  val 0.0811 (3156)  best_thr 0.8 f1 0.706
+thr 0.1  P 0.072  R 0.951  hit 2953/3106  pred 41066  f1 0.134
+thr 0.2  P 0.106  R 0.967  hit 3002/3106  pred 28299  f1 0.191
+thr 0.3  P 0.135  R 0.974  hit 3025/3106  pred 22340  f1 0.238
+thr 0.4  P 0.163  R 0.978  hit 3037/3106  pred 18615  f1 0.280
+thr 0.5  P 0.194  R 0.983  hit 3054/3106  pred 15761  f1 0.324
+thr 0.6  P 0.229  R 0.986  hit 3064/3106  pred 13396  f1 0.371
+thr 0.7  P 0.270  R 0.987  hit 3065/3106  pred 11345  f1 0.424
+thr 0.8  P 0.570  R 0.925  hit 2874/3106  pred 5038  f1 0.706  best
+thr 0.9  P 0.544  R 0.910  hit 2825/3106  pred 5197  f1 0.680
+epoch 82  train 0.0789 (12636)  val 0.0797 (3156)  best_thr 0.8 f1 0.716
+thr 0.1  P 0.044  R 0.948  hit 2945/3106  pred 67630  f1 0.083
+thr 0.2  P 0.071  R 0.970  hit 3014/3106  pred 42703  f1 0.132
+thr 0.3  P 0.096  R 0.978  hit 3038/3106  pred 31492  f1 0.176
+thr 0.4  P 0.124  R 0.984  hit 3055/3106  pred 24618  f1 0.220
+thr 0.5  P 0.152  R 0.985  hit 3060/3106  pred 20076  f1 0.264
+thr 0.6  P 0.185  R 0.987  hit 3066/3106  pred 16534  f1 0.312
+thr 0.7  P 0.227  R 0.990  hit 3074/3106  pred 13526  f1 0.370
+thr 0.8  P 0.577  R 0.941  hit 2924/3106  pred 5065  f1 0.716  best
+thr 0.9  P 0.565  R 0.931  hit 2892/3106  pred 5118  f1 0.703
+epoch 83  train 0.0782 (12636)  val 0.0813 (3156)  best_thr 0.8 f1 0.711
+thr 0.1  P 0.045  R 0.934  hit 2902/3106  pred 63882  f1 0.087
+thr 0.2  P 0.069  R 0.958  hit 2975/3106  pred 43209  f1 0.128
+thr 0.3  P 0.091  R 0.968  hit 3007/3106  pred 33068  f1 0.166
+thr 0.4  P 0.114  R 0.975  hit 3029/3106  pred 26633  f1 0.204
+thr 0.5  P 0.140  R 0.979  hit 3040/3106  pred 21741  f1 0.245
+thr 0.6  P 0.167  R 0.982  hit 3049/3106  pred 18205  f1 0.286
+thr 0.7  P 0.206  R 0.986  hit 3062/3106  pred 14896  f1 0.340
+thr 0.8  P 0.572  R 0.939  hit 2915/3106  pred 5095  f1 0.711  best
+thr 0.9  P 0.542  R 0.923  hit 2868/3106  pred 5295  f1 0.683
+epoch 84  train 0.0797 (12636)  val 0.0848 (3156)  best_thr 0.8 f1 0.722
+thr 0.1  P 0.045  R 0.925  hit 2873/3106  pred 63212  f1 0.087
+thr 0.2  P 0.069  R 0.955  hit 2966/3106  pred 42985  f1 0.129
+thr 0.3  P 0.089  R 0.969  hit 3011/3106  pred 33711  f1 0.164
+thr 0.4  P 0.110  R 0.974  hit 3025/3106  pred 27500  f1 0.198
+thr 0.5  P 0.133  R 0.981  hit 3046/3106  pred 22874  f1 0.234
+thr 0.6  P 0.159  R 0.985  hit 3058/3106  pred 19237  f1 0.274
+thr 0.7  P 0.193  R 0.987  hit 3065/3106  pred 15888  f1 0.323
+thr 0.8  P 0.585  R 0.943  hit 2929/3106  pred 5004  f1 0.722  best
+thr 0.9  P 0.583  R 0.933  hit 2898/3106  pred 4970  f1 0.718
+epoch 85  train 0.0782 (12636)  val 0.2433 (3156)  best_thr 0.9 f1 0.553
+thr 0.1  P 0.044  R 0.918  hit 2850/3106  pred 64800  f1 0.084
+thr 0.2  P 0.077  R 0.958  hit 2974/3106  pred 38550  f1 0.143
+thr 0.3  P 0.111  R 0.973  hit 3021/3106  pred 27137  f1 0.200
+thr 0.4  P 0.147  R 0.979  hit 3041/3106  pred 20621  f1 0.256
+thr 0.5  P 0.186  R 0.982  hit 3050/3106  pred 16419  f1 0.312
+thr 0.6  P 0.231  R 0.985  hit 3058/3106  pred 13231  f1 0.374
+thr 0.7  P 0.283  R 0.988  hit 3068/3106  pred 10847  f1 0.440
+thr 0.8  P 0.358  R 0.989  hit 3073/3106  pred 8591  f1 0.525
+thr 0.9  P 0.405  R 0.871  hit 2706/3106  pred 6685  f1 0.553  best
+epoch 86  train 0.0800 (12636)  val 0.0862 (3156)  best_thr 0.9 f1 0.748
+thr 0.1  P 0.045  R 0.917  hit 2848/3106  pred 62890  f1 0.086
+thr 0.2  P 0.069  R 0.951  hit 2954/3106  pred 42573  f1 0.129
+thr 0.3  P 0.090  R 0.965  hit 2996/3106  pred 33252  f1 0.165
+thr 0.4  P 0.112  R 0.971  hit 3016/3106  pred 26954  f1 0.201
+thr 0.5  P 0.135  R 0.979  hit 3040/3106  pred 22494  f1 0.237
+thr 0.6  P 0.160  R 0.982  hit 3049/3106  pred 19006  f1 0.276
+thr 0.7  P 0.193  R 0.985  hit 3060/3106  pred 15837  f1 0.323
+thr 0.8  P 0.615  R 0.947  hit 2940/3106  pred 4782  f1 0.745
+thr 0.9  P 0.625  R 0.933  hit 2899/3106  pred 4641  f1 0.748  best
+epoch 87  train 0.0786 (12636)  val 0.0800 (3156)  best_thr 0.9 f1 0.765
+thr 0.1  P 0.055  R 0.948  hit 2943/3106  pred 53151  f1 0.105
+thr 0.2  P 0.087  R 0.967  hit 3005/3106  pred 34627  f1 0.159
+thr 0.3  P 0.115  R 0.975  hit 3028/3106  pred 26333  f1 0.206
+thr 0.4  P 0.142  R 0.979  hit 3040/3106  pred 21415  f1 0.248
+thr 0.5  P 0.171  R 0.983  hit 3052/3106  pred 17881  f1 0.291
+thr 0.6  P 0.203  R 0.986  hit 3062/3106  pred 15098  f1 0.336
+thr 0.7  P 0.242  R 0.989  hit 3071/3106  pred 12671  f1 0.389
+thr 0.8  P 0.642  R 0.945  hit 2936/3106  pred 4575  f1 0.764
+thr 0.9  P 0.647  R 0.937  hit 2909/3106  pred 4496  f1 0.765  best
+epoch 88  train 0.0795 (12636)  val 0.0860 (3156)  best_thr 0.8 f1 0.744
+thr 0.1  P 0.034  R 0.895  hit 2781/3106  pred 81949  f1 0.065
+thr 0.2  P 0.054  R 0.937  hit 2910/3106  pred 53813  f1 0.102
+thr 0.3  P 0.074  R 0.956  hit 2970/3106  pred 40282  f1 0.137
+thr 0.4  P 0.093  R 0.967  hit 3002/3106  pred 32227  f1 0.170
+thr 0.5  P 0.114  R 0.973  hit 3022/3106  pred 26489  f1 0.204
+thr 0.6  P 0.139  R 0.980  hit 3045/3106  pred 21890  f1 0.244
+thr 0.7  P 0.170  R 0.985  hit 3058/3106  pred 17952  f1 0.290
+thr 0.8  P 0.614  R 0.944  hit 2932/3106  pred 4774  f1 0.744  best
+thr 0.9  P 0.607  R 0.931  hit 2892/3106  pred 4767  f1 0.735
+epoch 89  train 0.0792 (12636)  val 0.0791 (3156)  best_thr 0.8 f1 0.681
+thr 0.1  P 0.045  R 0.939  hit 2916/3106  pred 64317  f1 0.086
+thr 0.2  P 0.073  R 0.962  hit 2987/3106  pred 41125  f1 0.135
+thr 0.3  P 0.099  R 0.973  hit 3021/3106  pred 30400  f1 0.180
+thr 0.4  P 0.125  R 0.977  hit 3034/3106  pred 24255  f1 0.222
+thr 0.5  P 0.156  R 0.983  hit 3053/3106  pred 19607  f1 0.269
+thr 0.6  P 0.190  R 0.985  hit 3059/3106  pred 16068  f1 0.319
+thr 0.7  P 0.234  R 0.986  hit 3064/3106  pred 13105  f1 0.378
+thr 0.8  P 0.539  R 0.926  hit 2876/3106  pred 5335  f1 0.681  best
+thr 0.9  P 0.488  R 0.909  hit 2824/3106  pred 5781  f1 0.636
+epoch 90  train 0.0787 (12636)  val 0.3174 (3156)  best_thr 0.9 f1 0.739
+thr 0.1  P 0.038  R 0.915  hit 2843/3106  pred 75719  f1 0.072
+thr 0.2  P 0.061  R 0.952  hit 2957/3106  pred 48718  f1 0.114
+thr 0.3  P 0.083  R 0.965  hit 2996/3106  pred 36313  f1 0.152
+thr 0.4  P 0.104  R 0.970  hit 3014/3106  pred 28989  f1 0.188
+thr 0.5  P 0.128  R 0.978  hit 3039/3106  pred 23706  f1 0.227
+thr 0.6  P 0.157  R 0.982  hit 3051/3106  pred 19487  f1 0.270
+thr 0.7  P 0.193  R 0.987  hit 3065/3106  pred 15878  f1 0.323
+thr 0.8  P 0.250  R 0.988  hit 3069/3106  pred 12274  f1 0.399
+thr 0.9  P 0.614  R 0.927  hit 2880/3106  pred 4690  f1 0.739  best
+epoch 91  train 0.0791 (12636)  val 0.0776 (3156)  best_thr 0.8 f1 0.754
+thr 0.1  P 0.063  R 0.953  hit 2960/3106  pred 46745  f1 0.119
+thr 0.2  P 0.096  R 0.972  hit 3018/3106  pred 31468  f1 0.175
+thr 0.3  P 0.124  R 0.979  hit 3041/3106  pred 24515  f1 0.220
+thr 0.4  P 0.153  R 0.984  hit 3056/3106  pred 20031  f1 0.264
+thr 0.5  P 0.182  R 0.987  hit 3066/3106  pred 16873  f1 0.307
+thr 0.6  P 0.217  R 0.989  hit 3072/3106  pred 14131  f1 0.356
+thr 0.7  P 0.258  R 0.988  hit 3069/3106  pred 11910  f1 0.409
+thr 0.8  P 0.635  R 0.929  hit 2886/3106  pred 4546  f1 0.754  best
+thr 0.9  P 0.637  R 0.920  hit 2856/3106  pred 4485  f1 0.752
+epoch 92  train 0.0786 (12636)  val 0.0795 (3156)  best_thr 0.8 f1 0.545
+thr 0.1  P 0.064  R 0.958  hit 2977/3106  pred 46197  f1 0.121
+thr 0.2  P 0.107  R 0.974  hit 3024/3106  pred 28247  f1 0.193
+thr 0.3  P 0.150  R 0.979  hit 3041/3106  pred 20332  f1 0.259
+thr 0.4  P 0.192  R 0.982  hit 3050/3106  pred 15847  f1 0.322
+thr 0.5  P 0.238  R 0.984  hit 3057/3106  pred 12842  f1 0.383
+thr 0.6  P 0.289  R 0.985  hit 3058/3106  pred 10585  f1 0.447
+thr 0.7  P 0.348  R 0.986  hit 3064/3106  pred 8816  f1 0.514
+thr 0.8  P 0.393  R 0.889  hit 2760/3106  pred 7030  f1 0.545  best
+thr 0.9  P 0.320  R 0.854  hit 2651/3106  pred 8279  f1 0.466
+epoch 93  train 0.0793 (12636)  val 0.0839 (3156)  best_thr 0.8 f1 0.622
+thr 0.1  P 0.091  R 0.960  hit 2982/3106  pred 32688  f1 0.167
+thr 0.2  P 0.141  R 0.971  hit 3015/3106  pred 21386  f1 0.246
+thr 0.3  P 0.183  R 0.977  hit 3035/3106  pred 16582  f1 0.308
+thr 0.4  P 0.222  R 0.980  hit 3043/3106  pred 13707  f1 0.362
+thr 0.5  P 0.262  R 0.984  hit 3056/3106  pred 11678  f1 0.413
+thr 0.6  P 0.305  R 0.989  hit 3072/3106  pred 10064  f1 0.467
+thr 0.7  P 0.354  R 0.989  hit 3071/3106  pred 8677  f1 0.521
+thr 0.8  P 0.473  R 0.908  hit 2821/3106  pred 5968  f1 0.622  best
+thr 0.9  P 0.397  R 0.882  hit 2741/3106  pred 6912  f1 0.547
+epoch 94  train 0.0787 (12636)  val 0.0754 (3156)  best_thr 0.8 f1 0.705
+thr 0.1  P 0.043  R 0.906  hit 2814/3106  pred 65674  f1 0.082
+thr 0.2  P 0.073  R 0.948  hit 2943/3106  pred 40428  f1 0.135
+thr 0.3  P 0.102  R 0.960  hit 2983/3106  pred 29153  f1 0.185
+thr 0.4  P 0.133  R 0.968  hit 3007/3106  pred 22678  f1 0.233
+thr 0.5  P 0.167  R 0.972  hit 3019/3106  pred 18127  f1 0.284
+thr 0.6  P 0.205  R 0.981  hit 3046/3106  pred 14867  f1 0.339
+thr 0.7  P 0.254  R 0.986  hit 3062/3106  pred 12066  f1 0.404
+thr 0.8  P 0.569  R 0.927  hit 2879/3106  pred 5062  f1 0.705  best
+thr 0.9  P 0.463  R 0.894  hit 2777/3106  pred 5992  f1 0.610
+epoch 95  train 0.0796 (12636)  val 0.0763 (3156)  best_thr 0.8 f1 0.720
+thr 0.1  P 0.043  R 0.950  hit 2951/3106  pred 68369  f1 0.083
+thr 0.2  P 0.071  R 0.970  hit 3014/3106  pred 42614  f1 0.132
+thr 0.3  P 0.098  R 0.979  hit 3041/3106  pred 31128  f1 0.178
+thr 0.4  P 0.127  R 0.985  hit 3060/3106  pred 24182  f1 0.224
+thr 0.5  P 0.157  R 0.987  hit 3065/3106  pred 19566  f1 0.270
+thr 0.6  P 0.193  R 0.988  hit 3068/3106  pred 15882  f1 0.323
+thr 0.7  P 0.236  R 0.987  hit 3065/3106  pred 12960  f1 0.382
+thr 0.8  P 0.592  R 0.919  hit 2853/3106  pred 4822  f1 0.720  best
+thr 0.9  P 0.590  R 0.907  hit 2818/3106  pred 4780  f1 0.715
+epoch 96  train 0.0782 (12636)  val 0.0783 (3156)  best_thr 0.8 f1 0.749
+thr 0.1  P 0.061  R 0.955  hit 2967/3106  pred 48406  f1 0.115
+thr 0.2  P 0.096  R 0.972  hit 3020/3106  pred 31425  f1 0.175
+thr 0.3  P 0.130  R 0.979  hit 3042/3106  pred 23324  f1 0.230
+thr 0.4  P 0.164  R 0.983  hit 3052/3106  pred 18599  f1 0.281
+thr 0.5  P 0.200  R 0.983  hit 3053/3106  pred 15302  f1 0.332
+thr 0.6  P 0.237  R 0.985  hit 3059/3106  pred 12886  f1 0.383
+thr 0.7  P 0.284  R 0.986  hit 3064/3106  pred 10803  f1 0.441
+thr 0.8  P 0.627  R 0.930  hit 2888/3106  pred 4606  f1 0.749  best
+thr 0.9  P 0.619  R 0.920  hit 2856/3106  pred 4614  f1 0.740
+epoch 97  train 0.0786 (12636)  val 0.0833 (3156)  best_thr 0.8 f1 0.747
+thr 0.1  P 0.017  R 0.852  hit 2645/3106  pred 159890  f1 0.032
+thr 0.2  P 0.036  R 0.931  hit 2892/3106  pred 81135  f1 0.069
+thr 0.3  P 0.059  R 0.962  hit 2989/3106  pred 50809  f1 0.111
+thr 0.4  P 0.085  R 0.971  hit 3017/3106  pred 35302  f1 0.157
+thr 0.5  P 0.118  R 0.980  hit 3043/3106  pred 25754  f1 0.211
+thr 0.6  P 0.158  R 0.982  hit 3050/3106  pred 19308  f1 0.272
+thr 0.7  P 0.209  R 0.984  hit 3057/3106  pred 14603  f1 0.345
+thr 0.8  P 0.621  R 0.936  hit 2907/3106  pred 4679  f1 0.747  best
+thr 0.9  P 0.621  R 0.924  hit 2870/3106  pred 4619  f1 0.743
+epoch 98  train 0.0781 (12636)  val 0.0784 (3156)  best_thr 0.8 f1 0.736
+thr 0.1  P 0.048  R 0.945  hit 2935/3106  pred 61279  f1 0.091
+thr 0.2  P 0.075  R 0.963  hit 2992/3106  pred 40077  f1 0.139
+thr 0.3  P 0.100  R 0.974  hit 3026/3106  pred 30264  f1 0.181
+thr 0.4  P 0.125  R 0.980  hit 3043/3106  pred 24308  f1 0.222
+thr 0.5  P 0.154  R 0.983  hit 3053/3106  pred 19762  f1 0.267
+thr 0.6  P 0.187  R 0.985  hit 3059/3106  pred 16342  f1 0.315
+thr 0.7  P 0.229  R 0.987  hit 3065/3106  pred 13396  f1 0.371
+thr 0.8  P 0.607  R 0.934  hit 2902/3106  pred 4782  f1 0.736  best
+thr 0.9  P 0.591  R 0.926  hit 2877/3106  pred 4864  f1 0.722
+epoch 99  train 0.0780 (12636)  val 0.0819 (3156)  best_thr 0.8 f1 0.755
+thr 0.1  P 0.039  R 0.918  hit 2850/3106  pred 72801  f1 0.075
+thr 0.2  P 0.065  R 0.955  hit 2966/3106  pred 45970  f1 0.121
+thr 0.3  P 0.089  R 0.967  hit 3004/3106  pred 33572  f1 0.164
+thr 0.4  P 0.117  R 0.975  hit 3027/3106  pred 25791  f1 0.210
+thr 0.5  P 0.145  R 0.981  hit 3046/3106  pred 20954  f1 0.253
+thr 0.6  P 0.182  R 0.985  hit 3059/3106  pred 16838  f1 0.307
+thr 0.7  P 0.225  R 0.987  hit 3067/3106  pred 13617  f1 0.367
+thr 0.8  P 0.630  R 0.943  hit 2928/3106  pred 4649  f1 0.755  best
+thr 0.9  P 0.627  R 0.935  hit 2903/3106  pred 4631  f1 0.750
+epoch 100  train 0.0790 (12636)  val 0.0851 (3156)  best_thr 0.9 f1 0.743
+thr 0.1  P 0.055  R 0.944  hit 2933/3106  pred 53612  f1 0.103
+thr 0.2  P 0.083  R 0.966  hit 3000/3106  pred 36139  f1 0.153
+thr 0.3  P 0.108  R 0.974  hit 3026/3106  pred 28069  f1 0.194
+thr 0.4  P 0.133  R 0.981  hit 3048/3106  pred 22985  f1 0.234
+thr 0.5  P 0.161  R 0.985  hit 3058/3106  pred 19025  f1 0.276
+thr 0.6  P 0.191  R 0.988  hit 3068/3106  pred 16052  f1 0.320
+thr 0.7  P 0.228  R 0.988  hit 3070/3106  pred 13494  f1 0.370
+thr 0.8  P 0.610  R 0.943  hit 2929/3106  pred 4802  f1 0.741
+thr 0.9  P 0.617  R 0.933  hit 2898/3106  pred 4697  f1 0.743  best
+resume E:\Users\Administrator\Desktop\Desensitization_rate_test\plate_data_tool\plate_score_net\runs\score_640\best.pt
+epoch 1  train 0.0761 (12800)  val 0.0828 (3198)  best_thr 0.8 f1 0.740
+thr 0.1  P 0.049  R 0.938  hit 2912/3106  pred 59710  f1 0.093
+thr 0.2  P 0.071  R 0.957  hit 2973/3106  pred 41834  f1 0.132
+thr 0.3  P 0.092  R 0.968  hit 3008/3106  pred 32727  f1 0.168
+thr 0.4  P 0.113  R 0.973  hit 3023/3106  pred 26708  f1 0.203
+thr 0.5  P 0.136  R 0.978  hit 3037/3106  pred 22333  f1 0.239
+thr 0.6  P 0.161  R 0.980  hit 3044/3106  pred 18905  f1 0.277
+thr 0.7  P 0.195  R 0.984  hit 3056/3106  pred 15647  f1 0.326
+thr 0.8  P 0.611  R 0.937  hit 2910/3106  pred 4763  f1 0.740  best
+thr 0.9  P 0.602  R 0.919  hit 2854/3106  pred 4737  f1 0.728
+epoch 2  train 0.0742 (12800)  val 0.0781 (3198)  best_thr 0.8 f1 0.723
+thr 0.1  P 0.064  R 0.945  hit 2935/3106  pred 45795  f1 0.120
+thr 0.2  P 0.099  R 0.965  hit 2996/3106  pred 30299  f1 0.179
+thr 0.3  P 0.132  R 0.974  hit 3026/3106  pred 22975  f1 0.232
+thr 0.4  P 0.163  R 0.979  hit 3042/3106  pred 18644  f1 0.280
+thr 0.5  P 0.196  R 0.982  hit 3050/3106  pred 15596  f1 0.326
+thr 0.6  P 0.231  R 0.985  hit 3060/3106  pred 13265  f1 0.374
+thr 0.7  P 0.275  R 0.987  hit 3066/3106  pred 11168  f1 0.430
+thr 0.8  P 0.591  R 0.929  hit 2887/3106  pred 4881  f1 0.723  best
+thr 0.9  P 0.589  R 0.919  hit 2853/3106  pred 4842  f1 0.718
+epoch 3  train 0.0717 (12800)  val 0.0773 (3198)  best_thr 0.9 f1 0.744
+thr 0.1  P 0.031  R 0.892  hit 2771/3106  pred 90721  f1 0.059
+thr 0.2  P 0.047  R 0.938  hit 2912/3106  pred 62366  f1 0.089
+thr 0.3  P 0.063  R 0.956  hit 2970/3106  pred 47501  f1 0.117
+thr 0.4  P 0.080  R 0.971  hit 3017/3106  pred 37909  f1 0.147
+thr 0.5  P 0.098  R 0.976  hit 3032/3106  pred 30897  f1 0.178
+thr 0.6  P 0.119  R 0.980  hit 3044/3106  pred 25477  f1 0.213
+thr 0.7  P 0.148  R 0.984  hit 3056/3106  pred 20699  f1 0.257
+thr 0.8  P 0.612  R 0.931  hit 2892/3106  pred 4728  f1 0.738
+thr 0.9  P 0.627  R 0.916  hit 2844/3106  pred 4537  f1 0.744  best
+epoch 4  train 0.0721 (12800)  val 0.0793 (3198)  best_thr 0.8 f1 0.676
+thr 0.1  P 0.082  R 0.970  hit 3012/3106  pred 36668  f1 0.151
+thr 0.2  P 0.119  R 0.977  hit 3035/3106  pred 25495  f1 0.212
+thr 0.3  P 0.153  R 0.980  hit 3044/3106  pred 19906  f1 0.265
+thr 0.4  P 0.186  R 0.983  hit 3054/3106  pred 16427  f1 0.313
+thr 0.5  P 0.220  R 0.985  hit 3058/3106  pred 13894  f1 0.360
+thr 0.6  P 0.259  R 0.986  hit 3062/3106  pred 11843  f1 0.410
+thr 0.7  P 0.300  R 0.986  hit 3063/3106  pred 10207  f1 0.460
+thr 0.8  P 0.536  R 0.915  hit 2842/3106  pred 5299  f1 0.676  best
+thr 0.9  P 0.517  R 0.900  hit 2796/3106  pred 5412  f1 0.656
+epoch 5  train 0.0734 (12800)  val 0.0768 (3198)  best_thr 0.8 f1 0.702
+thr 0.1  P 0.030  R 0.906  hit 2814/3106  pred 93425  f1 0.058
+thr 0.2  P 0.049  R 0.945  hit 2934/3106  pred 60448  f1 0.092
+thr 0.3  P 0.067  R 0.962  hit 2988/3106  pred 44397  f1 0.126
+thr 0.4  P 0.087  R 0.973  hit 3022/3106  pred 34596  f1 0.160
+thr 0.5  P 0.110  R 0.980  hit 3045/3106  pred 27688  f1 0.198
+thr 0.6  P 0.137  R 0.984  hit 3057/3106  pred 22345  f1 0.240
+thr 0.7  P 0.171  R 0.987  hit 3066/3106  pred 17924  f1 0.292
+thr 0.8  P 0.569  R 0.918  hit 2850/3106  pred 5009  f1 0.702  best
+thr 0.9  P 0.498  R 0.894  hit 2777/3106  pred 5573  f1 0.640
+resume E:\Users\Administrator\Desktop\Desensitization_rate_test\plate_data_tool\plate_score_net\runs\score_640\best.pt
+epoch 1  train 0.0749 (12800)  val 0.0844 (3198)  best_thr 0.8 f1 0.727
+thr 0.1  P 0.051  R 0.939  hit 2917/3106  pred 57535  f1 0.096
+thr 0.2  P 0.073  R 0.958  hit 2975/3106  pred 40724  f1 0.136
+thr 0.3  P 0.095  R 0.967  hit 3004/3106  pred 31774  f1 0.172
+thr 0.4  P 0.117  R 0.975  hit 3027/3106  pred 25820  f1 0.209
+thr 0.5  P 0.142  R 0.978  hit 3037/3106  pred 21457  f1 0.247
+thr 0.6  P 0.168  R 0.982  hit 3051/3106  pred 18120  f1 0.287
+thr 0.7  P 0.201  R 0.986  hit 3061/3106  pred 15229  f1 0.334
+thr 0.8  P 0.597  R 0.928  hit 2881/3106  pred 4823  f1 0.727  best
+thr 0.9  P 0.602  R 0.912  hit 2833/3106  pred 4704  f1 0.725
+epoch 2  train 0.0716 (12800)  val 0.0766 (3198)  best_thr 0.8 f1 0.728
+thr 0.1  P 0.060  R 0.950  hit 2951/3106  pred 48923  f1 0.113
+thr 0.2  P 0.096  R 0.969  hit 3011/3106  pred 31337  f1 0.175
+thr 0.3  P 0.130  R 0.978  hit 3038/3106  pred 23413  f1 0.229
+thr 0.4  P 0.163  R 0.982  hit 3051/3106  pred 18721  f1 0.280
+thr 0.5  P 0.194  R 0.983  hit 3054/3106  pred 15735  f1 0.324
+thr 0.6  P 0.230  R 0.986  hit 3064/3106  pred 13323  f1 0.373
+thr 0.7  P 0.271  R 0.987  hit 3066/3106  pred 11303  f1 0.426
+thr 0.8  P 0.598  R 0.930  hit 2889/3106  pred 4835  f1 0.728  best
+thr 0.9  P 0.594  R 0.918  hit 2852/3106  pred 4803  f1 0.721
+epoch 3  train 0.0706 (12800)  val 0.0729 (3198)  best_thr 0.9 f1 0.731
+thr 0.1  P 0.039  R 0.932  hit 2896/3106  pred 74580  f1 0.075
+thr 0.2  P 0.060  R 0.961  hit 2986/3106  pred 49748  f1 0.113
+thr 0.3  P 0.082  R 0.974  hit 3026/3106  pred 36813  f1 0.152
+thr 0.4  P 0.105  R 0.982  hit 3049/3106  pred 28907  f1 0.190
+thr 0.5  P 0.130  R 0.984  hit 3056/3106  pred 23462  f1 0.230
+thr 0.6  P 0.160  R 0.987  hit 3065/3106  pred 19109  f1 0.276
+thr 0.7  P 0.197  R 0.988  hit 3068/3106  pred 15583  f1 0.328
+thr 0.8  P 0.604  R 0.918  hit 2852/3106  pred 4720  f1 0.729
+thr 0.9  P 0.612  R 0.907  hit 2817/3106  pred 4601  f1 0.731  best
+epoch 4  train 0.0716 (12800)  val 0.0805 (3198)  best_thr 0.8 f1 0.663
+thr 0.1  P 0.077  R 0.971  hit 3017/3106  pred 39360  f1 0.142
+thr 0.2  P 0.113  R 0.977  hit 3034/3106  pred 26912  f1 0.202
+thr 0.3  P 0.145  R 0.979  hit 3040/3106  pred 20906  f1 0.253
+thr 0.4  P 0.177  R 0.982  hit 3051/3106  pred 17239  f1 0.300
+thr 0.5  P 0.211  R 0.983  hit 3053/3106  pred 14480  f1 0.347
+thr 0.6  P 0.247  R 0.986  hit 3062/3106  pred 12420  f1 0.394
+thr 0.7  P 0.287  R 0.987  hit 3065/3106  pred 10692  f1 0.444
+thr 0.8  P 0.522  R 0.908  hit 2820/3106  pred 5400  f1 0.663  best
+thr 0.9  P 0.483  R 0.888  hit 2759/3106  pred 5718  f1 0.625
+epoch 5  train 0.0740 (12800)  val 0.0808 (3198)  best_thr 0.8 f1 0.691
+thr 0.1  P 0.029  R 0.905  hit 2810/3106  pred 97642  f1 0.056
+thr 0.2  P 0.047  R 0.945  hit 2934/3106  pred 62793  f1 0.089
+thr 0.3  P 0.066  R 0.963  hit 2991/3106  pred 45559  f1 0.123
+thr 0.4  P 0.086  R 0.972  hit 3020/3106  pred 35279  f1 0.157
+thr 0.5  P 0.108  R 0.979  hit 3040/3106  pred 28126  f1 0.195
+thr 0.6  P 0.136  R 0.982  hit 3050/3106  pred 22454  f1 0.239
+thr 0.7  P 0.172  R 0.987  hit 3067/3106  pred 17874  f1 0.292
+thr 0.8  P 0.548  R 0.937  hit 2910/3106  pred 5315  f1 0.691  best
+thr 0.9  P 0.479  R 0.912  hit 2832/3106  pred 5915  f1 0.628
+resume E:\Users\Administrator\Desktop\Desensitization_rate_test\plate_data_tool\plate_score_net\runs\score_640\best.pt
+epoch 1  train 0.2075 (12800)  val 0.1500 (3198)  best_thr 0.8 f1 0.599
+thr 0.1  P 0.008  R 0.308  hit 957/3106  pred 116009  f1 0.016
+thr 0.2  P 0.015  R 0.429  hit 1334/3106  pred 87470  f1 0.029
+thr 0.3  P 0.024  R 0.523  hit 1625/3106  pred 68860  f1 0.045
+thr 0.4  P 0.032  R 0.568  hit 1765/3106  pred 54378  f1 0.061
+thr 0.5  P 0.044  R 0.610  hit 1896/3106  pred 43556  f1 0.081
+thr 0.6  P 0.057  R 0.637  hit 1978/3106  pred 35001  f1 0.104
+thr 0.7  P 0.073  R 0.668  hit 2075/3106  pred 28251  f1 0.132
+thr 0.8  P 0.470  R 0.825  hit 2563/3106  pred 5453  f1 0.599  best
+thr 0.9  P 0.417  R 0.792  hit 2461/3106  pred 5908  f1 0.546
+resume E:\Users\Administrator\Desktop\Desensitization_rate_test\plate_data_tool\plate_score_net\runs\score_640\best.pt
+epoch 1  train 0.2033 (12801)  val 0.1512 (3197)  best_thr 0.8 f1 0.629
+thr 0.1  P 0.009  R 0.335  hit 1042/3106  pred 116727  f1 0.017
+thr 0.2  P 0.017  R 0.469  hit 1456/3106  pred 84927  f1 0.033
+thr 0.3  P 0.026  R 0.547  hit 1700/3106  pred 64378  f1 0.050
+thr 0.4  P 0.037  R 0.597  hit 1855/3106  pred 50607  f1 0.069
+thr 0.5  P 0.048  R 0.631  hit 1959/3106  pred 40402  f1 0.090
+thr 0.6  P 0.064  R 0.667  hit 2071/3106  pred 32555  f1 0.116
+thr 0.7  P 0.081  R 0.687  hit 2133/3106  pred 26454  f1 0.144
+thr 0.8  P 0.508  R 0.827  hit 2568/3106  pred 5060  f1 0.629  best
+thr 0.9  P 0.501  R 0.810  hit 2517/3106  pred 5023  f1 0.619
+epoch 2  train 0.2075 (12801)  val 0.1673 (3197)  best_thr 0.8 f1 0.346
+thr 0.1  P 0.012  R 0.401  hit 1245/3106  pred 101978  f1 0.024
+thr 0.2  P 0.024  R 0.525  hit 1631/3106  pred 67177  f1 0.046
+thr 0.3  P 0.039  R 0.603  hit 1873/3106  pred 48253  f1 0.073
+thr 0.4  P 0.055  R 0.650  hit 2020/3106  pred 36751  f1 0.101
+thr 0.5  P 0.072  R 0.679  hit 2109/3106  pred 29269  f1 0.130
+thr 0.6  P 0.093  R 0.705  hit 2189/3106  pred 23573  f1 0.164
+thr 0.7  P 0.118  R 0.725  hit 2251/3106  pred 19062  f1 0.203
+thr 0.8  P 0.234  R 0.659  hit 2046/3106  pred 8727  f1 0.346  best
+thr 0.9  P 0.182  R 0.585  hit 1816/3106  pred 9959  f1 0.278
+epoch 3  train 0.2124 (12801)  val 0.1486 (3197)  best_thr 0.8 f1 0.602
+thr 0.1  P 0.007  R 0.277  hit 861/3106  pred 122599  f1 0.014
+thr 0.2  P 0.014  R 0.394  hit 1223/3106  pred 89591  f1 0.026
+thr 0.3  P 0.021  R 0.476  hit 1479/3106  pred 69819  f1 0.041
+thr 0.4  P 0.030  R 0.543  hit 1686/3106  pred 56425  f1 0.057
+thr 0.5  P 0.039  R 0.581  hit 1804/3106  pred 46191  f1 0.073
+thr 0.6  P 0.049  R 0.612  hit 1901/3106  pred 38562  f1 0.091
+thr 0.7  P 0.062  R 0.645  hit 2004/3106  pred 32170  f1 0.114
+thr 0.8  P 0.472  R 0.831  hit 2580/3106  pred 5461  f1 0.602  best
+thr 0.9  P 0.455  R 0.807  hit 2508/3106  pred 5513  f1 0.582
+epoch 4  train 0.2078 (12801)  val 0.1590 (3197)  best_thr 0.8 f1 0.622
+thr 0.1  P 0.007  R 0.269  hit 837/3106  pred 116580  f1 0.014
+thr 0.2  P 0.014  R 0.379  hit 1178/3106  pred 86125  f1 0.026
+thr 0.3  P 0.021  R 0.458  hit 1424/3106  pred 66483  f1 0.041
+thr 0.4  P 0.031  R 0.524  hit 1627/3106  pred 52410  f1 0.059
+thr 0.5  P 0.043  R 0.577  hit 1791/3106  pred 41980  f1 0.079
+thr 0.6  P 0.057  R 0.619  hit 1922/3106  pred 33971  f1 0.104
+thr 0.7  P 0.073  R 0.648  hit 2014/3106  pred 27462  f1 0.132
+thr 0.8  P 0.496  R 0.833  hit 2587/3106  pred 5217  f1 0.622  best
+thr 0.9  P 0.486  R 0.813  hit 2524/3106  pred 5197  f1 0.608
+epoch 5  train 0.2097 (12801)  val 0.1580 (3197)  best_thr 0.8 f1 0.521
+thr 0.1  P 0.017  R 0.440  hit 1366/3106  pred 81528  f1 0.032
+thr 0.2  P 0.029  R 0.535  hit 1661/3106  pred 57178  f1 0.055
+thr 0.3  P 0.044  R 0.604  hit 1877/3106  pred 42852  f1 0.082
+thr 0.4  P 0.060  R 0.650  hit 2019/3106  pred 33880  f1 0.109
+thr 0.5  P 0.077  R 0.677  hit 2104/3106  pred 27351  f1 0.138
+thr 0.6  P 0.096  R 0.697  hit 2164/3106  pred 22522  f1 0.169
+thr 0.7  P 0.119  R 0.714  hit 2217/3106  pred 18627  f1 0.204
+thr 0.8  P 0.392  R 0.777  hit 2413/3106  pred 6163  f1 0.521  best
+thr 0.9  P 0.329  R 0.730  hit 2266/3106  pred 6879  f1 0.454
+epoch 6  train 0.2128 (12801)  val 0.1481 (3197)  best_thr 0.8 f1 0.640
+thr 0.1  P 0.006  R 0.253  hit 787/3106  pred 142882  f1 0.011
+thr 0.2  P 0.012  R 0.399  hit 1240/3106  pred 100951  f1 0.024
+thr 0.3  P 0.020  R 0.486  hit 1510/3106  pred 74444  f1 0.039
+thr 0.4  P 0.030  R 0.548  hit 1702/3106  pred 57072  f1 0.057
+thr 0.5  P 0.041  R 0.600  hit 1863/3106  pred 45175  f1 0.077
+thr 0.6  P 0.054  R 0.632  hit 1964/3106  pred 36557  f1 0.099
+thr 0.7  P 0.070  R 0.661  hit 2054/3106  pred 29295  f1 0.127
+thr 0.8  P 0.527  R 0.814  hit 2528/3106  pred 4799  f1 0.640  best
+thr 0.9  P 0.512  R 0.785  hit 2437/3106  pred 4758  f1 0.620
+epoch 7  train 0.2063 (12801)  val 0.8636 (3197)  best_thr 0.9 f1 0.325
+thr 0.1  P 0.003  R 0.161  hit 499/3106  pred 183888  f1 0.005
+thr 0.2  P 0.006  R 0.274  hit 851/3106  pred 144069  f1 0.012
+thr 0.3  P 0.010  R 0.366  hit 1136/3106  pred 113723  f1 0.019
+thr 0.4  P 0.015  R 0.443  hit 1377/3106  pred 90370  f1 0.029
+thr 0.5  P 0.021  R 0.503  hit 1562/3106  pred 73126  f1 0.041
+thr 0.6  P 0.029  R 0.553  hit 1719/3106  pred 59365  f1 0.055
+thr 0.7  P 0.038  R 0.599  hit 1859/3106  pred 48380  f1 0.072
+thr 0.8  P 0.053  R 0.649  hit 2015/3106  pred 38369  f1 0.097
+thr 0.9  P 0.220  R 0.618  hit 1920/3106  pred 8712  f1 0.325  best
+epoch 8  train 0.2121 (12801)  val 0.1519 (3197)  best_thr 0.8 f1 0.587
+thr 0.1  P 0.010  R 0.343  hit 1064/3106  pred 111477  f1 0.019
+thr 0.2  P 0.019  R 0.466  hit 1448/3106  pred 78218  f1 0.036
+thr 0.3  P 0.028  R 0.541  hit 1679/3106  pred 59081  f1 0.054
+thr 0.4  P 0.039  R 0.585  hit 1817/3106  pred 46362  f1 0.073
+thr 0.5  P 0.052  R 0.626  hit 1944/3106  pred 37592  f1 0.096
+thr 0.6  P 0.066  R 0.660  hit 2050/3106  pred 30920  f1 0.120
+thr 0.7  P 0.083  R 0.682  hit 2118/3106  pred 25556  f1 0.148
+thr 0.8  P 0.460  R 0.810  hit 2515/3106  pred 5464  f1 0.587  best
+thr 0.9  P 0.412  R 0.778  hit 2418/3106  pred 5866  f1 0.539
+epoch 9  train 0.2101 (12801)  val 0.1482 (3197)  best_thr 0.8 f1 0.597
+thr 0.1  P 0.003  R 0.182  hit 564/3106  pred 168724  f1 0.007
+thr 0.2  P 0.008  R 0.317  hit 984/3106  pred 119866  f1 0.016
+thr 0.3  P 0.014  R 0.403  hit 1251/3106  pred 89276  f1 0.027
+thr 0.4  P 0.021  R 0.478  hit 1484/3106  pred 69414  f1 0.041
+thr 0.5  P 0.031  R 0.545  hit 1693/3106  pred 55502  f1 0.058
+thr 0.6  P 0.041  R 0.590  hit 1833/3106  pred 44767  f1 0.077
+thr 0.7  P 0.054  R 0.628  hit 1951/3106  pred 36357  f1 0.099
+thr 0.8  P 0.478  R 0.796  hit 2473/3106  pred 5175  f1 0.597  best
+thr 0.9  P 0.440  R 0.747  hit 2320/3106  pred 5278  f1 0.553
+epoch 10  train 0.2153 (12801)  val 0.1571 (3197)  best_thr 0.8 f1 0.495
+thr 0.1  P 0.010  R 0.341  hit 1060/3106  pred 104947  f1 0.020
+thr 0.2  P 0.019  R 0.453  hit 1407/3106  pred 73610  f1 0.037
+thr 0.3  P 0.029  R 0.525  hit 1631/3106  pred 56020  f1 0.055
+thr 0.4  P 0.040  R 0.577  hit 1793/3106  pred 44645  f1 0.075
+thr 0.5  P 0.051  R 0.610  hit 1894/3106  pred 36825  f1 0.095
+thr 0.6  P 0.064  R 0.637  hit 1980/3106  pred 30720  f1 0.117
+thr 0.7  P 0.081  R 0.666  hit 2068/3106  pred 25588  f1 0.144
+thr 0.8  P 0.363  R 0.777  hit 2412/3106  pred 6640  f1 0.495  best
+thr 0.9  P 0.309  R 0.729  hit 2264/3106  pred 7333  f1 0.434
+epoch 11  train 0.2085 (12801)  val 0.1479 (3197)  best_thr 0.8 f1 0.560
+thr 0.1  P 0.004  R 0.203  hit 632/3106  pred 160804  f1 0.008
+thr 0.2  P 0.009  R 0.355  hit 1102/3106  pred 116205  f1 0.018
+thr 0.3  P 0.017  R 0.467  hit 1451/3106  pred 85680  f1 0.033
+thr 0.4  P 0.025  R 0.538  hit 1670/3106  pred 65578  f1 0.049
+thr 0.5  P 0.035  R 0.587  hit 1823/3106  pred 51678  f1 0.067
+thr 0.6  P 0.047  R 0.619  hit 1924/3106  pred 41338  f1 0.087
+thr 0.7  P 0.061  R 0.652  hit 2025/3106  pred 33070  f1 0.112
+thr 0.8  P 0.429  R 0.806  hit 2504/3106  pred 5835  f1 0.560  best
+thr 0.9  P 0.400  R 0.779  hit 2420/3106  pred 6043  f1 0.529
+epoch 12  train 0.2130 (12801)  val 0.1671 (3197)  best_thr 0.8 f1 0.553
+thr 0.1  P 0.001  R 0.074  hit 229/3106  pred 212467  f1 0.002
+thr 0.2  P 0.003  R 0.158  hit 492/3106  pred 173093  f1 0.006
+thr 0.3  P 0.005  R 0.237  hit 737/3106  pred 140334  f1 0.010
+thr 0.4  P 0.008  R 0.316  hit 980/3106  pred 115366  f1 0.017
+thr 0.5  P 0.013  R 0.387  hit 1202/3106  pred 95512  f1 0.024
+thr 0.6  P 0.018  R 0.452  hit 1404/3106  pred 79253  f1 0.034
+thr 0.7  P 0.024  R 0.511  hit 1588/3106  pred 65481  f1 0.046
+thr 0.8  P 0.420  R 0.807  hit 2507/3106  pred 5967  f1 0.553  best
+thr 0.9  P 0.129  R 0.596  hit 1852/3106  pred 14359  f1 0.212
+epoch 13  train 0.2118 (12801)  val 0.1594 (3197)  best_thr 0.9 f1 0.658
+thr 0.1  P 0.005  R 0.200  hit 621/3106  pred 134835  f1 0.009
+thr 0.2  P 0.010  R 0.319  hit 992/3106  pred 99994  f1 0.019
+thr 0.3  P 0.016  R 0.412  hit 1281/3106  pred 77866  f1 0.032
+thr 0.4  P 0.023  R 0.472  hit 1467/3106  pred 63088  f1 0.044
+thr 0.5  P 0.031  R 0.517  hit 1607/3106  pred 52638  f1 0.058
+thr 0.6  P 0.039  R 0.554  hit 1720/3106  pred 44310  f1 0.073
+thr 0.7  P 0.049  R 0.588  hit 1826/3106  pred 36989  f1 0.091
+thr 0.8  P 0.528  R 0.846  hit 2628/3106  pred 4978  f1 0.650
+thr 0.9  P 0.545  R 0.830  hit 2579/3106  pred 4733  f1 0.658  best
+epoch 14  train 0.2103 (12801)  val 0.1581 (3197)  best_thr 0.8 f1 0.604
+thr 0.1  P 0.005  R 0.241  hit 748/3106  pred 143906  f1 0.010
+thr 0.2  P 0.011  R 0.371  hit 1151/3106  pred 106594  f1 0.021
+thr 0.3  P 0.017  R 0.457  hit 1419/3106  pred 82129  f1 0.033
+thr 0.4  P 0.025  R 0.524  hit 1628/3106  pred 65173  f1 0.048
+thr 0.5  P 0.034  R 0.573  hit 1780/3106  pred 52947  f1 0.064
+thr 0.6  P 0.044  R 0.611  hit 1897/3106  pred 43447  f1 0.081
+thr 0.7  P 0.057  R 0.642  hit 1995/3106  pred 35299  f1 0.104
+thr 0.8  P 0.476  R 0.824  hit 2559/3106  pred 5371  f1 0.604  best
+thr 0.9  P 0.441  R 0.794  hit 2465/3106  pred 5590  f1 0.567
+epoch 15  train 0.2126 (12801)  val 0.1567 (3197)  best_thr 0.8 f1 0.519
+thr 0.1  P 0.010  R 0.348  hit 1081/3106  pred 104253  f1 0.020
+thr 0.2  P 0.019  R 0.465  hit 1445/3106  pred 74286  f1 0.037
+thr 0.3  P 0.029  R 0.533  hit 1657/3106  pred 56913  f1 0.055
+thr 0.4  P 0.040  R 0.582  hit 1809/3106  pred 45619  f1 0.074
+thr 0.5  P 0.051  R 0.615  hit 1909/3106  pred 37423  f1 0.094
+thr 0.6  P 0.063  R 0.637  hit 1980/3106  pred 31182  f1 0.115
+thr 0.7  P 0.078  R 0.659  hit 2046/3106  pred 26202  f1 0.140
+thr 0.8  P 0.395  R 0.756  hit 2349/3106  pred 5951  f1 0.519  best
+thr 0.9  P 0.313  R 0.684  hit 2126/3106  pred 6798  f1 0.429
+epoch 16  train 0.2137 (12801)  val 0.1484 (3197)  best_thr 0.8 f1 0.555
+thr 0.1  P 0.006  R 0.252  hit 783/3106  pred 127475  f1 0.012
+thr 0.2  P 0.013  R 0.362  hit 1125/3106  pred 85206  f1 0.025
+thr 0.3  P 0.022  R 0.441  hit 1370/3106  pred 62005  f1 0.042
+thr 0.4  P 0.033  R 0.500  hit 1553/3106  pred 47104  f1 0.062
+thr 0.5  P 0.046  R 0.551  hit 1712/3106  pred 36969  f1 0.085
+thr 0.6  P 0.063  R 0.607  hit 1886/3106  pred 29767  f1 0.115
+thr 0.7  P 0.083  R 0.649  hit 2017/3106  pred 24352  f1 0.147
+thr 0.8  P 0.425  R 0.800  hit 2484/3106  pred 5842  f1 0.555  best
+thr 0.9  P 0.400  R 0.764  hit 2373/3106  pred 5933  f1 0.525
+epoch 17  train 0.2116 (12801)  val 0.1517 (3197)  best_thr 0.8 f1 0.530
+thr 0.1  P 0.004  R 0.199  hit 618/3106  pred 139063  f1 0.009
+thr 0.2  P 0.010  R 0.334  hit 1036/3106  pred 102428  f1 0.020
+thr 0.3  P 0.017  R 0.420  hit 1303/3106  pred 78377  f1 0.032
+thr 0.4  P 0.024  R 0.495  hit 1536/3106  pred 62852  f1 0.047
+thr 0.5  P 0.033  R 0.540  hit 1678/3106  pred 51087  f1 0.062
+thr 0.6  P 0.043  R 0.579  hit 1799/3106  pred 41858  f1 0.080
+thr 0.7  P 0.055  R 0.612  hit 1901/3106  pred 34432  f1 0.101
+thr 0.8  P 0.396  R 0.803  hit 2495/3106  pred 6304  f1 0.530  best
+thr 0.9  P 0.351  R 0.765  hit 2376/3106  pred 6770  f1 0.481
+epoch 18  train 0.2141 (12801)  val 0.1549 (3197)  best_thr 0.8 f1 0.566
+thr 0.1  P 0.010  R 0.332  hit 1032/3106  pred 99428  f1 0.020
+thr 0.2  P 0.020  R 0.450  hit 1398/3106  pred 68815  f1 0.039
+thr 0.3  P 0.031  R 0.524  hit 1627/3106  pred 51817  f1 0.059
+thr 0.4  P 0.044  R 0.584  hit 1813/3106  pred 40870  f1 0.082
+thr 0.5  P 0.057  R 0.618  hit 1921/3106  pred 33510  f1 0.105
+thr 0.6  P 0.072  R 0.651  hit 2022/3106  pred 27895  f1 0.130
+thr 0.7  P 0.091  R 0.677  hit 2102/3106  pred 23107  f1 0.160
+thr 0.8  P 0.440  R 0.795  hit 2470/3106  pred 5619  f1 0.566  best
+thr 0.9  P 0.358  R 0.738  hit 2292/3106  pred 6401  f1 0.482
+epoch 19  train 0.2115 (12801)  val 0.1517 (3197)  best_thr 0.8 f1 0.625
+thr 0.1  P 0.005  R 0.235  hit 730/3106  pred 136577  f1 0.010
+thr 0.2  P 0.011  R 0.351  hit 1091/3106  pred 98884  f1 0.021
+thr 0.3  P 0.017  R 0.427  hit 1326/3106  pred 76409  f1 0.033
+thr 0.4  P 0.025  R 0.485  hit 1505/3106  pred 61144  f1 0.047
+thr 0.5  P 0.033  R 0.532  hit 1651/3106  pred 50056  f1 0.062
+thr 0.6  P 0.043  R 0.573  hit 1779/3106  pred 41718  f1 0.079
+thr 0.7  P 0.054  R 0.607  hit 1885/3106  pred 35036  f1 0.099
+thr 0.8  P 0.500  R 0.836  hit 2598/3106  pred 5201  f1 0.625  best
+thr 0.9  P 0.499  R 0.819  hit 2544/3106  pred 5098  f1 0.620
+epoch 20  train 0.2109 (12801)  val 0.1601 (3197)  best_thr 0.8 f1 0.628
+thr 0.1  P 0.006  R 0.229  hit 711/3106  pred 127563  f1 0.011
+thr 0.2  P 0.011  R 0.350  hit 1088/3106  pred 97280  f1 0.022
+thr 0.3  P 0.018  R 0.440  hit 1366/3106  pred 77292  f1 0.034
+thr 0.4  P 0.024  R 0.493  hit 1530/3106  pred 64086  f1 0.046
+thr 0.5  P 0.030  R 0.529  hit 1643/3106  pred 54080  f1 0.057
+thr 0.6  P 0.038  R 0.569  hit 1766/3106  pred 45988  f1 0.072
+thr 0.7  P 0.048  R 0.597  hit 1855/3106  pred 38994  f1 0.088
+thr 0.8  P 0.503  R 0.835  hit 2595/3106  pred 5159  f1 0.628  best
+thr 0.9  P 0.489  R 0.817  hit 2538/3106  pred 5187  f1 0.612
+resume E:\Users\Administrator\Desktop\Desensitization_rate_test\plate_data_tool\plate_score_net\runs\score_640\best.pt
+resume E:\Users\Administrator\Desktop\Desensitization_rate_test\plate_data_tool\plate_score_net\runs\score_640\best.pt
+epoch 1  train 0.2165 (12979)  val 0.6285 (3216)  best_thr 0.8 f1 0.308
+thr 0.7  P 0.156  R 0.715  hit 2234/3125  pred 14317  f1 0.256
+thr 0.8  P 0.194  R 0.736  hit 2299/3125  pred 11823  f1 0.308  best
+thr 0.9  P 0.183  R 0.564  hit 1764/3125  pred 9617  f1 0.277
+resume E:\Users\Administrator\Desktop\Desensitization_rate_test\plate_data_tool\plate_score_net\runs\score_640\best.pt
+epoch 1  train 0.2136 (12979)  val 0.1850 (3216)  best_thr 0.8 f1 0.323
+thr 0.7  P 0.132  R 0.712  hit 2224/3125  pred 16825  f1 0.223
+thr 0.8  P 0.216  R 0.636  hit 1989/3125  pred 9198  f1 0.323  best
+thr 0.9  P 0.175  R 0.570  hit 1780/3125  pred 10156  f1 0.268
+epoch 2  train 0.2133 (12979)  val 0.1601 (3216)  best_thr 0.8 f1 0.530
+thr 0.7  P 0.042  R 0.553  hit 1729/3125  pred 40853  f1 0.079
+thr 0.8  P 0.404  R 0.771  hit 2410/3125  pred 5962  f1 0.530  best
+thr 0.9  P 0.374  R 0.728  hit 2276/3125  pred 6086  f1 0.494
+epoch 3  train 0.2116 (12979)  val 0.1526 (3216)  best_thr 0.8 f1 0.583
+thr 0.7  P 0.082  R 0.663  hit 2071/3125  pred 25248  f1 0.146
+thr 0.8  P 0.458  R 0.800  hit 2500/3125  pred 5455  f1 0.583  best
+thr 0.9  P 0.426  R 0.765  hit 2391/3125  pred 5612  f1 0.547
+epoch 4  train 0.2148 (12979)  val 0.7172 (3216)  best_thr 0.8 f1 0.209
+thr 0.7  P 0.096  R 0.681  hit 2129/3125  pred 22183  f1 0.168
+thr 0.8  P 0.122  R 0.710  hit 2218/3125  pred 18141  f1 0.209  best
+thr 0.9  P 0.127  R 0.553  hit 1729/3125  pred 13655  f1 0.206
+epoch 5  train 0.2141 (12979)  val 0.1490 (3216)  best_thr 0.8 f1 0.600
+thr 0.7  P 0.051  R 0.612  hit 1912/3125  pred 37478  f1 0.094
+thr 0.8  P 0.478  R 0.806  hit 2520/3125  pred 5277  f1 0.600  best
+thr 0.9  P 0.440  R 0.774  hit 2419/3125  pred 5498  f1 0.561
+epoch 6  train 0.2121 (12979)  val 0.1649 (3216)  best_thr 0.8 f1 0.352
+thr 0.7  P 0.052  R 0.616  hit 1925/3125  pred 36939  f1 0.096
+thr 0.8  P 0.234  R 0.708  hit 2211/3125  pred 9453  f1 0.352  best
+thr 0.9  P 0.127  R 0.561  hit 1754/3125  pred 13801  f1 0.207
+epoch 7  train 0.2151 (12979)  val 0.1694 (3216)  best_thr 0.8 f1 0.298
+thr 0.7  P 0.045  R 0.591  hit 1846/3125  pred 41202  f1 0.083
+thr 0.8  P 0.192  R 0.671  hit 2097/3125  pred 10927  f1 0.298  best
+thr 0.9  P 0.084  R 0.475  hit 1484/3125  pred 17672  f1 0.143
+epoch 8  train 0.2145 (12979)  val 0.1576 (3216)  best_thr 0.8 f1 0.532
+thr 0.7  P 0.075  R 0.664  hit 2074/3125  pred 27834  f1 0.134
+thr 0.8  P 0.404  R 0.780  hit 2439/3125  pred 6041  f1 0.532  best
+thr 0.9  P 0.359  R 0.748  hit 2336/3125  pred 6506  f1 0.485
+epoch 9  train 0.2143 (12979)  val 0.1577 (3216)  best_thr 0.8 f1 0.542
+thr 0.7  P 0.062  R 0.623  hit 1946/3125  pred 31433  f1 0.113
+thr 0.8  P 0.414  R 0.784  hit 2450/3125  pred 5917  f1 0.542  best
+thr 0.9  P 0.352  R 0.732  hit 2289/3125  pred 6494  f1 0.476
+epoch 10  train 0.2150 (12979)  val 0.1568 (3216)  best_thr 0.8 f1 0.629
+thr 0.7  P 0.043  R 0.572  hit 1786/3125  pred 41931  f1 0.079
+thr 0.8  P 0.504  R 0.836  hit 2612/3125  pred 5186  f1 0.629  best
+thr 0.9  P 0.495  R 0.818  hit 2556/3125  pred 5166  f1 0.617
+epoch 11  train 0.2096 (12979)  val 0.8288 (3216)  best_thr 0.9 f1 0.402
+thr 0.7  P 0.049  R 0.611  hit 1909/3125  pred 39345  f1 0.090
+thr 0.8  P 0.066  R 0.652  hit 2039/3125  pred 30830  f1 0.120
+thr 0.9  P 0.285  R 0.682  hit 2131/3125  pred 7487  f1 0.402  best
+epoch 12  train 0.2127 (12979)  val 0.1553 (3216)  best_thr 0.8 f1 0.639
+thr 0.7  P 0.045  R 0.576  hit 1799/3125  pred 39544  f1 0.084
+thr 0.8  P 0.521  R 0.827  hit 2584/3125  pred 4963  f1 0.639  best
+thr 0.9  P 0.498  R 0.799  hit 2497/3125  pred 5010  f1 0.614
+epoch 13  train 0.2125 (12979)  val 1.0790 (3216)  best_thr 0.9 f1 0.324
+thr 0.7  P 0.018  R 0.434  hit 1356/3125  pred 76325  f1 0.034
+thr 0.8  P 0.026  R 0.503  hit 1573/3125  pred 59809  f1 0.050
+thr 0.9  P 0.217  R 0.641  hit 2002/3125  pred 9245  f1 0.324  best
+epoch 14  train 0.2086 (12979)  val 0.1558 (3216)  best_thr 0.8 f1 0.579
+thr 0.7  P 0.043  R 0.589  hit 1841/3125  pred 42747  f1 0.080
+thr 0.8  P 0.449  R 0.813  hit 2540/3125  pred 5653  f1 0.579  best
+thr 0.9  P 0.377  R 0.756  hit 2363/3125  pred 6270  f1 0.503
+epoch 15  train 0.2126 (12979)  val 0.1541 (3216)  best_thr 0.9 f1 0.570
+thr 0.7  P 0.072  R 0.627  hit 1958/3125  pred 27211  f1 0.129
+thr 0.8  P 0.396  R 0.786  hit 2457/3125  pred 6212  f1 0.526
+thr 0.9  P 0.448  R 0.785  hit 2454/3125  pred 5479  f1 0.570  best
+epoch 16  train 0.2118 (12979)  val 0.1521 (3216)  best_thr 0.8 f1 0.557
+thr 0.7  P 0.057  R 0.600  hit 1876/3125  pred 32856  f1 0.104
+thr 0.8  P 0.430  R 0.792  hit 2474/3125  pred 5751  f1 0.557  best
+thr 0.9  P 0.395  R 0.762  hit 2381/3125  pred 6027  f1 0.520
+epoch 17  train 0.2096 (12979)  val 0.1546 (3216)  best_thr 0.8 f1 0.618
+thr 0.7  P 0.060  R 0.625  hit 1953/3125  pred 32539  f1 0.110
+thr 0.8  P 0.496  R 0.822  hit 2570/3125  pred 5186  f1 0.618  best
+thr 0.9  P 0.476  R 0.800  hit 2499/3125  pred 5250  f1 0.597
+epoch 18  train 0.2081 (12979)  val 0.1544 (3216)  best_thr 0.9 f1 0.589
+thr 0.7  P 0.045  R 0.578  hit 1805/3125  pred 39735  f1 0.084
+thr 0.8  P 0.396  R 0.813  hit 2541/3125  pred 6409  f1 0.533
+thr 0.9  P 0.471  R 0.788  hit 2463/3125  pred 5232  f1 0.589  best
+epoch 19  train 0.2127 (12979)  val 0.1580 (3216)  best_thr 0.8 f1 0.462
+thr 0.7  P 0.073  R 0.671  hit 2098/3125  pred 28907  f1 0.131
+thr 0.8  P 0.337  R 0.732  hit 2287/3125  pred 6784  f1 0.462  best
+thr 0.9  P 0.277  R 0.670  hit 2094/3125  pred 7554  f1 0.392
+epoch 20  train 0.2094 (12979)  val 0.1496 (3216)  best_thr 0.8 f1 0.584
+thr 0.7  P 0.064  R 0.639  hit 1997/3125  pred 31280  f1 0.116
+thr 0.8  P 0.458  R 0.808  hit 2526/3125  pred 5520  f1 0.584  best
+thr 0.9  P 0.427  R 0.776  hit 2424/3125  pred 5681  f1 0.551
+epoch 21  train 0.2102 (12979)  val 0.1513 (3216)  best_thr 0.8 f1 0.599
+thr 0.7  P 0.041  R 0.573  hit 1792/3125  pred 43827  f1 0.076
+thr 0.8  P 0.472  R 0.819  hit 2559/3125  pred 5421  f1 0.599  best
+thr 0.9  P 0.455  R 0.802  hit 2505/3125  pred 5502  f1 0.581
+epoch 22  train 0.2139 (12979)  val 0.1548 (3216)  best_thr 0.8 f1 0.652
+thr 0.7  P 0.066  R 0.637  hit 1992/3125  pred 30017  f1 0.120
+thr 0.8  P 0.538  R 0.829  hit 2591/3125  pred 4820  f1 0.652  best
+thr 0.9  P 0.540  R 0.819  hit 2560/3125  pred 4741  f1 0.651
+epoch 23  train 0.2077 (12979)  val 0.1629 (3216)  best_thr 0.8 f1 0.465
+thr 0.7  P 0.060  R 0.630  hit 1969/3125  pred 32591  f1 0.110
+thr 0.8  P 0.332  R 0.780  hit 2437/3125  pred 7347  f1 0.465  best
+thr 0.9  P 0.301  R 0.746  hit 2330/3125  pred 7743  f1 0.429
+epoch 24  train 0.2098 (12979)  val 0.1561 (3216)  best_thr 0.8 f1 0.612
+thr 0.7  P 0.041  R 0.571  hit 1784/3125  pred 43560  f1 0.076
+thr 0.8  P 0.486  R 0.827  hit 2583/3125  pred 5312  f1 0.612  best
+thr 0.9  P 0.445  R 0.792  hit 2475/3125  pred 5556  f1 0.570
+epoch 25  train 0.2097 (12979)  val 0.8820 (3216)  best_thr 0.9 f1 0.631
+thr 0.7  P 0.043  R 0.584  hit 1824/3125  pred 42882  f1 0.079
+thr 0.8  P 0.055  R 0.625  hit 1952/3125  pred 35711  f1 0.101
+thr 0.9  P 0.515  R 0.815  hit 2547/3125  pred 4945  f1 0.631  best
+epoch 26  train 0.2133 (12979)  val 0.1549 (3216)  best_thr 0.8 f1 0.645
+thr 0.7  P 0.083  R 0.661  hit 2065/3125  pred 25019  f1 0.147
+thr 0.8  P 0.528  R 0.828  hit 2587/3125  pred 4895  f1 0.645  best
+thr 0.9  P 0.516  R 0.808  hit 2526/3125  pred 4897  f1 0.630
+epoch 27  train 0.2110 (12979)  val 0.1674 (3216)  best_thr 0.8 f1 0.359
+thr 0.7  P 0.057  R 0.634  hit 1980/3125  pred 34830  f1 0.104
+thr 0.8  P 0.243  R 0.688  hit 2151/3125  pred 8863  f1 0.359  best
+thr 0.9  P 0.058  R 0.394  hit 1230/3125  pred 21106  f1 0.102
+epoch 28  train 0.2099 (12979)  val 0.1594 (3216)  best_thr 0.8 f1 0.512
+thr 0.7  P 0.109  R 0.670  hit 2093/3125  pred 19220  f1 0.187
+thr 0.8  P 0.383  R 0.775  hit 2421/3125  pred 6328  f1 0.512  best
+thr 0.9  P 0.349  R 0.738  hit 2305/3125  pred 6614  f1 0.473
+epoch 29  train 0.2102 (12979)  val 0.1480 (3216)  best_thr 0.8 f1 0.587
+thr 0.7  P 0.073  R 0.648  hit 2024/3125  pred 27644  f1 0.132
+thr 0.8  P 0.461  R 0.810  hit 2531/3125  pred 5493  f1 0.587  best
+thr 0.9  P 0.434  R 0.783  hit 2446/3125  pred 5635  f1 0.558
+epoch 30  train 0.2107 (12979)  val 0.8347 (3216)  best_thr 0.9 f1 0.596
+thr 0.7  P 0.053  R 0.622  hit 1944/3125  pred 36908  f1 0.097
+thr 0.8  P 0.069  R 0.659  hit 2059/3125  pred 30004  f1 0.124
+thr 0.9  P 0.472  R 0.808  hit 2526/3125  pred 5350  f1 0.596  best
+epoch 31  train 0.2079 (12979)  val 0.1536 (3216)  best_thr 0.8 f1 0.557
+thr 0.7  P 0.039  R 0.576  hit 1800/3125  pred 46006  f1 0.073
+thr 0.8  P 0.425  R 0.810  hit 2530/3125  pred 5954  f1 0.557  best
+thr 0.9  P 0.391  R 0.778  hit 2432/3125  pred 6221  f1 0.520
+epoch 32  train 0.2074 (12979)  val 0.1661 (3216)  best_thr 0.8 f1 0.435
+thr 0.7  P 0.117  R 0.698  hit 2180/3125  pred 18688  f1 0.200
+thr 0.8  P 0.306  R 0.750  hit 2345/3125  pred 7659  f1 0.435  best
+thr 0.9  P 0.266  R 0.704  hit 2200/3125  pred 8275  f1 0.386
+epoch 33  train 0.2115 (12979)  val 0.1543 (3216)  best_thr 0.8 f1 0.650
+thr 0.7  P 0.062  R 0.633  hit 1978/3125  pred 31800  f1 0.113
+thr 0.8  P 0.531  R 0.840  hit 2625/3125  pred 4946  f1 0.650  best
+thr 0.9  P 0.522  R 0.821  hit 2567/3125  pred 4915  f1 0.639
+epoch 34  train 0.2076 (12979)  val 0.1524 (3216)  best_thr 0.8 f1 0.619
+thr 0.7  P 0.066  R 0.611  hit 1909/3125  pred 28925  f1 0.119
+thr 0.8  P 0.495  R 0.826  hit 2580/3125  pred 5212  f1 0.619  best
+thr 0.9  P 0.499  R 0.808  hit 2525/3125  pred 5058  f1 0.617
+epoch 35  train 0.2121 (12979)  val 0.8374 (3216)  best_thr 0.9 f1 0.359
+thr 0.7  P 0.056  R 0.618  hit 1932/3125  pred 34476  f1 0.103
+thr 0.8  P 0.073  R 0.652  hit 2038/3125  pred 27875  f1 0.131
+thr 0.9  P 0.245  R 0.669  hit 2091/3125  pred 8518  f1 0.359  best
+epoch 36  train 0.2099 (12979)  val 0.8157 (3216)  best_thr 0.9 f1 0.468
+thr 0.7  P 0.057  R 0.609  hit 1902/3125  pred 33111  f1 0.105
+thr 0.8  P 0.075  R 0.644  hit 2011/3125  pred 26933  f1 0.134
+thr 0.9  P 0.341  R 0.748  hit 2339/3125  pred 6864  f1 0.468  best
+epoch 37  train 0.2084 (12979)  val 0.1622 (3216)  best_thr 0.8 f1 0.437
+thr 0.7  P 0.108  R 0.674  hit 2107/3125  pred 19525  f1 0.186
+thr 0.8  P 0.308  R 0.753  hit 2354/3125  pred 7647  f1 0.437  best
+thr 0.9  P 0.246  R 0.685  hit 2140/3125  pred 8693  f1 0.362
+epoch 38  train 0.2118 (12979)  val 0.7996 (3216)  best_thr 0.9 f1 0.487
+thr 0.7  P 0.064  R 0.628  hit 1963/3125  pred 30816  f1 0.116
+thr 0.8  P 0.083  R 0.668  hit 2089/3125  pred 25280  f1 0.147
+thr 0.9  P 0.361  R 0.747  hit 2334/3125  pred 6460  f1 0.487  best
+epoch 39  train 0.2119 (12979)  val 0.2635 (3216)  best_thr 0.9 f1 0.617
+thr 0.7  P 0.005  R 0.184  hit 574/3125  pred 120967  f1 0.009
+thr 0.8  P 0.404  R 0.850  hit 2657/3125  pred 6571  f1 0.548
+thr 0.9  P 0.486  R 0.843  hit 2634/3125  pred 5416  f1 0.617  best
+epoch 40  train 0.2094 (12979)  val 0.1541 (3216)  best_thr 0.8 f1 0.581
+thr 0.7  P 0.090  R 0.666  hit 2080/3125  pred 23011  f1 0.159
+thr 0.8  P 0.456  R 0.800  hit 2500/3125  pred 5484  f1 0.581  best
+thr 0.9  P 0.410  R 0.764  hit 2386/3125  pred 5821  f1 0.533
+epoch 41  train 0.2106 (12979)  val 0.1575 (3216)  best_thr 0.8 f1 0.559
+thr 0.7  P 0.069  R 0.635  hit 1985/3125  pred 28931  f1 0.124
+thr 0.8  P 0.432  R 0.792  hit 2474/3125  pred 5722  f1 0.559  best
+thr 0.9  P 0.409  R 0.762  hit 2381/3125  pred 5823  f1 0.532
+epoch 42  train 0.2140 (12979)  val 0.1530 (3216)  best_thr 0.8 f1 0.605
+thr 0.7  P 0.039  R 0.576  hit 1801/3125  pred 45627  f1 0.074
+thr 0.8  P 0.483  R 0.812  hit 2537/3125  pred 5256  f1 0.605  best
+thr 0.9  P 0.450  R 0.776  hit 2425/3125  pred 5392  f1 0.569
+epoch 43  train 0.2112 (12979)  val 0.1561 (3216)  best_thr 0.8 f1 0.530
+thr 0.7  P 0.072  R 0.647  hit 2023/3125  pred 28099  f1 0.130
+thr 0.8  P 0.401  R 0.784  hit 2449/3125  pred 6110  f1 0.530  best
+thr 0.9  P 0.337  R 0.732  hit 2286/3125  pred 6782  f1 0.461
+epoch 44  train 0.2104 (12979)  val 0.1547 (3216)  best_thr 0.8 f1 0.597
+thr 0.7  P 0.059  R 0.631  hit 1973/3125  pred 33412  f1 0.108
+thr 0.8  P 0.469  R 0.821  hit 2566/3125  pred 5471  f1 0.597  best
+thr 0.9  P 0.445  R 0.798  hit 2495/3125  pred 5613  f1 0.571
+epoch 45  train 0.2121 (12979)  val 0.1514 (3216)  best_thr 0.8 f1 0.614
+thr 0.7  P 0.064  R 0.633  hit 1978/3125  pred 30999  f1 0.116
+thr 0.8  P 0.490  R 0.823  hit 2573/3125  pred 5252  f1 0.614  best
+thr 0.9  P 0.472  R 0.802  hit 2505/3125  pred 5308  f1 0.594
+epoch 46  train 0.2116 (12979)  val 0.1522 (3216)  best_thr 0.8 f1 0.571
+thr 0.7  P 0.069  R 0.637  hit 1992/3125  pred 28837  f1 0.125
+thr 0.8  P 0.439  R 0.817  hit 2554/3125  pred 5815  f1 0.571  best
+thr 0.9  P 0.419  R 0.788  hit 2464/3125  pred 5883  f1 0.547
+epoch 47  train 0.2081 (12979)  val 0.7588 (3216)  best_thr 0.9 f1 0.564
+thr 0.7  P 0.079  R 0.659  hit 2058/3125  pred 26051  f1 0.141
+thr 0.8  P 0.099  R 0.686  hit 2145/3125  pred 21695  f1 0.173
+thr 0.9  P 0.442  R 0.779  hit 2434/3125  pred 5505  f1 0.564  best
+epoch 48  train 0.2098 (12979)  val 0.1599 (3216)  best_thr 0.8 f1 0.436
+thr 0.7  P 0.080  R 0.654  hit 2045/3125  pred 25723  f1 0.142
+thr 0.8  P 0.310  R 0.735  hit 2297/3125  pred 7407  f1 0.436  best
+thr 0.9  P 0.270  R 0.685  hit 2141/3125  pred 7922  f1 0.388
+epoch 49  train 0.2084 (12979)  val 0.1620 (3216)  best_thr 0.8 f1 0.520
+thr 0.7  P 0.078  R 0.657  hit 2054/3125  pred 26349  f1 0.139
+thr 0.8  P 0.391  R 0.775  hit 2423/3125  pred 6203  f1 0.520  best
+thr 0.9  P 0.338  R 0.740  hit 2311/3125  pred 6837  f1 0.464
+epoch 50  train 0.2108 (12979)  val 0.1560 (3216)  best_thr 0.8 f1 0.598
+thr 0.7  P 0.085  R 0.669  hit 2091/3125  pred 24525  f1 0.151
+thr 0.8  P 0.475  R 0.808  hit 2525/3125  pred 5316  f1 0.598  best
+thr 0.9  P 0.441  R 0.779  hit 2435/3125  pred 5524  f1 0.563
+epoch 51  train 0.2080 (12979)  val 0.1607 (3216)  best_thr 0.8 f1 0.565
+thr 0.7  P 0.051  R 0.613  hit 1915/3125  pred 37873  f1 0.093
+thr 0.8  P 0.440  R 0.788  hit 2462/3125  pred 5594  f1 0.565  best
+thr 0.9  P 0.394  R 0.753  hit 2352/3125  pred 5970  f1 0.517
+epoch 52  train 0.2106 (12979)  val 0.8138 (3216)  best_thr 0.9 f1 0.614
+thr 0.7  P 0.063  R 0.614  hit 1920/3125  pred 30611  f1 0.114
+thr 0.8  P 0.082  R 0.660  hit 2062/3125  pred 25214  f1 0.146
+thr 0.9  P 0.494  R 0.810  hit 2532/3125  pred 5129  f1 0.614  best
+epoch 53  train 0.2089 (12979)  val 0.1596 (3216)  best_thr 0.8 f1 0.496
+thr 0.7  P 0.095  R 0.658  hit 2057/3125  pred 21611  f1 0.166
+thr 0.8  P 0.362  R 0.789  hit 2466/3125  pred 6814  f1 0.496  best
+thr 0.9  P 0.343  R 0.750  hit 2343/3125  pred 6831  f1 0.471
+epoch 54  train 0.2153 (12979)  val 0.1567 (3216)  best_thr 0.8 f1 0.522
+thr 0.7  P 0.053  R 0.605  hit 1890/3125  pred 35951  f1 0.097
+thr 0.8  P 0.396  R 0.766  hit 2395/3125  pred 6047  f1 0.522  best
+thr 0.9  P 0.349  R 0.719  hit 2248/3125  pred 6445  f1 0.470
+epoch 55  train 0.2050 (12979)  val 0.1608 (3216)  best_thr 0.8 f1 0.609
+thr 0.7  P 0.040  R 0.576  hit 1800/3125  pred 45478  f1 0.074
+thr 0.8  P 0.479  R 0.836  hit 2611/3125  pred 5456  f1 0.609  best
+thr 0.9  P 0.483  R 0.815  hit 2548/3125  pred 5277  f1 0.607
+epoch 56  train 0.2098 (12979)  val 0.8367 (3216)  best_thr 0.9 f1 0.597
+thr 0.7  P 0.048  R 0.608  hit 1900/3125  pred 39860  f1 0.088
+thr 0.8  P 0.064  R 0.659  hit 2060/3125  pred 32272  f1 0.116
+thr 0.9  P 0.477  R 0.796  hit 2487/3125  pred 5212  f1 0.597  best
+epoch 57  train 0.2075 (12979)  val 0.1614 (3216)  best_thr 0.8 f1 0.495
+thr 0.7  P 0.095  R 0.665  hit 2078/3125  pred 21813  f1 0.167
+thr 0.8  P 0.365  R 0.770  hit 2406/3125  pred 6590  f1 0.495  best
+thr 0.9  P 0.315  R 0.734  hit 2293/3125  pred 7279  f1 0.441
+epoch 58  train 0.2039 (12979)  val 0.8088 (3216)  best_thr 0.9 f1 0.621
+thr 0.7  P 0.057  R 0.614  hit 1918/3125  pred 33670  f1 0.104
+thr 0.8  P 0.075  R 0.656  hit 2050/3125  pred 27359  f1 0.134
+thr 0.9  P 0.503  R 0.812  hit 2538/3125  pred 5048  f1 0.621  best
+epoch 59  train 0.2145 (12979)  val 0.1523 (3216)  best_thr 0.8 f1 0.529
+thr 0.7  P 0.077  R 0.650  hit 2031/3125  pred 26503  f1 0.137
+thr 0.8  P 0.398  R 0.790  hit 2468/3125  pred 6203  f1 0.529  best
+thr 0.9  P 0.377  R 0.765  hit 2390/3125  pred 6344  f1 0.505
+epoch 60  train 0.2124 (12979)  val 0.1657 (3216)  best_thr 0.8 f1 0.633
+thr 0.7  P 0.041  R 0.578  hit 1805/3125  pred 44115  f1 0.076
+thr 0.8  P 0.507  R 0.843  hit 2635/3125  pred 5194  f1 0.633  best
+thr 0.9  P 0.498  R 0.821  hit 2566/3125  pred 5148  f1 0.620
+epoch 61  train 0.2088 (12979)  val 0.1560 (3216)  best_thr 0.8 f1 0.492
+thr 0.7  P 0.048  R 0.592  hit 1851/3125  pred 38909  f1 0.088
+thr 0.8  P 0.359  R 0.780  hit 2439/3125  pred 6789  f1 0.492  best
+thr 0.9  P 0.280  R 0.721  hit 2254/3125  pred 8044  f1 0.404
+epoch 62  train 0.2109 (12979)  val 0.1585 (3216)  best_thr 0.8 f1 0.482
+thr 0.7  P 0.069  R 0.648  hit 2026/3125  pred 29563  f1 0.124
+thr 0.8  P 0.352  R 0.763  hit 2385/3125  pred 6766  f1 0.482  best
+thr 0.9  P 0.305  R 0.715  hit 2233/3125  pred 7329  f1 0.427
+epoch 63  train 0.2077 (12979)  val 0.7159 (3216)  best_thr 0.9 f1 0.422
+thr 0.7  P 0.105  R 0.677  hit 2117/3125  pred 20165  f1 0.182
+thr 0.8  P 0.132  R 0.706  hit 2206/3125  pred 16761  f1 0.222
+thr 0.9  P 0.299  R 0.719  hit 2246/3125  pred 7517  f1 0.422  best
+epoch 64  train 0.2102 (12979)  val 0.1598 (3216)  best_thr 0.8 f1 0.443
+thr 0.7  P 0.045  R 0.594  hit 1856/3125  pred 41157  f1 0.084
+thr 0.8  P 0.309  R 0.780  hit 2439/3125  pred 7890  f1 0.443  best
+thr 0.9  P 0.257  R 0.725  hit 2265/3125  pred 8808  f1 0.380
+epoch 65  train 0.2093 (12979)  val 0.1542 (3216)  best_thr 0.8 f1 0.642
+thr 0.7  P 0.081  R 0.640  hit 2000/3125  pred 24844  f1 0.143
+thr 0.8  P 0.522  R 0.834  hit 2605/3125  pred 4989  f1 0.642  best
+thr 0.9  P 0.505  R 0.812  hit 2537/3125  pred 5028  f1 0.622
+epoch 66  train 0.2104 (12979)  val 0.1554 (3216)  best_thr 0.8 f1 0.638
+thr 0.7  P 0.037  R 0.552  hit 1725/3125  pred 47249  f1 0.068
+thr 0.8  P 0.516  R 0.834  hit 2605/3125  pred 5047  f1 0.638  best
+thr 0.9  P 0.503  R 0.814  hit 2545/3125  pred 5064  f1 0.622
+epoch 67  train 0.2068 (12979)  val 0.1999 (3216)  best_thr 0.7 f1 0.182
+thr 0.7  P 0.105  R 0.688  hit 2149/3125  pred 20500  f1 0.182  best
+thr 0.8  P 0.022  R 0.220  hit 688/3125  pred 30709  f1 0.041
+thr 0.9  P 0.013  R 0.122  hit 382/3125  pred 30499  f1 0.023
+epoch 68  train 0.2099 (12979)  val 0.1691 (3216)  best_thr 0.8 f1 0.273
+thr 0.7  P 0.054  R 0.609  hit 1904/3125  pred 35038  f1 0.100
+thr 0.8  P 0.172  R 0.661  hit 2066/3125  pred 12026  f1 0.273  best
+thr 0.9  P 0.122  R 0.556  hit 1738/3125  pred 14233  f1 0.200
+epoch 69  train 0.2060 (12979)  val 0.1522 (3216)  best_thr 0.8 f1 0.527
+thr 0.7  P 0.069  R 0.648  hit 2026/3125  pred 29525  f1 0.124
+thr 0.8  P 0.395  R 0.790  hit 2470/3125  pred 6254  f1 0.527  best
+thr 0.9  P 0.348  R 0.747  hit 2334/3125  pred 6716  f1 0.474
+epoch 70  train 0.2098 (12979)  val 0.1588 (3216)  best_thr 0.8 f1 0.542
+thr 0.7  P 0.080  R 0.667  hit 2084/3125  pred 25956  f1 0.143
+thr 0.8  P 0.416  R 0.777  hit 2429/3125  pred 5832  f1 0.542  best
+thr 0.9  P 0.376  R 0.735  hit 2297/3125  pred 6104  f1 0.498
+epoch 71  train 0.2081 (12979)  val 0.1543 (3216)  best_thr 0.8 f1 0.615
+thr 0.7  P 0.062  R 0.605  hit 1891/3125  pred 30679  f1 0.112
+thr 0.8  P 0.493  R 0.818  hit 2557/3125  pred 5184  f1 0.615  best
+thr 0.9  P 0.475  R 0.790  hit 2469/3125  pred 5199  f1 0.593
+epoch 72  train 0.2132 (12979)  val 0.1714 (3216)  best_thr 0.8 f1 0.441
+thr 0.7  P 0.109  R 0.691  hit 2160/3125  pred 19769  f1 0.189
+thr 0.8  P 0.313  R 0.744  hit 2326/3125  pred 7427  f1 0.441  best
+thr 0.9  P 0.256  R 0.689  hit 2154/3125  pred 8408  f1 0.374
+epoch 73  train 0.2052 (12979)  val 0.1637 (3216)  best_thr 0.8 f1 0.518
+thr 0.7  P 0.099  R 0.688  hit 2150/3125  pred 21790  f1 0.173
+thr 0.8  P 0.392  R 0.764  hit 2387/3125  pred 6087  f1 0.518  best
+thr 0.9  P 0.346  R 0.722  hit 2256/3125  pred 6529  f1 0.467
+epoch 74  train 0.2100 (12979)  val 0.1646 (3216)  best_thr 0.8 f1 0.344
+thr 0.7  P 0.072  R 0.649  hit 2027/3125  pred 28025  f1 0.130
+thr 0.8  P 0.228  R 0.702  hit 2194/3125  pred 9624  f1 0.344  best
+thr 0.9  P 0.143  R 0.596  hit 1864/3125  pred 13071  f1 0.230
+epoch 75  train 0.2099 (12979)  val 0.8065 (3216)  best_thr 0.9 f1 0.548
+thr 0.7  P 0.062  R 0.642  hit 2005/3125  pred 32092  f1 0.114
+thr 0.8  P 0.079  R 0.674  hit 2107/3125  pred 26817  f1 0.141
+thr 0.9  P 0.425  R 0.769  hit 2404/3125  pred 5655  f1 0.548  best
+epoch 76  train 0.2097 (12979)  val 0.7435 (3216)  best_thr 0.9 f1 0.577
+thr 0.7  P 0.082  R 0.670  hit 2094/3125  pred 25550  f1 0.146
+thr 0.8  P 0.105  R 0.700  hit 2188/3125  pred 20928  f1 0.182
+thr 0.9  P 0.456  R 0.786  hit 2456/3125  pred 5386  f1 0.577  best
+epoch 77  train 0.2062 (12979)  val 0.1572 (3216)  best_thr 0.8 f1 0.639
+thr 0.7  P 0.047  R 0.585  hit 1828/3125  pred 38789  f1 0.087
+thr 0.8  P 0.517  R 0.837  hit 2616/3125  pred 5059  f1 0.639  best
+thr 0.9  P 0.505  R 0.823  hit 2571/3125  pred 5096  f1 0.625
+epoch 78  train 0.2105 (12979)  val 0.8074 (3216)  best_thr 0.9 f1 0.570
+thr 0.7  P 0.071  R 0.630  hit 1969/3125  pred 27801  f1 0.127
+thr 0.8  P 0.091  R 0.664  hit 2076/3125  pred 22918  f1 0.159
+thr 0.9  P 0.444  R 0.794  hit 2482/3125  pred 5586  f1 0.570  best
+epoch 79  train 0.2087 (12979)  val 0.1858 (3216)  best_thr 0.8 f1 0.315
+thr 0.7  P 0.010  R 0.327  hit 1022/3125  pred 99307  f1 0.020
+thr 0.8  P 0.204  R 0.695  hit 2172/3125  pred 10660  f1 0.315  best
+thr 0.9  P 0.156  R 0.620  hit 1936/3125  pred 12394  f1 0.250
+epoch 80  train 0.2028 (12979)  val 0.1586 (3216)  best_thr 0.8 f1 0.518
+thr 0.7  P 0.083  R 0.641  hit 2004/3125  pred 24103  f1 0.147
+thr 0.8  P 0.387  R 0.786  hit 2456/3125  pred 6350  f1 0.518  best
+thr 0.9  P 0.336  R 0.746  hit 2332/3125  pred 6948  f1 0.463
+epoch 81  train 0.2076 (12979)  val 0.1534 (3216)  best_thr 0.8 f1 0.525
+thr 0.7  P 0.060  R 0.638  hit 1993/3125  pred 33385  f1 0.109
+thr 0.8  P 0.391  R 0.800  hit 2499/3125  pred 6386  f1 0.525  best
+thr 0.9  P 0.334  R 0.759  hit 2373/3125  pred 7107  f1 0.464
+epoch 82  train 0.2096 (12979)  val 0.1532 (3216)  best_thr 0.8 f1 0.489
+thr 0.7  P 0.045  R 0.585  hit 1829/3125  pred 40427  f1 0.084
+thr 0.8  P 0.358  R 0.775  hit 2421/3125  pred 6770  f1 0.489  best
+thr 0.9  P 0.288  R 0.714  hit 2230/3125  pred 7752  f1 0.410
+epoch 83  train 0.2075 (12979)  val 0.8209 (3216)  best_thr 0.9 f1 0.253
+thr 0.7  P 0.047  R 0.605  hit 1892/3125  pred 40198  f1 0.087
+thr 0.8  P 0.064  R 0.654  hit 2043/3125  pred 31761  f1 0.117
+thr 0.9  P 0.160  R 0.601  hit 1878/3125  pred 11718  f1 0.253  best
+epoch 84  train 0.2082 (12979)  val 0.1635 (3216)  best_thr 0.8 f1 0.457
+thr 0.7  P 0.078  R 0.653  hit 2041/3125  pred 26285  f1 0.139
+thr 0.8  P 0.328  R 0.755  hit 2358/3125  pred 7194  f1 0.457  best
+thr 0.9  P 0.281  R 0.712  hit 2224/3125  pred 7922  f1 0.403
+epoch 85  train 0.2047 (12979)  val 0.1615 (3216)  best_thr 0.8 f1 0.641
+thr 0.7  P 0.044  R 0.565  hit 1766/3125  pred 40176  f1 0.082
+thr 0.8  P 0.522  R 0.830  hit 2594/3125  pred 4970  f1 0.641  best
+thr 0.9  P 0.491  R 0.796  hit 2488/3125  pred 5072  f1 0.607
+epoch 86  train 0.2078 (12979)  val 0.1606 (3216)  best_thr 0.8 f1 0.457
+thr 0.7  P 0.077  R 0.646  hit 2018/3125  pred 26348  f1 0.137
+thr 0.8  P 0.330  R 0.744  hit 2325/3125  pred 7056  f1 0.457  best
+thr 0.9  P 0.268  R 0.677  hit 2117/3125  pred 7901  f1 0.384
+epoch 87  train 0.2075 (12979)  val 0.1568 (3216)  best_thr 0.8 f1 0.529
+thr 0.7  P 0.089  R 0.664  hit 2075/3125  pred 23408  f1 0.156
+thr 0.8  P 0.399  R 0.786  hit 2456/3125  pred 6161  f1 0.529  best
+thr 0.9  P 0.329  R 0.739  hit 2310/3125  pred 7012  f1 0.456
+epoch 88  train 0.2079 (12979)  val 0.1576 (3216)  best_thr 0.8 f1 0.536
+thr 0.7  P 0.079  R 0.657  hit 2054/3125  pred 25995  f1 0.141
+thr 0.8  P 0.409  R 0.777  hit 2428/3125  pred 5933  f1 0.536  best
+thr 0.9  P 0.323  R 0.722  hit 2256/3125  pred 6988  f1 0.446
+epoch 89  train 0.2084 (12979)  val 0.8060 (3216)  best_thr 0.9 f1 0.569
+thr 0.7  P 0.062  R 0.634  hit 1982/3125  pred 32063  f1 0.113
+thr 0.8  P 0.079  R 0.666  hit 2080/3125  pred 26422  f1 0.141
+thr 0.9  P 0.444  R 0.791  hit 2471/3125  pred 5567  f1 0.569  best
+epoch 90  train 0.2083 (12979)  val 0.1538 (3216)  best_thr 0.8 f1 0.568
+thr 0.7  P 0.041  R 0.561  hit 1752/3125  pred 42478  f1 0.077
+thr 0.8  P 0.450  R 0.772  hit 2411/3125  pred 5361  f1 0.568  best
+thr 0.9  P 0.395  R 0.728  hit 2275/3125  pred 5759  f1 0.512
+epoch 91  train 0.2064 (12979)  val 0.1760 (3216)  best_thr 0.8 f1 0.260
+thr 0.7  P 0.090  R 0.670  hit 2093/3125  pred 23174  f1 0.159
+thr 0.8  P 0.164  R 0.621  hit 1940/3125  pred 11803  f1 0.260  best
+thr 0.9  P 0.079  R 0.443  hit 1383/3125  pred 17422  f1 0.135
+epoch 92  train 0.2041 (12979)  val 0.7535 (3216)  best_thr 0.9 f1 0.246
+thr 0.7  P 0.082  R 0.656  hit 2049/3125  pred 24906  f1 0.146
+thr 0.8  P 0.106  R 0.690  hit 2156/3125  pred 20315  f1 0.184
+thr 0.9  P 0.155  R 0.589  hit 1841/3125  pred 11841  f1 0.246  best
+epoch 93  train 0.2061 (12979)  val 0.1677 (3216)  best_thr 0.8 f1 0.284
+thr 0.7  P 0.073  R 0.645  hit 2017/3125  pred 27818  f1 0.130
+thr 0.8  P 0.182  R 0.640  hit 2000/3125  pred 10966  f1 0.284  best
+thr 0.9  P 0.152  R 0.576  hit 1801/3125  pred 11865  f1 0.240
+epoch 94  train 0.2104 (12979)  val 0.1638 (3216)  best_thr 0.8 f1 0.481
+thr 0.7  P 0.032  R 0.542  hit 1694/3125  pred 52849  f1 0.061
+thr 0.8  P 0.348  R 0.778  hit 2432/3125  pred 6981  f1 0.481  best
+thr 0.9  P 0.293  R 0.719  hit 2246/3125  pred 7677  f1 0.416
+epoch 95  train 0.2085 (12979)  val 0.1561 (3216)  best_thr 0.8 f1 0.615
+thr 0.7  P 0.058  R 0.614  hit 1918/3125  pred 33005  f1 0.106
+thr 0.8  P 0.489  R 0.828  hit 2588/3125  pred 5290  f1 0.615  best
+thr 0.9  P 0.445  R 0.806  hit 2519/3125  pred 5662  f1 0.573
+epoch 96  train 0.2077 (12979)  val 0.1519 (3216)  best_thr 0.8 f1 0.591
+thr 0.7  P 0.058  R 0.618  hit 1930/3125  pred 33145  f1 0.106
+thr 0.8  P 0.469  R 0.800  hit 2501/3125  pred 5337  f1 0.591  best
+thr 0.9  P 0.435  R 0.769  hit 2403/3125  pred 5523  f1 0.556
+epoch 97  train 0.2049 (12979)  val 0.1556 (3216)  best_thr 0.8 f1 0.577
+thr 0.7  P 0.048  R 0.588  hit 1836/3125  pred 38063  f1 0.089
+thr 0.8  P 0.451  R 0.798  hit 2493/3125  pred 5522  f1 0.577  best
+thr 0.9  P 0.405  R 0.762  hit 2382/3125  pred 5877  f1 0.529
+epoch 98  train 0.2100 (12979)  val 0.1541 (3216)  best_thr 0.8 f1 0.591
+thr 0.7  P 0.074  R 0.631  hit 1971/3125  pred 26750  f1 0.132
+thr 0.8  P 0.464  R 0.812  hit 2536/3125  pred 5460  f1 0.591  best
+thr 0.9  P 0.424  R 0.786  hit 2455/3125  pred 5785  f1 0.551
+epoch 99  train 0.2035 (12979)  val 0.1555 (3216)  best_thr 0.8 f1 0.481
+thr 0.7  P 0.068  R 0.636  hit 1989/3125  pred 29234  f1 0.123
+thr 0.8  P 0.348  R 0.777  hit 2429/3125  pred 6978  f1 0.481  best
+thr 0.9  P 0.313  R 0.740  hit 2312/3125  pred 7377  f1 0.440
+epoch 100  train 0.2063 (12979)  val 0.1532 (3216)  best_thr 0.8 f1 0.614
+thr 0.7  P 0.056  R 0.596  hit 1864/3125  pred 33135  f1 0.103
+thr 0.8  P 0.487  R 0.830  hit 2595/3125  pred 5334  f1 0.614  best
+thr 0.9  P 0.460  R 0.806  hit 2520/3125  pred 5476  f1 0.586

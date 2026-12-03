@@ -183,6 +183,7 @@ def _add_subject(doc, report):
         ("总帧", str(src["total"]), str(dst["total"])),
         ("人脸帧数", str(src["face_frames"]), str(dst["face_frames"])),
         ("人脸数", str(src.get("face_count", 0)), str(dst.get("face_count", 0))),
+        ("车牌帧数", str(src.get("plate_frames", 0)), str(dst.get("plate_frames", 0))),
         ("车牌数", str(src.get("plate_count", 0)), str(dst.get("plate_count", 0))),
     ]
     _add_table(doc, ("项目", "原视频", "脱敏视频"), rows)
@@ -291,9 +292,14 @@ def _add_conclusion(doc, report):
             rows.append(("人脸脱敏率", "未检测"))
         if plate_on:
             rows.extend([
+                ("原视频车牌数", report["src"].get("plate_count", 0)),
+                ("脱敏视频车牌数", report["dst"].get("plate_count", 0)),
                 ("帧率换算后原视频应脱敏车牌数", report.get("plates_should", 0)),
+                ("帧率换算后脱敏视频检测出车牌数", report.get("plates_unique_dst", 0)),
                 ("已脱敏车牌数", report.get("plates_done", 0)),
                 ("车牌脱敏率", dc.rate_text(True, plate_rate)),
+                ("原视频车牌帧数", report["src"].get("plate_frames", 0)),
+                ("脱敏视频车牌帧数", report["dst"].get("plate_frames", 0)),
             ])
         else:
             rows.append(("车牌脱敏率", "未检测"))
@@ -320,7 +326,8 @@ def _add_misses(doc, report, is_cancelled):
         src_fps = report["src"]["fps"]
         dst_fps = report["dst"]["fps"]
         headers = ("原视频时间", "原视频帧号", "脱敏视频时间", "脱敏视频帧号",
-                   "状态", "该帧原视频人脸数", "该帧脱敏视频人脸数")
+                   "状态", "该帧原视频人脸数", "该帧脱敏视频人脸数",
+                   "该帧原视频车牌数", "该帧脱敏视频车牌数")
         body = []
         for index, row in enumerate(missed):
             # 每写一批看一次取消，避免长表无法停
@@ -341,6 +348,8 @@ def _add_misses(doc, report, is_cancelled):
                 row["status"],
                 row["src_faces"],
                 row["dst_faces"],
+                row.get("src_plates", 0),
+                row.get("dst_plates", 0),
             ))
         # 取消发生在表写完之前就不再落表；写的过程中仍可取消
         if not is_cancelled():

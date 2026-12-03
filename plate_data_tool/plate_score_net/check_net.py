@@ -5,6 +5,7 @@ import os
 import sys
 
 import torch
+import torch.nn.functional as F
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -59,6 +60,22 @@ def _check_target_and_decode():
     return
 
 
+def _check_border_weight():
+    """牌内低于 0.8 的格子权重 200，已经过 0.8 的正样本权重是负正比。"""
+    logits = torch.tensor([[[[-2.0, 2.0], [-8.0, -8.0]]]])
+    target = torch.zeros_like(logits)
+    target[0, 0, 0, 0] = 1.0
+    target[0, 0, 0, 1] = 1.0
+    loss = plate_loss(logits, target)
+    raw = F.binary_cross_entropy_with_logits(logits, target, reduction="none")
+    # 两正两负，正样本权重是 1。低于 0.8 的那一格改成 200
+    weight = torch.tensor([[[[200.0, 1.0], [1.0, 1.0]]]])
+    expect = (raw * weight).sum() / weight.sum()
+    if abs(float(loss) - float(expect)) > 1e-5:
+        raise SystemExit("border weight %s %s" % (float(loss), float(expect)))
+    return
+
+
 def _check_loss_step():
     net = PlateScoreNet()
     # 全黑图对卷积核的梯度是 0，这里用中间亮度才能看到权重被更新
@@ -92,6 +109,7 @@ def _check_downscale():
 def main():
     _check_shapes()
     _check_target_and_decode()
+    _check_border_weight()
     _check_loss_step()
     _check_downscale()
     print("ok")

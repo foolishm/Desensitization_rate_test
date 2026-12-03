@@ -101,40 +101,19 @@ def prepare_score(frame_bgr):
     return blob, scale, content_w, content_h
 
 
-def _tight_grid(score, gx, gy, gw, gh, threshold):
-    """连通域里只留高分格子。格子中心才是牌面，外接矩形再收进半个步长。"""
-    patch = score[gy:gy + gh, gx:gx + gw]
-    core = max(float(threshold), 0.99)
-    ys, xs = np.where(patch >= core)
-    # 高分核为空时仍用原来的连通域
-    if xs.size:
-        gx = gx + int(xs.min())
-        gy = gy + int(ys.min())
-        gw = int(xs.max() - xs.min()) + 1
-        gh = int(ys.max() - ys.min()) + 1
-    x = gx * _STRIDE
-    y = gy * _STRIDE
-    w = gw * _STRIDE
-    h = gh * _STRIDE
-    pad = _STRIDE // 2
-    # 格子边比牌边向外扩了半格，收进去才贴住车牌
-    if w > _STRIDE and h > _STRIDE:
-        x += pad
-        y += pad
-        w -= _STRIDE
-        h -= _STRIDE
-    return x, y, w, h
-
-
 def boxes_from_logits(logits, threshold, scale, content_width, content_height, min_short_side):
-    """分数图还原成传入画面上的 (x, y, w, h)。两边都不比下限大的框丢掉。"""
+    """分数图还原成传入画面上的 (x, y, w, h)。过阈值的连通域取整格外接矩形。"""
     # 裁剪后再做 sigmoid，避免很大的负数把 exp 溢出
     clipped = np.clip(logits[0, 0], -50.0, 50.0)
     score = 1.0 / (1.0 + np.exp(-clipped))
     mask = (score >= float(threshold)).tolist()
     boxes = []
     for gx, gy, gw, gh in _component_boxes(mask):
-        x, y, w, h = _tight_grid(score, gx, gy, gw, gh, threshold)
+        # 整格外接矩形。不再按 0.99 或半格把牌边切掉
+        x = gx * _STRIDE
+        y = gy * _STRIDE
+        w = gw * _STRIDE
+        h = gh * _STRIDE
         x2 = min(x + w, content_width)
         y2 = min(y + h, content_height)
         x = max(0, x)

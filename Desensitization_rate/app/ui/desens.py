@@ -29,6 +29,18 @@ def _kind_count(enabled, count, name):
     return text
 
 
+def _kind_pending(enabled, name, analyzing):
+    """还没有最终帧数时的一行。关掉的一类不写分析中。"""
+    text = "%s未检测" % name
+    if enabled:
+        # 分析过程中帧数还没定
+        if analyzing:
+            text = "检出%s帧：分析中…" % name
+        else:
+            text = "检出%s帧：-- 帧" % name
+    return text
+
+
 class DesensMixin(object):
     def _refresh_check_progress(self):
         """主线程轮询：刷新脱敏率计算进度条。"""
@@ -133,8 +145,12 @@ class DesensMixin(object):
             def _still_alive():
                 return gen == (self._desens_gen_src if is_src else self._desens_gen_dst)
 
+            ready_frames = {}
+            read_idx = 0
+
             def _frames():
-                """顺序解码，读完或被顶替即停。"""
+                """顺序解码，读完或被顶替即停。帧先留下，检测完成后再交给播放。"""
+                nonlocal read_idx
                 while _still_alive():
                     ok, frame = cap.read()
                     if not ok:
@@ -142,6 +158,8 @@ class DesensMixin(object):
                     # 顺序读完这一帧后的时间。两路用同一种读法，才能按最近时间戳对齐
                     # cap.set 之后的 POS_MSEC 不可用，这里只在顺序 read 里记
                     times.append(cap.get(cv2.CAP_PROP_POS_MSEC) / 1000.0)
+                    ready_frames[read_idx] = frame
+                    read_idx += 1
                     yield frame
 
             # 原视频不检测马赛克；脱敏视频与参数页「预处理涂抹马赛克」一致
@@ -149,6 +167,7 @@ class DesensMixin(object):
             plate_hold = LostFrameHold()
             try:
                 for frame_idx, result in pool.run(_frames(), _still_alive):
+                    raw = ready_frames.pop(frame_idx, None)
                     if result.record is not None:
                         mosaics[frame_idx] = result.record
                         # 实时注入马赛克框，让播放到该帧时能立即显示（边检测边显示）
@@ -170,7 +189,8 @@ class DesensMixin(object):
                         pct = 0
                     if not _still_alive():
                         return
-                    # 播放只能走到这里：0..idx-1 都已经检测完
+                    # 先留下原帧，再开放这一帧给顺播，避免播放线程去读文件
+                    view.keep_decoded_frame(frame_idx, raw)
                     view.detected_frames = idx
                     if is_src:
                         self._desens_progress_src = pct
@@ -325,17 +345,24 @@ class DesensMixin(object):
             progress = f"分析中… {done} 帧"
         else:
             progress = "待分析…"
-        # 脱敏数据行（常显）
+        # 脱敏数据行（常显）：人脸帧和车牌帧都写，关掉的一类写未检测
         if pct >= 100 and info is not None:
-            data = f"▶ 检出人脸帧：{len(info['faces'])} 帧（脱敏率检测用）"
+            data = "▶ %s · %s（脱敏率检测用）" % (
+                _kind_count(cfg.FACE_DETECT_ENABLED, len(info.get("faces") or []), "人脸"),
+                _kind_count(cfg.PLATE_DETECT_ENABLED, len(info.get("plates") or []), "车牌"))
             # 马赛克记录只给画面画框，不再参与脱敏率判定
             if view is getattr(self, "view_dst", None):
-                data += f" · 马赛克帧：{len(info.get('mosaics', {}))} 帧"
+                data += " · 马赛克帧：%d 帧" % len(info.get("mosaics") or {})
         elif pct > 0:
-            data = "▶ 检出人脸帧：分析中…"
+            data = "▶ %s · %s" % (
+                _kind_pending(cfg.FACE_DETECT_ENABLED, "人脸", True),
+                _kind_pending(cfg.PLATE_DETECT_ENABLED, "车牌", True))
         else:
-            data = "▶ 检出人脸帧：-- 帧"
+            data = "▶ %s · %s" % (
+                _kind_pending(cfg.FACE_DETECT_ENABLED, "人脸", False),
+                _kind_pending(cfg.PLATE_DETECT_ENABLED, "车牌", False))
         view.lbl_info.config(text=header + progress + "\n" + data)
+        return
 
     def check_desensitization_ui(self):
         """点击「开始检测脱敏率」：检查数据是否就绪，就绪则计算。"""
@@ -520,6 +547,17 @@ class DesensMixin(object):
             else:
                 lines.append("人脸脱敏率: 未检测")
             if plate_on:
+                src_plates_n = 0
+                for _frame, boxes in (src.get("plates") or []):
+                    src_plates_n += len(boxes)
+                dst_plates_total = 0
+                for count in dst_plate_count.values():
+                    dst_plates_total += count
+                # 和人脸一样先写两边的块数，再写换算后的分母和检出数
+                lines.append("原视频车牌数: %d · 脱敏视频车牌数: %d" % (
+                    src_plates_n, dst_plates_total))
+                lines.append("帧率换算后原视频应脱敏车牌数: %d · 帧率换算后脱敏视频检测出车牌数: %d" % (
+                    plate_tally["should"], plate_tally["unique_dst"]))
                 if plate_rate is None:
                     lines.append("已脱敏车牌数: 0 · 车牌脱敏率: 无需脱敏")
                 else:
@@ -536,6 +574,8 @@ class DesensMixin(object):
                     total_tally["done"], total_tally["rate"]))
             lines.append("原视频人脸帧数: %d · 脱敏视频人脸帧数: %d" % (
                 len(src["faces"]), len(dst["faces"])))
+            lines.append("原视频车牌帧数: %d · 脱敏视频车牌帧数: %d" % (
+                len(src.get("plates") or []), len(dst.get("plates") or [])))
             lines.append("帧率换算后原视频应脱敏帧数: %d · 帧率换算后脱敏视频检测出帧数: %d" % (
                 total_should, tally["detected_dst_frames"]))
             if skipped:
@@ -852,19 +892,21 @@ class DesensMixin(object):
         return text
 
     def _miss_line(self, row, src_fps, dst_fps):
-        """列表一行：时间、帧号、该帧两边人脸数。有时间戳时用时间戳，不用帧号除帧率。"""
+        """列表一行：时间、帧号、该帧两边的人脸数和车牌数。有时间戳时用时间戳。"""
         src_clock = self._miss_clock(row["src_frame"], src_fps)
         dst_clock = self._miss_clock(row["dst_frame"], dst_fps)
         if row.get("src_time") is not None:
             src_clock = self._clock_hms(row["src_time"])
         if row.get("dst_time") is not None:
             dst_clock = self._clock_hms(row["dst_time"])
-        text = "%s 原帧%d → %s 脱敏帧%d  %d/%d" % (
+        text = "%s 原帧%d → %s 脱敏帧%d  人脸 %d/%d  车牌 %d/%d" % (
             src_clock,
             row["src_frame"],
             dst_clock,
             row["dst_frame"],
             row["src_faces"],
             row["dst_faces"],
+            row.get("src_plates", 0),
+            row.get("dst_plates", 0),
         )
         return text

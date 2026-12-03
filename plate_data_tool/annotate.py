@@ -4,6 +4,7 @@
 画框、确认和抽帧都在这里。每次确认同时写两份结果：
 本目录「标注结果」里的 json，以及 dataset 下的图片和 13 列标签。
 右侧勾选的分辨率会写入 plate_score_net/train_data，只缩小不放大，原图不写入训练目录。
+新确认的帧用 own 编号，和训练集里自己采集的图片同一套名字。同一帧再次确认不另起编号。
 框一律记为单层牌。没有框的帧是负样本，图片仍保存，标签文件为空。
 启动后有采集、数据集、训练和检测四个页。数据集页可以改框、换划分、删除。
 训练页和检测页调用本目录里的 plate_score_net。检测会覆盖已有标签。
@@ -320,7 +321,52 @@ def load_frames(path):
     return frames
 
 
-def save_frames(path, video_path, width, height, frames):
+def load_stems(path):
+    """读出每一帧已经分配的图片名。旧结果没有 name 时为空。"""
+    stems = {}
+    if os.path.isfile(path):
+        with open(path, "r", encoding="utf-8") as handle:
+            data = json.load(handle)
+        for item in data.get("frames") or []:
+            name = item.get("name") or ""
+            # 没有 name 的是改名之前的结果，不在这里补编号
+            if name:
+                stems[int(item["index"])] = str(name)
+    return stems
+
+
+def _own_number(stem):
+    """own00001 或 own00001_w640 里的编号。不是这套名字时是 0。"""
+    number = 0
+    mark = stem.rfind("_w")
+    if mark >= 0 and stem[mark + 2:].isdigit():
+        stem = stem[:mark]
+    if stem.startswith("own") and stem[3:].isdigit():
+        number = int(stem[3:])
+    return number
+
+
+def _next_own_stem(reserved):
+    """下一个自己采集的编号。已有图片和本次还没落盘的编号都躲开。"""
+    highest = 0
+    for root in (_DATASET, _TRAIN):
+        for split in ("train", "val"):
+            folder = os.path.join(root, "images", split)
+            if not os.path.isdir(folder):
+                continue
+            for name in os.listdir(folder):
+                highest = max(highest, _own_number(os.path.splitext(name)[0]))
+    for stem in reserved:
+        highest = max(highest, _own_number(stem))
+    number = highest + 1
+    width = 5
+    # 超过五位时继续加长，避免和 own99999 挤在一起
+    if number > 99999:
+        width = len(str(number))
+    return "own%0*d" % (width, number)
+
+
+def save_frames(path, video_path, width, height, frames, stems=None):
     """把已确认的帧写成 json。空框列表表示这一帧是负样本。"""
     items = []
     for index in sorted(frames):
@@ -330,7 +376,11 @@ def save_frames(path, video_path, width, height, frames):
             for x, y in quad:
                 corners.append([int(x), int(y)])
             boxes.append(corners)
-        items.append({"index": int(index), "boxes": boxes})
+        item = {"index": int(index), "boxes": boxes}
+        # 记下 own 编号，下次打开同一帧仍写这张图
+        if stems and stems.get(int(index)):
+            item["name"] = stems[int(index)]
+        items.append(item)
     payload = {
         "video": os.path.abspath(video_path),
         "width": int(width),
@@ -793,7 +843,9 @@ class PlateAnnotator(object):
         """把当前帧写进结果。没有框时记成负样本。"""
         self.frames[self.index] = list(self.boxes)
         self.dirty = False
-        save_frames(self.out_path, self.video_path, self.width, self.height, self.frames)
+        save_frames(
+            self.out_path, self.video_path, self.width, self.height, self.frames,
+            getattr(self, "stems", None))
         return
 
     def _goto(self, index):
@@ -1505,6 +1557,7 @@ class DatasetAnnotator(PlateAnnotator):
             self.index = nxt
         self.boxes = list(self.frames.get(self.index, []))
         self.split = "train"
+        self.stems = load_stems(self.out_path)
         self.split = self._saved_split(self.index)
         self.split_var = None
         self.scale_widths = set(load_scale_widths())
@@ -1512,20 +1565,21 @@ class DatasetAnnotator(PlateAnnotator):
         self._read()
 
     def _file_stem(self, index):
-        """json 文件名加帧号，避免两段同名视频写到同一个图片。"""
-        base = os.path.splitext(os.path.basename(self.out_path))[0]
-        return "%s_%06d" % (base, int(index))
+        """这一帧已经分配的 own 编号。还没确认过时为空。"""
+        return self.stems.get(int(index), "")
 
     def _saved_split(self, index):
         """这一帧已经导出过时，沿用它所在的划分。都没有时保持当前选择。"""
-        stem = self._file_stem(index)
         split = self.split
-        val_path = os.path.join(_DATASET, "images", "val", stem + ".jpg")
-        train_path = os.path.join(_DATASET, "images", "train", stem + ".jpg")
-        if os.path.isfile(val_path):
-            split = "val"
-        elif os.path.isfile(train_path):
-            split = "train"
+        stem = self._file_stem(index)
+        # 还没确认过的帧没有图片，不按旧的视频名去找
+        if stem:
+            val_path = os.path.join(_DATASET, "images", "val", stem + ".jpg")
+            train_path = os.path.join(_DATASET, "images", "train", stem + ".jpg")
+            if os.path.isfile(val_path):
+                split = "val"
+            elif os.path.isfile(train_path):
+                split = "train"
         return split
 
     def _current_split(self):
@@ -1538,9 +1592,12 @@ class DatasetAnnotator(PlateAnnotator):
 
     def _remember(self):
         """先写 json，再按当前划分导出这一帧。"""
+        # 同一帧再次确认时沿用编号，不另起一张图
+        if int(self.index) not in self.stems:
+            self.stems[int(self.index)] = _next_own_stem(self.stems.values())
         PlateAnnotator._remember(self)
         export_frame(
-            self._current_split(), self._file_stem(self.index), self.frame, self.boxes,
+            self._current_split(), self.stems[int(self.index)], self.frame, self.boxes,
             self.scale_widths)
         return
 
@@ -1718,6 +1775,7 @@ def convert_annotations(json_path, val_every=10):
     with open(json_path, "r", encoding="utf-8") as handle:
         video_path = json.load(handle).get("video", "")
     frames = load_frames(json_path)
+    stems = load_stems(json_path)
     # 视频不在或没有帧时无法抽出画面
     if frames and os.path.isfile(video_path):
         base = os.path.splitext(os.path.basename(json_path))[0]
@@ -1737,7 +1795,11 @@ def convert_annotations(json_path, val_every=10):
                 if ok:
                     cursor += 1
             split = "val" if index in holdout else "train"
-            written = export_frame(split, "%s_%06d" % (base, index), frame, frames[index])
+            stem = stems.get(index, "")
+            # 采集时已经写入 own 编号的，按那个名字覆盖。旧 json 仍用原来的文件名
+            if not stem:
+                stem = "%s_%06d" % (base, index)
+            written = export_frame(split, stem, frame, frames[index])
             # 这一帧读不到就不计入训练样本
             if written:
                 counts[split] += 1
@@ -2081,7 +2143,8 @@ class DataTool(object):
         self.data_root = _DATASET
         self._names = {"train": [], "val": []}
         self._train_proc = None
-        self.confirmed_epochs = 5
+        self._train_stopped = False
+        self.confirmed_epochs = 20
         self._train_line = ""
         self._train_cr = False
         self._train_chunks = []
@@ -2217,6 +2280,9 @@ class DataTool(object):
         self.btn_run_train = tk.Button(
             row, text="训练", command=self._start_train, font=ui_font)
         self.btn_run_train.pack(side=tk.LEFT)
+        self.btn_stop_train = tk.Button(
+            row, text="停止", command=self._stop_train, font=ui_font, state="disabled")
+        self.btn_stop_train.pack(side=tk.LEFT, padx=(8, 0))
         tk.Button(
             row, text="选择目录", command=self._pick_train_root, font=ui_font,
         ).pack(side=tk.LEFT, padx=(8, 0))
@@ -2512,6 +2578,7 @@ class DataTool(object):
                 self.val_epoch.set("验证")
                 self._train_line = ""
                 self._train_cr = False
+                self._train_stopped = False
                 with self._train_lock:
                     del self._train_chunks[:]
                     self._train_exit = None
@@ -2523,8 +2590,19 @@ class DataTool(object):
                     self.btn_run_train.configure(state="normal")
                     self._feed_train_text("missing trainer\n")
                 else:
+                    self.btn_stop_train.configure(state="normal")
                     threading.Thread(target=self._read_train, daemon=True).start()
                     self.root.after(100, lambda: self._poll_net_log("train"))
+        return
+
+    def _stop_train(self):
+        """停掉正在跑的训练。已经结束时不再发信号。"""
+        proc = self._train_proc
+        # 进程还在才结束。退出后的按钮恢复仍由 _train_done 做
+        if proc is not None and proc.poll() is None:
+            self._train_stopped = True
+            self.btn_stop_train.configure(state="disabled")
+            proc.terminate()
         return
 
     def _read_train(self):
@@ -2607,9 +2685,15 @@ class DataTool(object):
         """进程退出后恢复按钮。"""
         if self._train_line:
             self._feed_train_text("\n")
-        self._feed_train_text("exit %d\n" % code)
+        # 手动停止时不把系统退出码当成训练失败
+        if self._train_stopped:
+            self._feed_train_text("stopped\n")
+            self._train_stopped = False
+        else:
+            self._feed_train_text("exit %d\n" % code)
         self._train_proc = None
         self.btn_run_train.configure(state="normal")
+        self.btn_stop_train.configure(state="disabled")
         return
 
     def _on_key(self, event):

@@ -150,19 +150,20 @@ def remember_video_dir(video_path):
 
 # ============================== 检测参数元数据 ==============================
 # 每个参数：label=中文名, type=float/int/bool, default=默认值, min/max=数值范围(可选), step=步进, help=说明
+# group：参数页分栏。face=人脸检测，plate=车牌检测，common=两边共用的预处理
 PARAM_DEFS = [
-    {"key": "YUNET_SCORE_THRESHOLD", "label": "检测置信度阈值", "type": "float",
+    {"key": "YUNET_SCORE_THRESHOLD", "group": "face", "label": "检测置信度阈值", "type": "float",
      "default": 0.6, "min": 0.1, "max": 0.99, "step": 0.05,
      "help": "越高越严格（少误检）。默认 0.6；调高可减少误检，调低可减少远处小人脸漏检。"},
-    {"key": "FACE_DETECT_ENABLED", "label": "人脸检测", "type": "bool",
+    {"key": "FACE_DETECT_ENABLED", "group": "face", "label": "人脸检测", "type": "bool",
      "default": True,
      "help": "打开时预处理检测人脸并计算人脸脱敏率。关闭时不加载人脸模型，不算人脸脱敏率。"
           "可与车牌定位分别开关，也可以同时打开。"},
-    {"key": "PLATE_DETECT_ENABLED", "label": "车牌定位", "type": "bool",
+    {"key": "PLATE_DETECT_ENABLED", "group": "plate", "label": "车牌定位", "type": "bool",
      "default": True,
      "help": "打开时预处理定位车牌并计算车牌脱敏率，只出框，不读牌号。关闭时不加载车牌模型，不算车牌脱敏率。"
           "可与人脸检测分别开关，也可以同时打开。"},
-    {"key": "PLATE_BACKEND", "label": "车牌检测网络", "type": "choice",
+    {"key": "PLATE_BACKEND", "group": "plate", "label": "车牌检测网络", "type": "choice",
      "default": 0, "options": [
          ("yolov5n-0.5", 0),
          ("X_V1.0", 1),
@@ -170,48 +171,48 @@ PARAM_DEFS = [
      "help": "yolov5n-0.5 是车牌检测模型，跟随「缩放目标分辨率」。"
           "X_V1.0 是按宽 640 训练的分数图，比 640 宽的画面会先缩到 640，宽和高都不比「最小车牌短边」大的框丢掉。"
           "选 X_V1.0 时，把下面的置信度调到 0.8。"},
-    {"key": "PLATE_SCORE_THRESHOLD", "label": "车牌置信度阈值", "type": "float",
+    {"key": "PLATE_SCORE_THRESHOLD", "group": "plate", "label": "车牌置信度阈值", "type": "float",
      "default": 0.25, "min": 0.1, "max": 0.99, "step": 0.05,
      "help": "yolov5n-0.5 用 0.25，远处小牌还能留下。X_V1.0 建议 0.8 左右，过低会多出误框。越高越严格。"},
-    {"key": "PLATE_MIN_SHORT_SIDE", "label": "最小车牌短边(px)", "type": "int",
+    {"key": "PLATE_MIN_SHORT_SIDE", "group": "plate", "label": "最小车牌短边(px)", "type": "int",
      "default": 4, "min": 1, "max": 64, "step": 1,
      "help": "只对 X_V1.0 生效。在缩到宽 640 的画面上，宽和高都不比此值大时丢掉，有一边更大就保留。"
           "默认 4。调大可以去掉碎点。只有几像素高、但宽度更大的牌会留下。"},
-    {"key": "MIN_FACE_SIZE", "label": "最小人脸边长(px)", "type": "int",
+    {"key": "MIN_FACE_SIZE", "group": "face", "label": "最小人脸边长(px)", "type": "int",
      "default": 20, "min": 5, "max": 200, "step": 5,
      "help": "过滤小于该边长的检测框（阴影/噪点）。"},
-    {"key": "SKIN_FILTER_ENABLED", "label": "肤色过滤", "type": "bool",
+    {"key": "SKIN_FILTER_ENABLED", "group": "face", "label": "肤色过滤", "type": "bool",
      "default": True,
      "help": "挡轮胎/车辆配件等肤色≈0 的误检。黑白/红外画面应关闭。"},
-    {"key": "SKIN_MIN_SIZE", "label": "肤色校验最小边长(px)", "type": "int",
+    {"key": "SKIN_MIN_SIZE", "group": "face", "label": "肤色校验最小边长(px)", "type": "int",
      "default": 60, "min": 20, "max": 300, "step": 10,
      "help": "仅当框边长≥此值才做肤色校验（远处小人脸肤色弱，跳过以免误杀）。"},
-    {"key": "SKIN_RATIO_THRESHOLD", "label": "肤色占比阈值", "type": "float",
+    {"key": "SKIN_RATIO_THRESHOLD", "group": "face", "label": "肤色占比阈值", "type": "float",
      "default": 0.10, "min": 0.01, "max": 0.5, "step": 0.01,
      "help": "框内肤色占比低于此值判为非人脸（轮胎≈0，人脸通常 0.15+）。"},
-    {"key": "CONFIRM_FRAMES", "label": "轨迹确认帧数", "type": "int",
+    {"key": "CONFIRM_FRAMES", "group": "face", "label": "轨迹确认帧数", "type": "int",
      "default": 3, "min": 1, "max": 20, "step": 1,
      "help": "连续出现多少帧才确认真实人脸（阴影散点通常只出现 1~2 帧）。"},
-    {"key": "LOST_FRAMES", "label": "轨迹丢失容忍帧数", "type": "int",
+    {"key": "LOST_FRAMES", "group": "common", "label": "轨迹丢失容忍帧数", "type": "int",
      "default": 5, "min": 1, "max": 30, "step": 1,
      "help": "已确认的人脸，以及已经检出的车牌，连续丢失这么多帧才从结果里去掉。车牌不需要先连续确认。"},
-    {"key": "FACIAL_LANDMARK_CHECK", "label": "五官二次校验", "type": "bool",
+    {"key": "FACIAL_LANDMARK_CHECK", "group": "face", "label": "五官二次校验", "type": "bool",
      "default": False,
      "help": "检测到人脸框后，再用 SCRFD 判断框内是否有眼/鼻/嘴(挡「只有耳朵/后脑勺」误检)。"
           "SCRFD 能检测小脸(低至约20px)，远距离监控也可用。"},
-    {"key": "LANDMARK_MIN_POINTS", "label": "五官关键点最小数量", "type": "int",
+    {"key": "LANDMARK_MIN_POINTS", "group": "face", "label": "五官关键点最小数量", "type": "int",
      "default": 1, "min": 1, "max": 5, "step": 1,
      "help": "框内需定位到的眼/鼻/嘴关键点下限(SCRFD共5点)，低于此数判为「无五官」过滤掉。"
           "默认1=只要有一个五官(侧脸/遮挡)就保留。"},
-    {"key": "SCRFD_THRESHOLD", "label": "SCRFD检测阈值", "type": "float",
+    {"key": "SCRFD_THRESHOLD", "group": "face", "label": "SCRFD检测阈值", "type": "float",
      "default": 0.3, "min": 0.1, "max": 0.9, "step": 0.05,
      "help": "SCRFD 检测置信度阈值：越低越容易检出(少漏检)、越高越严格(挡更多误检)。"
           "漏真脸时调低(0.2~0.25)，误检仍多时调高(0.4~0.5)。"},
-    {"key": "PREPROCESS_RESIZE_ENABLED", "label": "预处理缩放分辨率", "type": "bool",
+    {"key": "PREPROCESS_RESIZE_ENABLED", "group": "common", "label": "预处理缩放分辨率", "type": "bool",
      "default": True,
      "help": "开启后，检测前把帧缩放到指定分辨率(只缩小不放大)，可加快检测、降低 CPU 占用；"
           "但缩放过小会让远处小人脸更糊、更易漏检。"},
-    {"key": "PREPROCESS_RESIZE_WIDTH", "label": "缩放目标分辨率", "type": "choice",
+    {"key": "PREPROCESS_RESIZE_WIDTH", "group": "common", "label": "缩放目标分辨率", "type": "choice",
      "default": 640, "options": [
          ("360p (640×360)", 640),
          ("480p (854×480)", 854),
@@ -222,25 +223,25 @@ PARAM_DEFS = [
      ],
      "help": "预处理缩放的目标分辨率(以宽度为准，高度等比)。只缩小不放大："
           "原视频比目标小则保持原样。"},
-    {"key": "MOSAIC_MASK_ENABLED", "label": "预处理涂抹马赛克", "type": "bool",
+    {"key": "MOSAIC_MASK_ENABLED", "group": "common", "label": "预处理涂抹马赛克", "type": "bool",
      "default": False,
      "help": "打开时：脱敏视频预处理会定位马赛克并涂成纯色再检人脸，并可显示马赛克框。"
           "关闭时：不跑马赛克检测，马赛克框不可设置。"},
-    {"key": "MOSAIC_KINDS", "label": "马赛克类型", "type": "multi",
+    {"key": "MOSAIC_KINDS", "group": "common", "label": "马赛克类型", "type": "multi",
      "default": ["fine", "coarse"],
      "options": list(MOSAIC_KIND_OPTIONS),
      "help": "小方块是 2 像素棋盘格，大方块是 6 像素棋盘格。"
           "只选一种最快；点「全选」则两种都检。"},
-    {"key": "MOSAIC_MASK_COLOR", "label": "马赛克涂抹颜色", "type": "choice",
+    {"key": "MOSAIC_MASK_COLOR", "group": "common", "label": "马赛克涂抹颜色", "type": "choice",
      "default": 255, "options": [
          ("全白", 255),
          ("全黑", 0),
      ],
      "help": "马赛克区域涂成的纯色。"},
-    {"key": "MOSAIC_MASK_THRESHOLD", "label": "马赛克识别阈值", "type": "int",
+    {"key": "MOSAIC_MASK_THRESHOLD", "group": "common", "label": "马赛克识别阈值", "type": "int",
      "default": 40, "min": 10, "max": 120, "step": 5,
      "help": "棋盘格响应阈值：越低越敏感(更容易把普通纹理当成马赛克)，越高越严格(漏掉淡的马赛克)。"},
-    {"key": "MOSAIC_MASK_MIN_SIDE", "label": "最小马赛克边长(px)", "type": "int",
+    {"key": "MOSAIC_MASK_MIN_SIDE", "group": "common", "label": "最小马赛克边长(px)", "type": "int",
      "default": 6, "min": 4, "max": 80, "step": 2,
      "help": "连通域最短边低于此值不当马赛克（字幕、碎点）。调大挡小误报，调小保留更细的码。"},
 ]
